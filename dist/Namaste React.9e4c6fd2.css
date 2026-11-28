@@ -1,0 +1,107 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  color: #333;
+  background-color: #f8f9fa;
+}
+
+.header {
+  z-index: 100;
+  background-color: #fff;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 30px;
+  display: flex;
+  position: sticky;
+  top: 0;
+  box-shadow: 0 2px 8px #0000000d;
+}
+
+.logo {
+  object-fit: cover;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+}
+
+.nav-items > ul {
+  color: #3d4152;
+  gap: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  list-style-type: none;
+  display: flex;
+}
+
+.nav-items li {
+  cursor: pointer;
+  transition: color .2s;
+}
+
+.nav-items li:hover {
+  color: #fc8019;
+}
+
+.body {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+.search {
+  color: #282c3f;
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.res-container {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px;
+  display: grid;
+}
+
+.res-card {
+  cursor: pointer;
+  background-color: #fff;
+  border-radius: 12px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px;
+  transition: transform .2s, box-shadow .2s;
+  display: flex;
+  box-shadow: 0 4px 10px #00000008;
+}
+
+.res-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px #00000014;
+}
+
+.res-card h3 {
+  color: #282c3f;
+  margin-top: 5px;
+  font-size: 16px;
+}
+
+.res-card h4 {
+  color: #686b78;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.footer {
+  text-align: center;
+  color: #686b78;
+  background-color: #fff;
+  border-top: 1px solid #e2e2e2;
+  margin-top: 40px;
+  padding: 20px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=Namaste React.9e4c6fd2.css.map */

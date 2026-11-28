@@ -1,0 +1,32 @@
+{
+  "name": "namaste-react",
+  "version": "1.0.0",
+  "description": "this is namaste react by akshay",
+  "keywords": [],
+  "homepage": "https://github.com/manasikakarwal124-pixel/Namaste-React#readme",
+  "bugs": {
+    "url": "https://github.com/manasikakarwal124-pixel/Namaste-React/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manasikakarwal124-pixel/Namaste-React.git"
+  },
+  "license": "ISC",
+  "author": "\"Mansi Kakarwal\"",
+  "type": "commonjs",
+  "scripts": {
+    "start":"parcel index.html",
+    "build":"parcel build index.html",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "browserslist":[
+    "last 2 versions"
+  ]
+}
