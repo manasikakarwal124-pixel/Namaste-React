@@ -1,31 +1,33 @@
-
 import React, { useState, useEffect } from "react";
+import Shimmer from "./Shimmer";
 
 const API_URL =
   "https://www.swiggy.com/dapi/restaurants/list/v5?lat=18.5204&lng=73.8567&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING";
 
 // Extract restaurants from API response
 const extractRestaurants = (json) => {
-  return (
-    json?.data?.cards
-      ?.flatMap(
-        (item) =>
-          item?.card?.card?.gridElements?.infoWithStyle?.restaurants || []
-      )
+  const cards = json?.data?.cards || [];
 
-      ?.map((item) => item.info)
-      ?.filter((restaurant) => restaurant?.id) || []
-  );
+  const restaurants = cards.flatMap((entry) => {
+    const card = entry?.card?.card;
+
+    const fromGrid =
+      card?.gridElements?.infoWithStyle?.restaurants?.map((r) => r?.info) || [];
+
+    const fromDirectList =
+      card?.restaurants?.map((r) => r?.info || r) || [];
+
+    return [...fromGrid, ...fromDirectList];
+  });
+
+  return restaurants.filter((restaurant) => restaurant?.id);
 };
 
 // Remove duplicate restaurant IDs
 const removeDuplicates = (restaurants) => {
   return Array.from(
     new Map(
-      restaurants.map((restaurant) => [
-        restaurant.id,
-        restaurant
-      ])
+      restaurants.map((restaurant) => [restaurant.id, restaurant])
     ).values()
   );
 };
@@ -67,8 +69,9 @@ const Body = () => {
     }
 
     if (filter === "search") {
+      const query = search.trim().toLowerCase();
       return restaurants.filter((restaurant) =>
-        restaurant.name?.toLowerCase().includes(search.toLowerCase())
+        restaurant.name?.toLowerCase().includes(query)
       );
     }
 
@@ -84,14 +87,12 @@ const Body = () => {
       const response = await fetch(API_URL);
 
       if (!response.ok) {
-        throw new Error("Failed to fetch restaurants");
+        throw new Error(`HTTP error: ${response.status}`);
       }
 
       const json = await response.json();
 
-      const restaurants = removeDuplicates(
-        extractRestaurants(json)
-      );
+      const restaurants = removeDuplicates(extractRestaurants(json));
 
       setListOfRestaurants(restaurants);
       setFilteredRestaurants(restaurants);
@@ -101,7 +102,6 @@ const Body = () => {
 
       console.log("First batch:", restaurants.length);
       console.log("Next offset:", json?.data?.pageOffset?.nextOffset);
-
     } catch (err) {
       console.error("Error fetching restaurants:", err);
       setError("Unable to load restaurants. Please try again.");
@@ -122,7 +122,7 @@ const Body = () => {
       );
 
       if (!response.ok) {
-        throw new Error("Failed to load more restaurants");
+        throw new Error(`HTTP error: ${response.status}`);
       }
 
       const json = await response.json();
@@ -132,7 +132,7 @@ const Body = () => {
       // Combine old and new restaurants
       const updatedRestaurants = removeDuplicates([
         ...listOfRestaurants,
-        ...newRestaurants
+        ...newRestaurants,
       ]);
 
       setListOfRestaurants(updatedRestaurants);
@@ -147,7 +147,6 @@ const Body = () => {
 
       console.log("New restaurants received:", newRestaurants.length);
       console.log("Total unique restaurants:", updatedRestaurants.length);
-
     } catch (err) {
       console.error("Load more error:", err);
       alert("Unable to load more restaurants. Please try again.");
@@ -159,16 +158,13 @@ const Body = () => {
   // Top rated filter
   const filterTopRatedRestaurants = () => {
     setActiveFilter("top");
-
-    setFilteredRestaurants(
-      applyFilter(listOfRestaurants, "top", "")
-    );
+    setSearchText("");
+    setFilteredRestaurants(applyFilter(listOfRestaurants, "top", ""));
   };
 
   // Search restaurants
   const handleSearch = () => {
     setActiveFilter("search");
-
     setFilteredRestaurants(
       applyFilter(listOfRestaurants, "search", searchText)
     );
@@ -182,12 +178,16 @@ const Body = () => {
   };
 
   if (loading) {
-    return <h2>Loading restaurants...</h2>;
+    return (
+      <div className="body">
+        <Shimmer count={8} />
+      </div>
+    );
   }
 
   if (error) {
     return (
-      <div>
+      <div className="body">
         <h2>{error}</h2>
         <button onClick={fetchData}>Retry</button>
       </div>
@@ -196,48 +196,40 @@ const Body = () => {
 
   return (
     <div className="body">
-
       {/* Search and Filter */}
       <div className="filter">
-
         <div className="search">
           <input
             type="text"
             placeholder="Search restaurants..."
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleSearch();
+            }}
           />
 
-          <button onClick={handleSearch}>
-            Search
-          </button>
+          <button onClick={handleSearch}>Search</button>
         </div>
 
         <button onClick={filterTopRatedRestaurants}>
           Top Rated Restaurants
         </button>
 
-        <button onClick={showAllRestaurants}>
-          Show All
-        </button>
-
+        <button onClick={showAllRestaurants}>Show All</button>
       </div>
 
       {/* Restaurant Count */}
-      <h3>
-        Restaurants Found: {filteredRestaurants.length}
-      </h3>
+      <h3>Restaurants Found: {filteredRestaurants.length}</h3>
 
       {/* Restaurant Cards */}
       <div className="res-container">
-
         {filteredRestaurants.length === 0 ? (
           <h3>No restaurants found!</h3>
         ) : (
-          filteredRestaurants.map((restaurant, index) => (
-
+          filteredRestaurants.map((restaurant) => (
             <div
-              key={`${restaurant.id}-${index}`}
+              key={restaurant.id}
               className="restaurant-card"
               style={{
                 backgroundColor: "#f0f0f0",
@@ -245,10 +237,9 @@ const Body = () => {
                 padding: "15px",
                 borderRadius: "12px",
                 boxShadow: "0 4px 10px rgba(0,0,0,0.08)",
-                transition: "transform 0.2s ease"
+                transition: "transform 0.2s ease",
               }}
             >
-
               {/* Restaurant Image */}
               {restaurant.cloudinaryImageId && (
                 <img
@@ -262,7 +253,7 @@ const Body = () => {
                     height: "150px",
                     objectFit: "cover",
                     borderRadius: "8px",
-                    marginBottom: "12px"
+                    marginBottom: "12px",
                   }}
                 />
               )}
@@ -272,7 +263,7 @@ const Body = () => {
                 style={{
                   fontSize: "18px",
                   margin: "0 0 8px 0",
-                  color: "#333"
+                  color: "#333",
                 }}
               >
                 {restaurant.name}
@@ -286,7 +277,7 @@ const Body = () => {
                   margin: "0 0 6px 0",
                   whiteSpace: "nowrap",
                   overflow: "hidden",
-                  textOverflow: "ellipsis"
+                  textOverflow: "ellipsis",
                 }}
               >
                 {restaurant.cuisines?.join(", ")}
@@ -300,17 +291,16 @@ const Body = () => {
                   alignItems: "center",
                   marginTop: "10px",
                   fontSize: "14px",
-                  fontWeight: "bold"
+                  fontWeight: "bold",
                 }}
               >
-
                 <span
                   style={{
                     backgroundColor: "#48c479",
                     color: "#fff",
                     padding: "2px 6px",
                     borderRadius: "4px",
-                    fontSize: "12px"
+                    fontSize: "12px",
                   }}
                 >
                   ⭐ {restaurant.avgRating || "New"}
@@ -319,23 +309,20 @@ const Body = () => {
                 <span
                   style={{
                     color: "#555",
-                    fontSize: "13px"
+                    fontSize: "13px",
                   }}
                 >
                   {restaurant.areaName}
                 </span>
-
               </div>
             </div>
           ))
         )}
-
       </div>
 
       {/* Load More Button */}
       {nextOffset && (
         <div style={{ textAlign: "center", padding: "30px" }}>
-
           <button
             onClick={loadMoreRestaurants}
             disabled={loadingMore}
@@ -346,21 +333,17 @@ const Body = () => {
               border: "none",
               borderRadius: "8px",
               fontSize: "16px",
-              cursor: "pointer"
+              cursor: "pointer",
             }}
           >
             {loadingMore ? "Loading..." : "Load More Restaurants"}
           </button>
-
         </div>
       )}
 
       {!nextOffset && (
-        <h3 style={{ textAlign: "center" }}>
-          No more restaurants available.
-        </h3>
+        <h3 style={{ textAlign: "center" }}>No more restaurants available.</h3>
       )}
-
     </div>
   );
 };

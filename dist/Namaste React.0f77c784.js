@@ -21504,11 +21504,23 @@ parcelHelpers.defineInteropFlag(exports);
 var _jsxDevRuntime = require("react/jsx-dev-runtime");
 var _react = require("react");
 var _reactDefault = parcelHelpers.interopDefault(_react);
+var _shimmer = require("./Shimmer");
+var _shimmerDefault = parcelHelpers.interopDefault(_shimmer);
 var _s = $RefreshSig$();
 const API_URL = "https://www.swiggy.com/dapi/restaurants/list/v5?lat=18.5204&lng=73.8567&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING";
 // Extract restaurants from API response
 const extractRestaurants = (json)=>{
-    return json?.data?.cards?.flatMap((item)=>item?.card?.card?.gridElements?.infoWithStyle?.restaurants || [])?.map((item)=>item.info)?.filter((restaurant)=>restaurant?.id) || [];
+    const cards = json?.data?.cards || [];
+    const restaurants = cards.flatMap((entry)=>{
+        const card = entry?.card?.card;
+        const fromGrid = card?.gridElements?.infoWithStyle?.restaurants?.map((r)=>r?.info) || [];
+        const fromDirectList = card?.restaurants?.map((r)=>r?.info || r) || [];
+        return [
+            ...fromGrid,
+            ...fromDirectList
+        ];
+    });
+    return restaurants.filter((restaurant)=>restaurant?.id);
 };
 // Remove duplicate restaurant IDs
 const removeDuplicates = (restaurants)=>{
@@ -21541,7 +21553,10 @@ const Body = ()=>{
     // Apply current search or filter
     const applyFilter = (restaurants, filter, search)=>{
         if (filter === "top") return restaurants.filter((restaurant)=>Number(restaurant.avgRating) > 4);
-        if (filter === "search") return restaurants.filter((restaurant)=>restaurant.name?.toLowerCase().includes(search.toLowerCase()));
+        if (filter === "search") {
+            const query = search.trim().toLowerCase();
+            return restaurants.filter((restaurant)=>restaurant.name?.toLowerCase().includes(query));
+        }
         return restaurants;
     };
     // Fetch first page
@@ -21550,7 +21565,7 @@ const Body = ()=>{
             setLoading(true);
             setError("");
             const response = await fetch(API_URL);
-            if (!response.ok) throw new Error("Failed to fetch restaurants");
+            if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
             const json = await response.json();
             const restaurants = removeDuplicates(extractRestaurants(json));
             setListOfRestaurants(restaurants);
@@ -21572,7 +21587,7 @@ const Body = ()=>{
         try {
             setLoadingMore(true);
             const response = await fetch(`${API_URL}&offset=${encodeURIComponent(nextOffset)}`);
-            if (!response.ok) throw new Error("Failed to load more restaurants");
+            if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
             const json = await response.json();
             const newRestaurants = extractRestaurants(json);
             // Combine old and new restaurants
@@ -21597,6 +21612,7 @@ const Body = ()=>{
     // Top rated filter
     const filterTopRatedRestaurants = ()=>{
         setActiveFilter("top");
+        setSearchText("");
         setFilteredRestaurants(applyFilter(listOfRestaurants, "top", ""));
     };
     // Search restaurants
@@ -21610,14 +21626,22 @@ const Body = ()=>{
         setSearchText("");
         setFilteredRestaurants(listOfRestaurants);
     };
-    if (loading) return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
-        children: "Loading restaurants..."
+    if (loading) return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "body",
+        children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _shimmerDefault.default), {
+            count: 8
+        }, void 0, false, {
+            fileName: "src/components/Body.jsx",
+            lineNumber: 183,
+            columnNumber: 9
+        }, undefined)
     }, void 0, false, {
         fileName: "src/components/Body.jsx",
-        lineNumber: 185,
-        columnNumber: 12
+        lineNumber: 182,
+        columnNumber: 7
     }, undefined);
     if (error) return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "body",
         children: [
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
                 children: error
@@ -21653,10 +21677,13 @@ const Body = ()=>{
                                 type: "text",
                                 placeholder: "Search restaurants...",
                                 value: searchText,
-                                onChange: (e)=>setSearchText(e.target.value)
+                                onChange: (e)=>setSearchText(e.target.value),
+                                onKeyDown: (e)=>{
+                                    if (e.key === "Enter") handleSearch();
+                                }
                             }, void 0, false, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 204,
+                                lineNumber: 202,
                                 columnNumber: 11
                             }, undefined),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
@@ -21664,13 +21691,13 @@ const Body = ()=>{
                                 children: "Search"
                             }, void 0, false, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 211,
+                                lineNumber: 212,
                                 columnNumber: 11
                             }, undefined)
                         ]
                     }, void 0, true, {
                         fileName: "src/components/Body.jsx",
-                        lineNumber: 203,
+                        lineNumber: 201,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
@@ -21678,7 +21705,7 @@ const Body = ()=>{
                         children: "Top Rated Restaurants"
                     }, void 0, false, {
                         fileName: "src/components/Body.jsx",
-                        lineNumber: 216,
+                        lineNumber: 215,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
@@ -21686,13 +21713,13 @@ const Body = ()=>{
                         children: "Show All"
                     }, void 0, false, {
                         fileName: "src/components/Body.jsx",
-                        lineNumber: 220,
+                        lineNumber: 219,
                         columnNumber: 9
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 201,
+                lineNumber: 200,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
@@ -21702,7 +21729,7 @@ const Body = ()=>{
                 ]
             }, void 0, true, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 227,
+                lineNumber: 223,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -21711,9 +21738,9 @@ const Body = ()=>{
                     children: "No restaurants found!"
                 }, void 0, false, {
                     fileName: "src/components/Body.jsx",
-                    lineNumber: 235,
+                    lineNumber: 228,
                     columnNumber: 11
-                }, undefined) : filteredRestaurants.map((restaurant, index)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                }, undefined) : filteredRestaurants.map((restaurant)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
                         className: "restaurant-card",
                         style: {
                             backgroundColor: "#f0f0f0",
@@ -21736,7 +21763,7 @@ const Body = ()=>{
                                 }
                             }, void 0, false, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 254,
+                                lineNumber: 245,
                                 columnNumber: 17
                             }, undefined),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
@@ -21748,7 +21775,7 @@ const Body = ()=>{
                                 children: restaurant.name
                             }, void 0, false, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 271,
+                                lineNumber: 262,
                                 columnNumber: 15
                             }, undefined),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
@@ -21763,7 +21790,7 @@ const Body = ()=>{
                                 children: restaurant.cuisines?.join(", ")
                             }, void 0, false, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 282,
+                                lineNumber: 273,
                                 columnNumber: 15
                             }, undefined),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -21790,7 +21817,7 @@ const Body = ()=>{
                                         ]
                                     }, void 0, true, {
                                         fileName: "src/components/Body.jsx",
-                                        lineNumber: 307,
+                                        lineNumber: 297,
                                         columnNumber: 17
                                     }, undefined),
                                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("span", {
@@ -21801,24 +21828,24 @@ const Body = ()=>{
                                         children: restaurant.areaName
                                     }, void 0, false, {
                                         fileName: "src/components/Body.jsx",
-                                        lineNumber: 319,
+                                        lineNumber: 309,
                                         columnNumber: 17
                                     }, undefined)
                                 ]
                             }, void 0, true, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 296,
+                                lineNumber: 287,
                                 columnNumber: 15
                             }, undefined)
                         ]
-                    }, `${restaurant.id}-${index}`, true, {
+                    }, restaurant.id, true, {
                         fileName: "src/components/Body.jsx",
-                        lineNumber: 239,
+                        lineNumber: 231,
                         columnNumber: 13
                     }, undefined))
             }, void 0, false, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 232,
+                lineNumber: 226,
                 columnNumber: 7
             }, undefined),
             nextOffset && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -21841,12 +21868,12 @@ const Body = ()=>{
                     children: loadingMore ? "Loading..." : "Load More Restaurants"
                 }, void 0, false, {
                     fileName: "src/components/Body.jsx",
-                    lineNumber: 339,
+                    lineNumber: 326,
                     columnNumber: 11
                 }, undefined)
             }, void 0, false, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 337,
+                lineNumber: 325,
                 columnNumber: 9
             }, undefined),
             !nextOffset && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
@@ -21856,7 +21883,7 @@ const Body = ()=>{
                 children: "No more restaurants available."
             }, void 0, false, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 359,
+                lineNumber: 345,
                 columnNumber: 9
             }, undefined)
         ]
@@ -21877,7 +21904,81 @@ $RefreshReg$(_c, "Body");
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"lU1xT":[function(require,module,exports,__globalThis) {
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","./Shimmer":"hJyAf"}],"hJyAf":[function(require,module,exports,__globalThis) {
+var $parcel$ReactRefreshHelpers$ca0f = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
+$parcel$ReactRefreshHelpers$ca0f.init();
+var prevRefreshReg = globalThis.$RefreshReg$;
+var prevRefreshSig = globalThis.$RefreshSig$;
+$parcel$ReactRefreshHelpers$ca0f.prelude(module);
+
+try {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _jsxDevRuntime = require("react/jsx-dev-runtime");
+const shimmer = ()=>{
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "shimmer-card",
+        "aria-hidden": "true",
+        children: [
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                className: "shimmer-block shimmer-img"
+            }, void 0, false, {
+                fileName: "src/components/Shimmer.jsx",
+                lineNumber: 9,
+                columnNumber: 5
+            }, undefined),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                className: "shimmer-block shimmer-title"
+            }, void 0, false, {
+                fileName: "src/components/Shimmer.jsx",
+                lineNumber: 10,
+                columnNumber: 5
+            }, undefined),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                className: "shimmer-block shimmer-text"
+            }, void 0, false, {
+                fileName: "src/components/Shimmer.jsx",
+                lineNumber: 11,
+                columnNumber: 5
+            }, undefined),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                className: "shimmer-footer",
+                children: [
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                        className: "shimmer-block shimmer-badge"
+                    }, void 0, false, {
+                        fileName: "src/components/Shimmer.jsx",
+                        lineNumber: 13,
+                        columnNumber: 7
+                    }, undefined),
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                        className: "shimmer-block shimmer-area"
+                    }, void 0, false, {
+                        fileName: "src/components/Shimmer.jsx",
+                        lineNumber: 14,
+                        columnNumber: 7
+                    }, undefined)
+                ]
+            }, void 0, true, {
+                fileName: "src/components/Shimmer.jsx",
+                lineNumber: 12,
+                columnNumber: 5
+            }, undefined)
+        ]
+    }, void 0, true, {
+        fileName: "src/components/Shimmer.jsx",
+        lineNumber: 8,
+        columnNumber: 3
+    }, undefined);
+};
+exports.default = shimmer;
+
+  $parcel$ReactRefreshHelpers$ca0f.postlude(module);
+} finally {
+  globalThis.$RefreshReg$ = prevRefreshReg;
+  globalThis.$RefreshSig$ = prevRefreshSig;
+}
+},{"react/jsx-dev-runtime":"dVPUn","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"lU1xT":[function(require,module,exports,__globalThis) {
 var $parcel$ReactRefreshHelpers$cfa1 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
 $parcel$ReactRefreshHelpers$cfa1.init();
 var prevRefreshReg = globalThis.$RefreshReg$;
