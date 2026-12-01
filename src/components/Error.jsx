@@ -6,6 +6,7 @@ const Error = () => {
   return (
     <div>
       <h1>oops</h1>
+      <h3>{err.status}:{err.statusText}</h3>
     </div>
   );
 };
