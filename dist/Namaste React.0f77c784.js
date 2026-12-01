@@ -29498,7 +29498,7 @@ const RestaurantMenu = ()=>{
         fetchMenu();
     }, []);
     const fetchMenu = async ()=>{
-        const data = await fetch("https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=20.00240&lng=73.79450&restaurantId=1387202&catalog_qa=undefined&query=Biryani&submitAction=ENTER&source=collection");
+        const data = await fetch("corsproxy.io/https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=20.00240&lng=73.79450&restaurantId=1387202&catalog_qa=undefined&query=Biryani&submitAction=ENTER&source=collection");
         const json = await data.json();
         console.log(json);
     };
