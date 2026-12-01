@@ -15,8 +15,8 @@
   "author": "\"Mansi Kakarwal\"",
   "type": "commonjs",
   "scripts": {
-    "start":"parcel index.html",
-    "build":"parcel build index.html",
+    "start": "parcel index.html",
+    "build": "parcel build index.html",
     "test": "jest"
   },
   "devDependencies": {
@@ -24,9 +24,10 @@
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^6.30.6"
   },
-  "browserslist":[
+  "browserslist": [
     "last 2 versions"
   ]
 }
