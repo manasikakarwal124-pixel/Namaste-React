@@ -2,8 +2,12 @@ import {  useEffect } from "react";
 const RestaurantMenu=()=>{
 
     useEffect(()=>{
-
+fetchMenu();
     },[]);
+const fetchMenu=async()=>{
+    const data=await fetch
+}
+const data= data.json
 
     return(
 <div>

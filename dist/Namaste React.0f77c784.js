@@ -29494,21 +29494,27 @@ var _react = require("react");
 var _s = $RefreshSig$();
 const RestaurantMenu = ()=>{
     _s();
-    (0, _react.useEffect)(()=>{}, []);
+    (0, _react.useEffect)(()=>{
+        fetchMenu();
+    }, []);
+    const fetchMenu = async ()=>{
+        const data = await fetch;
+    };
+    const data = data.json;
     return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
         children: [
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h1", {
                 children: "Name of the Restaurant"
             }, void 0, false, {
                 fileName: "src/components/RestauratMenu.jsx",
-                lineNumber: 10,
+                lineNumber: 14,
                 columnNumber: 5
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
                 children: "Menu"
             }, void 0, false, {
                 fileName: "src/components/RestauratMenu.jsx",
-                lineNumber: 11,
+                lineNumber: 15,
                 columnNumber: 5
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
@@ -29517,33 +29523,33 @@ const RestaurantMenu = ()=>{
                         children: "biryani"
                     }, void 0, false, {
                         fileName: "src/components/RestauratMenu.jsx",
-                        lineNumber: 13,
+                        lineNumber: 17,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                         children: "burger"
                     }, void 0, false, {
                         fileName: "src/components/RestauratMenu.jsx",
-                        lineNumber: 14,
+                        lineNumber: 18,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                         children: "diet coke"
                     }, void 0, false, {
                         fileName: "src/components/RestauratMenu.jsx",
-                        lineNumber: 15,
+                        lineNumber: 19,
                         columnNumber: 9
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/components/RestauratMenu.jsx",
-                lineNumber: 12,
+                lineNumber: 16,
                 columnNumber: 5
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/components/RestauratMenu.jsx",
-        lineNumber: 9,
+        lineNumber: 13,
         columnNumber: 1
     }, undefined);
 };
