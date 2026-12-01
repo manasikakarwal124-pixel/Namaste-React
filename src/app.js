@@ -36,12 +36,19 @@ const appRouter = createBrowserRouter([
   {
     path:"/",
     element:<AppLayout/>,
-    errorElement:<Error/>,
-  },
+    children:[
   {
     path:"/About",
     element:<About/>
   },
+  {
+    path:"/contact",
+    element:<contact/>,
+  },
+    ],
+    errorElement:<Error/>,
+  },
+
 ]);
 // Rendering
 const root = ReactDOM.createRoot(

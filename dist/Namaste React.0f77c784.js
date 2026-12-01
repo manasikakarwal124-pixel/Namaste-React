@@ -778,18 +778,28 @@ const appRouter = (0, _reactRouterDom.createBrowserRouter)([
             lineNumber: 38,
             columnNumber: 13
         }, undefined),
+        children: [
+            {
+                path: "/About",
+                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _aboutDefault.default), {}, void 0, false, {
+                    fileName: "src/app.js",
+                    lineNumber: 42,
+                    columnNumber: 13
+                }, undefined)
+            },
+            {
+                path: "/contact",
+                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("contact", {}, void 0, false, {
+                    fileName: "src/app.js",
+                    lineNumber: 46,
+                    columnNumber: 13
+                }, undefined)
+            }
+        ],
         errorElement: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _errorDefault.default), {}, void 0, false, {
             fileName: "src/app.js",
-            lineNumber: 39,
+            lineNumber: 49,
             columnNumber: 18
-        }, undefined)
-    },
-    {
-        path: "/About",
-        element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _aboutDefault.default), {}, void 0, false, {
-            fileName: "src/app.js",
-            lineNumber: 43,
-            columnNumber: 13
         }, undefined)
     }
 ]);
@@ -799,7 +809,7 @@ root.render(/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.RouterP
     router: appRouter
 }, void 0, false, {
     fileName: "src/app.js",
-    lineNumber: 51,
+    lineNumber: 58,
     columnNumber: 13
 }, undefined));
 var _c;
