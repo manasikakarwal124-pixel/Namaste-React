@@ -1,60 +1,82 @@
-
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 
 const RestaurantMenu = () => {
-   const [resInfo,setResInfo]=useState(null);
+  const { resId } = useParams();
+  const [resInfo, setResInfo] = useState(null);
+  const [error, setError] = useState(null);
+
   useEffect(() => {
     fetchMenu();
-  }, []);
+  }, [resId]);
 
+  const fetchMenu = async () => {
+    try {
+      setError(null);
+      setResInfo(null);
 
-const fetchMenu = async () => {
-  try {
-    const url =
-      "https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=20.00240&lng=73.79450&restaurantId=1335712&catalog_qa=undefined&query=Pizza&submitAction=ENTER&source=collection";
+      const url =
+        `/swiggy/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true` +
+        `&lat=20.00240&lng=73.79450&restaurantId=${resId}&submitAction=ENTER`;
 
-    console.log("FETCH STARTED");
+      const response = await fetch(url);
+      const contentType = response.headers.get("content-type") || "";
 
-    const response = await fetch(url);
+      if (!response.ok || !contentType.includes("application/json")) {
+        const text = await response.text();
+        console.log("Status:", response.status);
+        console.log("Content-Type:", contentType);
+        console.log("Body preview:", text.slice(0, 300));
+        throw new Error(`API did not return JSON (status ${response.status})`);
+      }
 
-    console.log("Response URL:", response.url);
-    console.log("Response Type:", response.type);
-    console.log("Status:", response.status);
-    console.log("Redirected:", response.redirected);
+      const json = await response.json();
+      setResInfo(json?.data);
+    } catch (err) {
+      console.error("Fetch Error:", err);
+      setError(err.message);
+    }
+  };
 
-    console.log(
-      "Response Headers:",
-      [...response.headers.entries()]
-    );
+  if (error) return <h2>Something went wrong: {error}</h2>;
+  if (resInfo === null) return <h2>Loading...</h2>;
 
-    const text = await response.text();
+  // Restaurant details
+  const info =
+    resInfo?.cards?.find((c) => c?.card?.card?.info)?.card?.card?.info || {};
+  const { name, cuisines, costForTwoMessage } = info;
 
-    console.log("Response Length:", text.length);
-    console.log("Response Body:", text);
+  // Menu categories
+  const regularCards =
+    resInfo?.cards?.find((c) => c?.groupedCard)?.groupedCard?.cardGroupMap
+      ?.REGULAR?.cards || [];
 
-    const resources = performance
-      .getEntriesByType("resource")
-      .filter(entry => entry.name.includes("swiggy.com"));
+  const categories = regularCards.filter((c) => c?.card?.card?.itemCards);
 
-    console.log("Swiggy Resources:", resources);
-
-  } catch (error) {
-    console.error("Fetch Error:", error);
-  }
-};
-const {name,cuisines,costForTwoMessage}=
-resInfo?.cards[0]?.card?.card?.info?.name
   return (
     <div className="menu">
       <h1>{name}</h1>
-      <h3>{cuisines}</h3>
+      <h3>{cuisines?.join(", ")}</h3>
       <h3>{costForTwoMessage}</h3>
+
       <h2>Menu</h2>
-      <ul>
-        <li>Biryani</li>
-        <li>Burger</li>
-        <li>Diet Coke</li>
-      </ul>
+      {categories.length === 0 && <p>No menu items found.</p>}
+
+      {categories.map((cat) => (
+        <div key={cat.card.card.title}>
+          <h3>
+            {cat.card.card.title} ({cat.card.card.itemCards.length})
+          </h3>
+          <ul>
+            {cat.card.card.itemCards.map((item) => (
+              <li key={item.card.info.id}>
+                {item.card.info.name} - Rs.{" "}
+                {(item.card.info.price || item.card.info.defaultPrice || 0) / 100}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 };

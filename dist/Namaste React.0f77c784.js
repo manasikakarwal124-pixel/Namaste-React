@@ -29490,35 +29490,62 @@ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _jsxDevRuntime = require("react/jsx-dev-runtime");
 var _react = require("react");
+var _reactRouterDom = require("react-router-dom");
 var _s = $RefreshSig$();
 const RestaurantMenu = ()=>{
     _s();
+    const { resId } = (0, _reactRouterDom.useParams)();
     const [resInfo, setResInfo] = (0, _react.useState)(null);
+    const [error, setError] = (0, _react.useState)(null);
     (0, _react.useEffect)(()=>{
         fetchMenu();
-    }, []);
+    }, [
+        resId
+    ]);
     const fetchMenu = async ()=>{
         try {
-            const url = "https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=20.00240&lng=73.79450&restaurantId=1335712&catalog_qa=undefined&query=Pizza&submitAction=ENTER&source=collection";
-            console.log("FETCH STARTED");
+            setError(null);
+            setResInfo(null);
+            const url = `/swiggy/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true` + `&lat=20.00240&lng=73.79450&restaurantId=${resId}&submitAction=ENTER`;
             const response = await fetch(url);
-            console.log("Response URL:", response.url);
-            console.log("Response Type:", response.type);
-            console.log("Status:", response.status);
-            console.log("Redirected:", response.redirected);
-            console.log("Response Headers:", [
-                ...response.headers.entries()
-            ]);
-            const text = await response.text();
-            console.log("Response Length:", text.length);
-            console.log("Response Body:", text);
-            const resources = performance.getEntriesByType("resource").filter((entry)=>entry.name.includes("swiggy.com"));
-            console.log("Swiggy Resources:", resources);
-        } catch (error) {
-            console.error("Fetch Error:", error);
+            const contentType = response.headers.get("content-type") || "";
+            if (!response.ok || !contentType.includes("application/json")) {
+                const text = await response.text();
+                console.log("Status:", response.status);
+                console.log("Content-Type:", contentType);
+                console.log("Body preview:", text.slice(0, 300));
+                throw new Error(`API did not return JSON (status ${response.status})`);
+            }
+            const json = await response.json();
+            setResInfo(json?.data);
+        } catch (err) {
+            console.error("Fetch Error:", err);
+            setError(err.message);
         }
     };
-    const { name, cuisines, costForTwoMessage } = resInfo?.cards[0]?.card?.card?.info?.name;
+    if (error) return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
+        children: [
+            "Something went wrong: ",
+            error
+        ]
+    }, void 0, true, {
+        fileName: "src/components/RestaurantMenu.jsx",
+        lineNumber: 41,
+        columnNumber: 21
+    }, undefined);
+    if (resInfo === null) return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
+        children: "Loading..."
+    }, void 0, false, {
+        fileName: "src/components/RestaurantMenu.jsx",
+        lineNumber: 42,
+        columnNumber: 32
+    }, undefined);
+    // Restaurant details
+    const info = resInfo?.cards?.find((c)=>c?.card?.card?.info)?.card?.card?.info || {};
+    const { name, cuisines, costForTwoMessage } = info;
+    // Menu categories
+    const regularCards = resInfo?.cards?.find((c)=>c?.groupedCard)?.groupedCard?.cardGroupMap?.REGULAR?.cards || [];
+    const categories = regularCards.filter((c)=>c?.card?.card?.itemCards);
     return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
         className: "menu",
         children: [
@@ -29526,67 +29553,87 @@ const RestaurantMenu = ()=>{
                 children: name
             }, void 0, false, {
                 fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 49,
+                lineNumber: 58,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
-                children: cuisines
+                children: cuisines?.join(", ")
             }, void 0, false, {
                 fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 50,
+                lineNumber: 59,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
                 children: costForTwoMessage
             }, void 0, false, {
                 fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 51,
+                lineNumber: 60,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
                 children: "Menu"
             }, void 0, false, {
                 fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 52,
+                lineNumber: 62,
                 columnNumber: 7
             }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
-                children: [
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                        children: "Biryani"
-                    }, void 0, false, {
-                        fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 54,
-                        columnNumber: 9
-                    }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                        children: "Burger"
-                    }, void 0, false, {
-                        fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 55,
-                        columnNumber: 9
-                    }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                        children: "Diet Coke"
-                    }, void 0, false, {
-                        fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 56,
-                        columnNumber: 9
-                    }, undefined)
-                ]
-            }, void 0, true, {
+            categories.length === 0 && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
+                children: "No menu items found."
+            }, void 0, false, {
                 fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 53,
-                columnNumber: 7
-            }, undefined)
+                lineNumber: 63,
+                columnNumber: 35
+            }, undefined),
+            categories.map((cat)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                    children: [
+                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
+                            children: [
+                                cat.card.card.title,
+                                " (",
+                                cat.card.card.itemCards.length,
+                                ")"
+                            ]
+                        }, void 0, true, {
+                            fileName: "src/components/RestaurantMenu.jsx",
+                            lineNumber: 67,
+                            columnNumber: 11
+                        }, undefined),
+                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
+                            children: cat.card.card.itemCards.map((item)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                    children: [
+                                        item.card.info.name,
+                                        " - Rs.",
+                                        " ",
+                                        (item.card.info.price || item.card.info.defaultPrice || 0) / 100
+                                    ]
+                                }, item.card.info.id, true, {
+                                    fileName: "src/components/RestaurantMenu.jsx",
+                                    lineNumber: 72,
+                                    columnNumber: 15
+                                }, undefined))
+                        }, void 0, false, {
+                            fileName: "src/components/RestaurantMenu.jsx",
+                            lineNumber: 70,
+                            columnNumber: 11
+                        }, undefined)
+                    ]
+                }, cat.card.card.title, true, {
+                    fileName: "src/components/RestaurantMenu.jsx",
+                    lineNumber: 66,
+                    columnNumber: 9
+                }, undefined))
         ]
     }, void 0, true, {
         fileName: "src/components/RestaurantMenu.jsx",
-        lineNumber: 48,
+        lineNumber: 57,
         columnNumber: 5
     }, undefined);
 };
-_s(RestaurantMenu, "K9nkEcGt5e6k3SOY/uTIF5CUxhg=");
+_s(RestaurantMenu, "ssoVnUIOKwXEpqBZ7Kg+P59Aw5I=", false, function() {
+    return [
+        (0, _reactRouterDom.useParams)
+    ];
+});
 _c = RestaurantMenu;
 exports.default = RestaurantMenu;
 var _c;
@@ -29597,6 +29644,6 @@ $RefreshReg$(_c, "RestaurantMenu");
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}]},["7wZbQ","2R06K"], "2R06K", "parcelRequire164e", {}, null, null, "http://localhost:1234")
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-router-dom":"61z4w","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}]},["7wZbQ","2R06K"], "2R06K", "parcelRequire164e", {}, null, null, "http://localhost:1234")
 
 //# sourceMappingURL=Namaste React.0f77c784.js.map
