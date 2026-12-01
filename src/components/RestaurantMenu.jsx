@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 
 const RestaurantMenu = () => {
-
+   const [resInfo,setResInfo]=useState(null);
   useEffect(() => {
     fetchMenu();
   }, []);

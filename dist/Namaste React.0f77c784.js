@@ -29493,6 +29493,7 @@ var _react = require("react");
 var _s = $RefreshSig$();
 const RestaurantMenu = ()=>{
     _s();
+    const [resInfo, setResInfo] = useState(null);
     (0, _react.useEffect)(()=>{
         fetchMenu();
     }, []);
@@ -29569,7 +29570,7 @@ const RestaurantMenu = ()=>{
         columnNumber: 5
     }, undefined);
 };
-_s(RestaurantMenu, "OD7bBpZva5O2jO+Puf00hKivP7c=");
+_s(RestaurantMenu, "K9nkEcGt5e6k3SOY/uTIF5CUxhg=");
 _c = RestaurantMenu;
 exports.default = RestaurantMenu;
 var _c;
