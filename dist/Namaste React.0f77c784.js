@@ -760,8 +760,7 @@ const AppLayout = ()=>{
                 fileName: "src/app.js",
                 lineNumber: 32,
                 columnNumber: 7
-            }, undefined),
-            "//this will filled outlet with children according to situation"
+            }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/app.js",

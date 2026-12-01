@@ -8,9 +8,9 @@ import Error from "./components/Error";
 import Contact from "./components/Contact";
 import { Link } from "react-router-dom";
 import { createBrowserRouter,Outlet,RouterProvider } from "react-router-dom";
-import RestaurantMenu from "./components/RestauratMenu";
+import RestaurantMenu from "./components/RestaurantMenu";
 import Footer from "./components/Footer";
-import RestaurantMenu from "./components/RestauratMenu";
+
 // Header Component
 
 // Restaurant Card Component
@@ -29,7 +29,7 @@ const AppLayout = () => {
   return (
     <div className="app">
       <Header />
-      <Outlet/>//this will filled outlet with children according to situation
+      <Outlet/>
     </div>
   );
 };
