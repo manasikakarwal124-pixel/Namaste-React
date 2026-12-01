@@ -18,6 +18,14 @@ const fetchMenu = async () => {
 console.log("Requested URL:", response.url);
 console.log("Response Type:", response.type);
 console.log("Status:", response.status);
+
+const resources = performance.getEntriesByType("resource");
+
+const swiggyRequests = resources.filter((item) =>
+  item.name.includes("swiggy.com")
+);
+
+console.log("Swiggy resource entries:", swiggyRequests);
     const text = await response.text();
 
     console.log("3. Response received:", text.length);

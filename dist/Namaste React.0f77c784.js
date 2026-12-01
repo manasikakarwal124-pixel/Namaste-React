@@ -29503,6 +29503,9 @@ const RestaurantMenu = ()=>{
             console.log("Requested URL:", response.url);
             console.log("Response Type:", response.type);
             console.log("Status:", response.status);
+            const resources = performance.getEntriesByType("resource");
+            const swiggyRequests = resources.filter((item)=>item.name.includes("swiggy.com"));
+            console.log("Swiggy resource entries:", swiggyRequests);
             const text = await response.text();
             console.log("3. Response received:", text.length);
         } catch (error) {
@@ -29515,14 +29518,14 @@ const RestaurantMenu = ()=>{
                 children: "Name of the Restaurant"
             }, void 0, false, {
                 fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 32,
+                lineNumber: 40,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
                 children: "Menu"
             }, void 0, false, {
                 fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 33,
+                lineNumber: 41,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
@@ -29531,33 +29534,33 @@ const RestaurantMenu = ()=>{
                         children: "Biryani"
                     }, void 0, false, {
                         fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 35,
+                        lineNumber: 43,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                         children: "Burger"
                     }, void 0, false, {
                         fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 36,
+                        lineNumber: 44,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                         children: "Diet Coke"
                     }, void 0, false, {
                         fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 37,
+                        lineNumber: 45,
                         columnNumber: 9
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 34,
+                lineNumber: 42,
                 columnNumber: 7
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/components/RestaurantMenu.jsx",
-        lineNumber: 31,
+        lineNumber: 39,
         columnNumber: 5
     }, undefined);
 };
