@@ -5,6 +5,7 @@ import Header from "./components/Header";
 import Body from "./components/Body";
 import About from "./components/About";
 import Error from "./components/Error";
+import Contact from "./components/Contact";
 import { Link } from "react-router-dom";
 import { createBrowserRouter,Outlet,RouterProvider } from "react-router-dom";
 
@@ -47,7 +48,7 @@ const appRouter = createBrowserRouter([
   },
   {
     path:"/contact",
-    element:<contact/>,
+    element:<Contact/>,
   },
     ],
     errorElement:<Error/>,
