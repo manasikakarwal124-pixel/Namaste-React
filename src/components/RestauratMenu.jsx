@@ -1,4 +1,10 @@
+import {  useEffect } from "react";
 const RestaurantMenu=()=>{
+
+    useEffect(()=>{
+
+    });
+
     return(
 <div>
     <h1>Name of the Restaurant</h1>
