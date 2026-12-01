@@ -1,7 +1,6 @@
 import {  useEffect } from "react";
 const RestaurantMenu=()=>{
-
-    useEffect(()=>{
+useEffect(()=>{
 fetchMenu();
     },[]);
 const fetchMenu = async()=>{
