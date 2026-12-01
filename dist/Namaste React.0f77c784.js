@@ -19227,7 +19227,7 @@ const Header = ()=>{
                         }, undefined),
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                             children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.Link), {
-                                to: "/cart",
+                                to: "/Cart",
                                 children: "Cart"
                             }, void 0, false, {
                                 fileName: "src/components/Header.jsx",

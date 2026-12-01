@@ -15,7 +15,7 @@ const Header = () => {
         <li><Link to="/">Home</Link></li>
         <li><Link to="/about">About Us</Link></li>
         <li><Link to="/Contact">Contact Us</Link></li>
-        <li><Link to="/cart">Cart</Link></li>
+        <li><Link to="/Cart">Cart</Link></li>
       </ul>
     </div>
     </div>
