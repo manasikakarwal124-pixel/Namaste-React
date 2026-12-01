@@ -738,8 +738,8 @@ var _errorDefault = parcelHelpers.interopDefault(_error);
 var _contact = require("./components/Contact");
 var _contactDefault = parcelHelpers.interopDefault(_contact);
 var _reactRouterDom = require("react-router-dom");
-var _restauratMenu = require("./components/RestauratMenu");
-var _restauratMenuDefault = parcelHelpers.interopDefault(_restauratMenu);
+var _restaurantMenu = require("./components/RestaurantMenu");
+var _restaurantMenuDefault = parcelHelpers.interopDefault(_restaurantMenu);
 var _footer = require("./components/Footer");
 var _footerDefault = parcelHelpers.interopDefault(_footer);
 // Header Component
@@ -804,7 +804,7 @@ const appRouter = (0, _reactRouterDom.createBrowserRouter)([
             },
             {
                 path: "/restaurants/:resId",
-                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _restauratMenuDefault.default), {}, void 0, false, {
+                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _restaurantMenuDefault.default), {}, void 0, false, {
                     fileName: "src/app.js",
                     lineNumber: 56,
                     columnNumber: 13
@@ -835,7 +835,7 @@ $RefreshReg$(_c, "AppLayout");
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-dom/client":"hrvwu","./components/Header":"8BCUx","./components/Body":"c4zl2","./components/About":"aOGfJ","react-router-dom":"61z4w","./components/Footer":"lU1xT","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","./components/Error":"iEFdl","./components/Contact":"d75GN","./components/RestauratMenu":"jmbOm"}],"dVPUn":[function(require,module,exports,__globalThis) {
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-dom/client":"hrvwu","./components/Header":"8BCUx","./components/Body":"c4zl2","./components/About":"aOGfJ","react-router-dom":"61z4w","./components/Footer":"lU1xT","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","./components/Error":"iEFdl","./components/Contact":"d75GN","./components/RestaurantMenu":"92tsq"}],"dVPUn":[function(require,module,exports,__globalThis) {
 'use strict';
 module.exports = require("ee51401569654d91");
 
@@ -29478,12 +29478,12 @@ $RefreshReg$(_c, "Contact");
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"jmbOm":[function(require,module,exports,__globalThis) {
-var $parcel$ReactRefreshHelpers$e4f7 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
-$parcel$ReactRefreshHelpers$e4f7.init();
+},{"react/jsx-dev-runtime":"dVPUn","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"92tsq":[function(require,module,exports,__globalThis) {
+var $parcel$ReactRefreshHelpers$0cb6 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
+$parcel$ReactRefreshHelpers$0cb6.init();
 var prevRefreshReg = globalThis.$RefreshReg$;
 var prevRefreshSig = globalThis.$RefreshSig$;
-$parcel$ReactRefreshHelpers$e4f7.prelude(module);
+$parcel$ReactRefreshHelpers$0cb6.prelude(module);
 
 try {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -29506,14 +29506,14 @@ const RestaurantMenu = ()=>{
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h1", {
                 children: "Name of the Restaurant"
             }, void 0, false, {
-                fileName: "src/components/RestauratMenu.jsx",
+                fileName: "src/components/RestaurantMenu.jsx",
                 lineNumber: 17,
                 columnNumber: 5
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
                 children: "Menu"
             }, void 0, false, {
-                fileName: "src/components/RestauratMenu.jsx",
+                fileName: "src/components/RestaurantMenu.jsx",
                 lineNumber: 18,
                 columnNumber: 5
             }, undefined),
@@ -29522,33 +29522,33 @@ const RestaurantMenu = ()=>{
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                         children: "biryani"
                     }, void 0, false, {
-                        fileName: "src/components/RestauratMenu.jsx",
+                        fileName: "src/components/RestaurantMenu.jsx",
                         lineNumber: 20,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                         children: "burger"
                     }, void 0, false, {
-                        fileName: "src/components/RestauratMenu.jsx",
+                        fileName: "src/components/RestaurantMenu.jsx",
                         lineNumber: 21,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                         children: "diet coke"
                     }, void 0, false, {
-                        fileName: "src/components/RestauratMenu.jsx",
+                        fileName: "src/components/RestaurantMenu.jsx",
                         lineNumber: 22,
                         columnNumber: 9
                     }, undefined)
                 ]
             }, void 0, true, {
-                fileName: "src/components/RestauratMenu.jsx",
+                fileName: "src/components/RestaurantMenu.jsx",
                 lineNumber: 19,
                 columnNumber: 5
             }, undefined)
         ]
     }, void 0, true, {
-        fileName: "src/components/RestauratMenu.jsx",
+        fileName: "src/components/RestaurantMenu.jsx",
         lineNumber: 16,
         columnNumber: 1
     }, undefined);
@@ -29559,7 +29559,7 @@ exports.default = RestaurantMenu;
 var _c;
 $RefreshReg$(_c, "RestaurantMenu");
 
-  $parcel$ReactRefreshHelpers$e4f7.postlude(module);
+  $parcel$ReactRefreshHelpers$0cb6.postlude(module);
 } finally {
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
