@@ -7,36 +7,25 @@ const RestaurantMenu = () => {
     fetchMenu();
   }, []);
 
-  const fetchMenu = async () => {
-    try {
-      const response = await fetch(
-        "https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=20.00240&lng=73.79450&restaurantId=1335712&catalog_qa=undefined&query=Pizza&submitAction=ENTER&source=collection"
-      );
+const fetchMenu = async () => {
+  try {
+    console.log("1. fetchMenu started");
 
-      console.log("Status:", response.status);
-      console.log("Content Type:", response.headers.get("content-type"));
+    const response = await fetch(
+      "YOUR_SWIGGY_API_URL"
+    );
 
-      const text = await response.text();
+    console.log("2. Fetch completed");
+    console.log("Status:", response.status);
 
-      console.log("Response length:", text.length);
-      console.log("Response:", text.slice(0, 500));
+    const text = await response.text();
 
-      if (!response.ok) {
-        throw new Error(`HTTP Error: ${response.status}`);
-      }
+    console.log("3. Response received:", text.length);
 
-      if (!text.trim()) {
-        throw new Error("Swiggy returned an empty response");
-      }
-
-      const json = JSON.parse(text);
-
-      console.log("Restaurant Menu:", json);
-
-    } catch (error) {
-      console.error("Menu Fetch Error:", error);
-    }
-  };
+  } catch (error) {
+    console.error("Fetch failed:", error);
+  }
+};
 
   return (
     <div>

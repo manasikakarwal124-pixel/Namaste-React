@@ -29498,18 +29498,14 @@ const RestaurantMenu = ()=>{
     }, []);
     const fetchMenu = async ()=>{
         try {
-            const response = await fetch("https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=20.00240&lng=73.79450&restaurantId=1335712&catalog_qa=undefined&query=Pizza&submitAction=ENTER&source=collection");
+            console.log("1. fetchMenu started");
+            const response = await fetch("YOUR_SWIGGY_API_URL");
+            console.log("2. Fetch completed");
             console.log("Status:", response.status);
-            console.log("Content Type:", response.headers.get("content-type"));
             const text = await response.text();
-            console.log("Response length:", text.length);
-            console.log("Response:", text.slice(0, 500));
-            if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
-            if (!text.trim()) throw new Error("Swiggy returned an empty response");
-            const json = JSON.parse(text);
-            console.log("Restaurant Menu:", json);
+            console.log("3. Response received:", text.length);
         } catch (error) {
-            console.error("Menu Fetch Error:", error);
+            console.error("Fetch failed:", error);
         }
     };
     return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -29518,14 +29514,14 @@ const RestaurantMenu = ()=>{
                 children: "Name of the Restaurant"
             }, void 0, false, {
                 fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 43,
+                lineNumber: 32,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
                 children: "Menu"
             }, void 0, false, {
                 fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 44,
+                lineNumber: 33,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
@@ -29534,33 +29530,33 @@ const RestaurantMenu = ()=>{
                         children: "Biryani"
                     }, void 0, false, {
                         fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 46,
+                        lineNumber: 35,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                         children: "Burger"
                     }, void 0, false, {
                         fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 47,
+                        lineNumber: 36,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                         children: "Diet Coke"
                     }, void 0, false, {
                         fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 48,
+                        lineNumber: 37,
                         columnNumber: 9
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 45,
+                lineNumber: 34,
                 columnNumber: 7
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/components/RestaurantMenu.jsx",
-        lineNumber: 42,
+        lineNumber: 31,
         columnNumber: 5
     }, undefined);
 };
