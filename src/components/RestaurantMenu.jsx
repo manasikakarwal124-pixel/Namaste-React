@@ -7,31 +7,39 @@ const RestaurantMenu = () => {
     fetchMenu();
   }, []);
 
+
 const fetchMenu = async () => {
   try {
-    console.log("1. fetchMenu started");
+    const url =
+      "https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=20.00240&lng=73.79450&restaurantId=1335712&catalog_qa=undefined&query=Pizza&submitAction=ENTER&source=collection";
 
-   const response = await fetch(
-  "YOUR_SWIGGY_API_URL"
-);
+    console.log("FETCH STARTED");
 
-console.log("Requested URL:", response.url);
-console.log("Response Type:", response.type);
-console.log("Status:", response.status);
+    const response = await fetch(url);
 
-const resources = performance.getEntriesByType("resource");
+    console.log("Response URL:", response.url);
+    console.log("Response Type:", response.type);
+    console.log("Status:", response.status);
+    console.log("Redirected:", response.redirected);
 
-const swiggyRequests = resources.filter((item) =>
-  item.name.includes("swiggy.com")
-);
+    console.log(
+      "Response Headers:",
+      [...response.headers.entries()]
+    );
 
-console.log("Swiggy resource entries:", swiggyRequests);
     const text = await response.text();
 
-    console.log("3. Response received:", text.length);
+    console.log("Response Length:", text.length);
+    console.log("Response Body:", text);
+
+    const resources = performance
+      .getEntriesByType("resource")
+      .filter(entry => entry.name.includes("swiggy.com"));
+
+    console.log("Swiggy Resources:", resources);
 
   } catch (error) {
-    console.error("Fetch failed:", error);
+    console.error("Fetch Error:", error);
   }
 };
 
