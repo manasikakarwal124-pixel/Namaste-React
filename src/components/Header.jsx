@@ -12,8 +12,8 @@ const Header = () => {
       <div className="nav-items">
         <ul>
           <li>Home</li>
-          <li>About us</li>
-          <li>Contact us</li>
+          <li><link to="/About">About </link>About us</li>
+          <li><link to="/contact">contact </link>Contact us</li>
           <li>Cart</li>
         </ul>
       </div>

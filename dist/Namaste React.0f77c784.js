@@ -19179,15 +19179,35 @@ const Header = ()=>{
                             columnNumber: 11
                         }, undefined),
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                            children: "About us"
-                        }, void 0, false, {
+                            children: [
+                                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("link", {
+                                    to: "/About",
+                                    children: "About "
+                                }, void 0, false, {
+                                    fileName: "src/components/Header.jsx",
+                                    lineNumber: 15,
+                                    columnNumber: 15
+                                }, undefined),
+                                "About us"
+                            ]
+                        }, void 0, true, {
                             fileName: "src/components/Header.jsx",
                             lineNumber: 15,
                             columnNumber: 11
                         }, undefined),
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                            children: "Contact us"
-                        }, void 0, false, {
+                            children: [
+                                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("link", {
+                                    to: "/contact",
+                                    children: "contact "
+                                }, void 0, false, {
+                                    fileName: "src/components/Header.jsx",
+                                    lineNumber: 16,
+                                    columnNumber: 15
+                                }, undefined),
+                                "Contact us"
+                            ]
+                        }, void 0, true, {
                             fileName: "src/components/Header.jsx",
                             lineNumber: 16,
                             columnNumber: 11
