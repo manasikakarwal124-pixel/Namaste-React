@@ -1,57 +1,32 @@
-
 import { useEffect } from "react";
 
 const RestaurantMenu = () => {
-
   useEffect(() => {
+    console.log("RestaurantMenu component mounted");
     fetchMenu();
   }, []);
 
+  const fetchMenu = async () => {
+    console.log("Swiggy API fetch started");
 
-const fetchMenu = async () => {
-  try {
-    const url =
-      "https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=20.00240&lng=73.79450&restaurantId=1335712&catalog_qa=undefined&query=Pizza&submitAction=ENTER&source=collection";
+    try {
+      const response = await fetch(
+        "YOUR_SWIGGY_MENU_API_URL"
+      );
 
-    console.log("FETCH STARTED");
+      console.log("Response received:", response);
+      const data = await response.json();
 
-    const response = await fetch(url);
-
-    console.log("Response URL:", response.url);
-    console.log("Response Type:", response.type);
-    console.log("Status:", response.status);
-    console.log("Redirected:", response.redirected);
-
-    console.log(
-      "Response Headers:",
-      [...response.headers.entries()]
-    );
-
-    const text = await response.text();
-
-    console.log("Response Length:", text.length);
-    console.log("Response Body:", text);
-
-    const resources = performance
-      .getEntriesByType("resource")
-      .filter(entry => entry.name.includes("swiggy.com"));
-
-    console.log("Swiggy Resources:", resources);
-
-  } catch (error) {
-    console.error("Fetch Error:", error);
-  }
-};
+      console.log("Swiggy menu data:", data);
+    } catch (error) {
+      console.error("API Error:", error);
+    }
+  };
 
   return (
     <div>
       <h1>Name of the Restaurant</h1>
       <h2>Menu</h2>
-      <ul>
-        <li>Biryani</li>
-        <li>Burger</li>
-        <li>Diet Coke</li>
-      </ul>
     </div>
   );
 };
