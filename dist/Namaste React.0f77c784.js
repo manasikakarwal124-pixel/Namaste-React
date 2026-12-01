@@ -29346,12 +29346,12 @@ const Error = ()=>{
             children: "oops"
         }, void 0, false, {
             fileName: "src/components/Error.jsx",
-            lineNumber: 4,
+            lineNumber: 6,
             columnNumber: 7
         }, undefined)
     }, void 0, false, {
         fileName: "src/components/Error.jsx",
-        lineNumber: 3,
+        lineNumber: 5,
         columnNumber: 5
     }, undefined);
 };
