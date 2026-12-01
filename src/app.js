@@ -27,6 +27,8 @@ const AppLayout = () => {
     <div className="app">
       <Header />
       <Body />
+      <About/>
+      <contact/>
       <Footer />
     </div>
   );
