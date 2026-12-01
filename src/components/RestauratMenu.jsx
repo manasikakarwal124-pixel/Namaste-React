@@ -3,7 +3,7 @@ const RestaurantMenu=()=>{
 
     useEffect(()=>{
 
-    });
+    },[]);
 
     return(
 <div>
