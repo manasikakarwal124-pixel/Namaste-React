@@ -8,8 +8,9 @@ import Error from "./components/Error";
 import Contact from "./components/Contact";
 import { Link } from "react-router-dom";
 import { createBrowserRouter,Outlet,RouterProvider } from "react-router-dom";
-
+import RestaurantMenu from "./components/RestauratMenu";
 import Footer from "./components/Footer";
+import RestaurantMenu from "./components/RestauratMenu";
 // Header Component
 
 // Restaurant Card Component
@@ -49,6 +50,10 @@ const appRouter = createBrowserRouter([
   {
     path:"/contact",
     element:<Contact/>,
+  },
+  {
+    path:"/restaurants/:resId",
+    element:<RestaurantMenu/>
   },
     ],
     errorElement:<Error/>,
