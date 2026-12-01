@@ -44,8 +44,8 @@ const fetchMenu = async () => {
 };
 
   return (
-    <div>
-      <h1>Name of the Restaurant</h1>
+    <div className="menu">
+      <h1>{resInfo?.cards[0]?.card?.card?.info?.name}</h1>
       <h2>Menu</h2>
       <ul>
         <li>Biryani</li>

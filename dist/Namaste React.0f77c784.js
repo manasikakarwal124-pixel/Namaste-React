@@ -29519,9 +29519,10 @@ const RestaurantMenu = ()=>{
         }
     };
     return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "menu",
         children: [
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h1", {
-                children: "Name of the Restaurant"
+                children: resInfo?.cards[0]?.card?.card?.info?.name
             }, void 0, false, {
                 fileName: "src/components/RestaurantMenu.jsx",
                 lineNumber: 48,
