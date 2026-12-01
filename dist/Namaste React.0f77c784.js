@@ -29500,7 +29500,8 @@ const RestaurantMenu = ()=>{
         try {
             console.log("1. fetchMenu started");
             const response = await fetch("YOUR_SWIGGY_API_URL");
-            console.log("2. Fetch completed");
+            console.log("Requested URL:", response.url);
+            console.log("Response Type:", response.type);
             console.log("Status:", response.status);
             const text = await response.text();
             console.log("3. Response received:", text.length);
