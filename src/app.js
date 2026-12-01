@@ -5,7 +5,7 @@ import Header from "./components/Header";
 import Body from "./components/Body";
 import About from "./components/About";
 import Error from "./components/Error";
-import { createBrowserRouter,RouterProvider } from "react-router-dom";
+import { createBrowserRouter,Outlet,RouterProvider } from "react-router-dom";
 
 import Footer from "./components/Footer";
 // Header Component
@@ -26,10 +26,7 @@ const AppLayout = () => {
   return (
     <div className="app">
       <Header />
-      <Body />
-      <About/>
-      <contact/>
-      <Footer />
+      <Outlet/>//this will filled outlet with children according to situation
     </div>
   );
 };
@@ -39,6 +36,10 @@ const appRouter = createBrowserRouter([
     path:"/",
     element:<AppLayout/>,
     children:[
+      {
+        path:"/",
+        element:<Body/>,
+      },
   {
     path:"/About",
     element:<About/>
