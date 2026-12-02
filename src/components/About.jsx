@@ -1,15 +1,18 @@
 import User from "./User";
 import UserClass from "./UserClass";
-const About=()=>{
-    return(
-        <div>
-        <h1>About</h1>
-<User name={"manu(function)"}/>
+import React from "react";
 
+class About extends React.component{
+    render(){
+        return(
+            <div>
+            <h1>About</h1>
+             <UserClass/>
 
-<UserClass/>
-        </div>
-        
-    );
-};
+            </div>
+            
+        );
+    }
+}
+
 export default About;
