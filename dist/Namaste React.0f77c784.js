@@ -29437,7 +29437,8 @@ class UserClass extends (0, _reactDefault.default).Component {
     constructor(props){
         super(props);
         this.state = {
-            count: 0
+            count: 0,
+            count2: 2
         };
     }
     render() {
@@ -29452,39 +29453,40 @@ class UserClass extends (0, _reactDefault.default).Component {
                     ]
                 }, void 0, true, {
                     fileName: "src/components/UserClass.jsx",
-                    lineNumber: 18,
+                    lineNumber: 19,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
                     onClick: ()=>{
                         this.setState({
+                            count: this.state.count + 1,
                             count: this.state.count + 1
                         });
                     },
                     children: "count increse"
                 }, void 0, false, {
                     fileName: "src/components/UserClass.jsx",
-                    lineNumber: 19,
+                    lineNumber: 20,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
                     children: "Location: Pune"
                 }, void 0, false, {
                     fileName: "src/components/UserClass.jsx",
-                    lineNumber: 25,
+                    lineNumber: 27,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
                     children: "Contact: @manasikaka123@gmail.com"
                 }, void 0, false, {
                     fileName: "src/components/UserClass.jsx",
-                    lineNumber: 26,
+                    lineNumber: 28,
                     columnNumber: 17
                 }, this)
             ]
         }, void 0, true, {
             fileName: "src/components/UserClass.jsx",
-            lineNumber: 17,
+            lineNumber: 18,
             columnNumber: 13
         }, this);
     }
