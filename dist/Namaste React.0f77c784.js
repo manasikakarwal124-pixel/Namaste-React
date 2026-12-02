@@ -29328,6 +29328,9 @@ var _userClassDefault = parcelHelpers.interopDefault(_userClass);
 var _react = require("react");
 var _reactDefault = parcelHelpers.interopDefault(_react);
 class About extends (0, _reactDefault.default).component {
+    constructor(props){
+        super(props);
+    }
     render() {
         return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
             children: [
@@ -29335,18 +29338,18 @@ class About extends (0, _reactDefault.default).component {
                     children: "About"
                 }, void 0, false, {
                     fileName: "src/components/About.jsx",
-                    lineNumber: 9,
+                    lineNumber: 12,
                     columnNumber: 13
                 }, this),
                 /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _userClassDefault.default), {}, void 0, false, {
                     fileName: "src/components/About.jsx",
-                    lineNumber: 10,
+                    lineNumber: 13,
                     columnNumber: 14
                 }, this)
             ]
         }, void 0, true, {
             fileName: "src/components/About.jsx",
-            lineNumber: 8,
+            lineNumber: 11,
             columnNumber: 13
         }, this);
     }
