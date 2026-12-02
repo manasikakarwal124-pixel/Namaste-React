@@ -29455,7 +29455,9 @@ class UserClass extends (0, _reactDefault.default).Component {
                     lineNumber: 18,
                     columnNumber: 17
                 }, this),
-                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {}, void 0, false, {
+                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                    onClick: true
+                }, void 0, false, {
                     fileName: "src/components/UserClass.jsx",
                     lineNumber: 19,
                     columnNumber: 17
