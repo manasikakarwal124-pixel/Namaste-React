@@ -29318,6 +29318,7 @@ var prevRefreshSig = globalThis.$RefreshSig$;
 $parcel$ReactRefreshHelpers$80ee.prelude(module);
 
 try {
+//how react life cycle work in class based component
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _jsxDevRuntime = require("react/jsx-dev-runtime");
@@ -29327,29 +29328,31 @@ var _userClass = require("./UserClass");
 var _userClassDefault = parcelHelpers.interopDefault(_userClass);
 var _react = require("react");
 var _reactDefault = parcelHelpers.interopDefault(_react);
-class About extends (0, _reactDefault.default).component {
+class About extends (0, _reactDefault.default).Component {
     constructor(props){
         super(props);
+        console.log("constructor");
     }
     render() {
+        console.log("render");
         return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
             children: [
                 /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h1", {
                     children: "About"
                 }, void 0, false, {
                     fileName: "src/components/About.jsx",
-                    lineNumber: 12,
-                    columnNumber: 13
+                    lineNumber: 17,
+                    columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _userClassDefault.default), {}, void 0, false, {
                     fileName: "src/components/About.jsx",
-                    lineNumber: 13,
-                    columnNumber: 14
+                    lineNumber: 18,
+                    columnNumber: 17
                 }, this)
             ]
         }, void 0, true, {
             fileName: "src/components/About.jsx",
-            lineNumber: 11,
+            lineNumber: 16,
             columnNumber: 13
         }, this);
     }
