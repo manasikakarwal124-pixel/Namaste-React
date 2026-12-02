@@ -29456,7 +29456,12 @@ class UserClass extends (0, _reactDefault.default).Component {
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
-                    onClick: true
+                    onClick: ()=>{
+                        this.setState({
+                            count: this.state.count + 1
+                        });
+                    },
+                    children: "count increse"
                 }, void 0, false, {
                     fileName: "src/components/UserClass.jsx",
                     lineNumber: 19,
@@ -29466,14 +29471,14 @@ class UserClass extends (0, _reactDefault.default).Component {
                     children: "Location: Pune"
                 }, void 0, false, {
                     fileName: "src/components/UserClass.jsx",
-                    lineNumber: 20,
+                    lineNumber: 25,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
                     children: "Contact: @manasikaka123@gmail.com"
                 }, void 0, false, {
                     fileName: "src/components/UserClass.jsx",
-                    lineNumber: 21,
+                    lineNumber: 26,
                     columnNumber: 17
                 }, this)
             ]

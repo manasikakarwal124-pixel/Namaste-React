@@ -16,7 +16,12 @@ class UserClass extends React.Component {
         return (
             <div className="user-card">
                 <h2>Count: {count}</h2>
-                <button onClick={}></button>
+                <button onClick={()=>{
+this.setState({
+    count:this.state.count+1,
+});
+
+                }}>count increse</button>
                 <h2>Location: Pune</h2>
                 <h2>Contact: @manasikaka123@gmail.com</h2>
             </div>
