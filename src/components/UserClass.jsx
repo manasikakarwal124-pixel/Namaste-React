@@ -4,29 +4,31 @@ import React from "react";
 class UserClass extends React.Component {
     constructor(props) {
         super(props);
-
-        this.state = {
-            count: 0,
-            count2:2,
-        };
+ this.state={
+    users:{
+        name:"mansi",
+        location:"pune",
+    },
+ };
     }
-componentDidMount(){
-    console.log("it is called");
+async componentDidMount() {
+  const data = await fetch("https://api.github.com/users");
+  const json = await data.json();
+  console.log(json);
+
+  // Store it in state to trigger a re-render with the fetched data
+  this.setState({
+    users: json,
+  });
 }
     render() {
-        const { count } = this.state;
+        const{name,location}=this.state.users;
 
         return (
             <div className="user-card">
-                <h2>Count: {count}</h2>
-                <button onClick={()=>{
-this.setState({
-    count:this.state.count+1,
-     count:this.state.count+1,
-});
 
-                }}>count increse</button>
-                <h2>Location: Pune</h2>
+                <h1>name:{name}</h1>
+                <h2>Location: {location}</h2>
                 <h2>Contact: @manasikaka123@gmail.com</h2>
             </div>
         );
