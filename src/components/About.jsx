@@ -9,14 +9,18 @@ class About extends React.Component {
         console.log("constructor");
     }
 
+
+componentDidMount(){
+    console.log("it is called");
+}
     render() {
         console.log("render");
 
         return (
-            <div>
-                <h1>About</h1>
-                <UserClass />
-            </div>
+           <div>
+    <h1>About</h1>
+    <UserClass name={'first'} location={'pune class'} />
+</div>
         );
     }
 }

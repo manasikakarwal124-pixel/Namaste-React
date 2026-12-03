@@ -29333,6 +29333,9 @@ class About extends (0, _reactDefault.default).Component {
         super(props);
         console.log("constructor");
     }
+    componentDidMount() {
+        console.log("it is called");
+    }
     render() {
         console.log("render");
         return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -29341,19 +29344,22 @@ class About extends (0, _reactDefault.default).Component {
                     children: "About"
                 }, void 0, false, {
                     fileName: "src/components/About.jsx",
-                    lineNumber: 17,
-                    columnNumber: 17
+                    lineNumber: 21,
+                    columnNumber: 5
                 }, this),
-                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _userClassDefault.default), {}, void 0, false, {
+                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _userClassDefault.default), {
+                    name: 'first',
+                    location: 'pune class'
+                }, void 0, false, {
                     fileName: "src/components/About.jsx",
-                    lineNumber: 18,
-                    columnNumber: 17
+                    lineNumber: 22,
+                    columnNumber: 5
                 }, this)
             ]
         }, void 0, true, {
             fileName: "src/components/About.jsx",
-            lineNumber: 16,
-            columnNumber: 13
+            lineNumber: 20,
+            columnNumber: 12
         }, this);
     }
 }
@@ -29441,6 +29447,9 @@ class UserClass extends (0, _reactDefault.default).Component {
             count2: 2
         };
     }
+    componentDidMount() {
+        console.log("it is called");
+    }
     render() {
         const { count } = this.state;
         return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -29453,7 +29462,7 @@ class UserClass extends (0, _reactDefault.default).Component {
                     ]
                 }, void 0, true, {
                     fileName: "src/components/UserClass.jsx",
-                    lineNumber: 19,
+                    lineNumber: 21,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
@@ -29466,27 +29475,27 @@ class UserClass extends (0, _reactDefault.default).Component {
                     children: "count increse"
                 }, void 0, false, {
                     fileName: "src/components/UserClass.jsx",
-                    lineNumber: 20,
+                    lineNumber: 22,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
                     children: "Location: Pune"
                 }, void 0, false, {
                     fileName: "src/components/UserClass.jsx",
-                    lineNumber: 27,
+                    lineNumber: 29,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
                     children: "Contact: @manasikaka123@gmail.com"
                 }, void 0, false, {
                     fileName: "src/components/UserClass.jsx",
-                    lineNumber: 28,
+                    lineNumber: 30,
                     columnNumber: 17
                 }, this)
             ]
         }, void 0, true, {
             fileName: "src/components/UserClass.jsx",
-            lineNumber: 18,
+            lineNumber: 20,
             columnNumber: 13
         }, this);
     }

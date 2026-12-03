@@ -10,7 +10,9 @@ class UserClass extends React.Component {
             count2:2,
         };
     }
-
+componentDidMount(){
+    console.log("it is called");
+}
     render() {
         const { count } = this.state;
 
