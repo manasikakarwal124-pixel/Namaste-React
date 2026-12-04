@@ -6,40 +6,13 @@ const RestaurantMenu = () => {
   const [resInfo, setResInfo] = useState(null);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    fetchMenu();
-  }, [resId]);
-
-  const fetchMenu = async () => {
-    try {
-      setError(null);
-      setResInfo(null);
+  
 
       const url =
         `/swiggy/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true` +
         `&lat=20.00240&lng=73.79450&restaurantId=${resId}&submitAction=ENTER`;
 
-      const response = await fetch(url);
-      const contentType = response.headers.get("content-type") || "";
 
-      if (!response.ok || !contentType.includes("application/json")) {
-        const text = await response.text();
-        console.log("Status:", response.status);
-        console.log("Content-Type:", contentType);
-        console.log("Body preview:", text.slice(0, 300));
-        throw new Error(`API did not return JSON (status ${response.status})`);
-      }
-
-      const json = await response.json();
-      setResInfo(json?.data);
-    } catch (err) {
-      console.error("Fetch Error:", err);
-      setError(err.message);
-    }
-  };
-
-  if (error) return <h2>Something went wrong: {error}</h2>;
-  if (resInfo === null) return <h2>Loading...</h2>;
 
   // Restaurant details
   const info =

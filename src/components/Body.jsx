@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from "react";
+
+import React, { useEffect, useState } from "react";
 import Shimmer from "./Shimmer";
+import useOnlineStatus from "../utils/useOnlineStatus";
 
 const API_URL =
   "https://www.swiggy.com/dapi/restaurants/list/v5?lat=18.5204&lng=73.8567&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING";
@@ -54,6 +56,9 @@ const Body = () => {
 
   // Current filter
   const [activeFilter, setActiveFilter] = useState("all");
+
+  // Custom Hook - ALWAYS call before conditional returns
+  const onlineStatus = useOnlineStatus();
 
   // Fetch first batch when component loads
   useEffect(() => {
@@ -142,7 +147,7 @@ const Body = () => {
         applyFilter(updatedRestaurants, activeFilter, searchText)
       );
 
-      // Save next cursor for another request
+      // Save next cursor
       setNextOffset(json?.data?.pageOffset?.nextOffset || null);
 
       console.log("New restaurants received:", newRestaurants.length);
@@ -177,6 +182,16 @@ const Body = () => {
     setFilteredRestaurants(listOfRestaurants);
   };
 
+  // Online/offline condition
+  if (onlineStatus === false) {
+    return (
+      <h1>
+        Looks like you are offline!! Please check your internet connection.
+      </h1>
+    );
+  }
+
+  // Loading condition
   if (loading) {
     return (
       <div className="body">
@@ -185,6 +200,7 @@ const Body = () => {
     );
   }
 
+  // Error condition
   if (error) {
     return (
       <div className="body">
@@ -196,6 +212,7 @@ const Body = () => {
 
   return (
     <div className="body">
+
       {/* Search and Filter */}
       <div className="filter">
         <div className="search">
@@ -342,7 +359,9 @@ const Body = () => {
       )}
 
       {!nextOffset && (
-        <h3 style={{ textAlign: "center" }}>No more restaurants available.</h3>
+        <h3 style={{ textAlign: "center" }}>
+          No more restaurants available.
+        </h3>
       )}
     </div>
   );
