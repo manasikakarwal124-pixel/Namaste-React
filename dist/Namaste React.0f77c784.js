@@ -742,10 +742,13 @@ var _restaurantMenu = require("./components/RestaurantMenu");
 var _restaurantMenuDefault = parcelHelpers.interopDefault(_restaurantMenu);
 var _footer = require("./components/Footer");
 var _footerDefault = parcelHelpers.interopDefault(_footer);
+//import Grocery from "./components/Grocery";
 // Header Component
 // Restaurant Card Component
 // Restaurant Data
 // Footer Component
+const Grocery = /*#__PURE__*/ (0, _react.lazy)(()=>import());
+_c = Grocery;
 // App Layout
 const AppLayout = ()=>{
     return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -768,7 +771,7 @@ const AppLayout = ()=>{
         columnNumber: 5
     }, undefined);
 };
-_c = AppLayout;
+_c1 = AppLayout;
 const appRouter = (0, _reactRouterDom.createBrowserRouter)([
     {
         path: "/",
@@ -809,11 +812,19 @@ const appRouter = (0, _reactRouterDom.createBrowserRouter)([
                     lineNumber: 56,
                     columnNumber: 13
                 }, undefined)
+            },
+            {
+                path: "/grocery",
+                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Grocery, {}, void 0, false, {
+                    fileName: "src/app.js",
+                    lineNumber: 60,
+                    columnNumber: 13
+                }, undefined)
             }
         ],
         errorElement: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _errorDefault.default), {}, void 0, false, {
             fileName: "src/app.js",
-            lineNumber: 59,
+            lineNumber: 63,
             columnNumber: 18
         }, undefined)
     }
@@ -824,11 +835,12 @@ root.render(/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.RouterP
     router: appRouter
 }, void 0, false, {
     fileName: "src/app.js",
-    lineNumber: 68,
+    lineNumber: 72,
     columnNumber: 13
 }, undefined));
-var _c;
-$RefreshReg$(_c, "AppLayout");
+var _c, _c1;
+$RefreshReg$(_c, "Grocery");
+$RefreshReg$(_c1, "AppLayout");
 
   $parcel$ReactRefreshHelpers$0bfa.postlude(module);
 } finally {
@@ -19242,8 +19254,8 @@ const Header = ()=>{
                         }, undefined),
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                             children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.Link), {
-                                to: "/Cart",
-                                children: "Cart"
+                                to: "/grocery",
+                                children: "Grocery"
                             }, void 0, false, {
                                 fileName: "src/components/Header.jsx",
                                 lineNumber: 24,
@@ -19252,6 +19264,20 @@ const Header = ()=>{
                         }, void 0, false, {
                             fileName: "src/components/Header.jsx",
                             lineNumber: 24,
+                            columnNumber: 9
+                        }, undefined),
+                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.Link), {
+                                to: "/Cart",
+                                children: "Cart"
+                            }, void 0, false, {
+                                fileName: "src/components/Header.jsx",
+                                lineNumber: 25,
+                                columnNumber: 13
+                            }, undefined)
+                        }, void 0, false, {
+                            fileName: "src/components/Header.jsx",
+                            lineNumber: 25,
                             columnNumber: 9
                         }, undefined)
                     ]
