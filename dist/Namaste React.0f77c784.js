@@ -737,96 +737,140 @@ var _error = require("./components/Error");
 var _errorDefault = parcelHelpers.interopDefault(_error);
 var _contact = require("./components/Contact");
 var _contactDefault = parcelHelpers.interopDefault(_contact);
-var _reactRouterDom = require("react-router-dom");
 var _restaurantMenu = require("./components/RestaurantMenu");
 var _restaurantMenuDefault = parcelHelpers.interopDefault(_restaurantMenu);
 var _footer = require("./components/Footer");
 var _footerDefault = parcelHelpers.interopDefault(_footer);
-//import Grocery from "./components/Grocery";
-// Header Component
-// Restaurant Card Component
-// Restaurant Data
-// Footer Component
-const Grocery = /*#__PURE__*/ (0, _react.lazy)(()=>import());
-_c = Grocery;
+var _reactRouterDom = require("react-router-dom");
+var _styledComponents = require("styled-components");
+var _styledComponentsDefault = parcelHelpers.interopDefault(_styledComponents);
+// Global Styling
+const GlobalStyle = (0, _styledComponents.createGlobalStyle)`
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Arial', sans-serif;
+    background-color: #ffffff;
+    color: #282c3f;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+`;
+_c = GlobalStyle;
+// Main App Container
+const AppContainer = (0, _styledComponentsDefault.default).div`
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+`;
+_c1 = AppContainer;
+// Main Content
+const MainContent = (0, _styledComponentsDefault.default).main`
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 25px 20px;
+  flex: 1;
+`;
+_c2 = MainContent;
 // App Layout
 const AppLayout = ()=>{
-    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-        className: "app",
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(AppContainer, {
         children: [
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _headerDefault.default), {}, void 0, false, {
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(GlobalStyle, {}, void 0, false, {
                 fileName: "src/app.js",
-                lineNumber: 31,
+                lineNumber: 66,
                 columnNumber: 7
             }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.Outlet), {}, void 0, false, {
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _headerDefault.default), {}, void 0, false, {
                 fileName: "src/app.js",
-                lineNumber: 32,
+                lineNumber: 68,
+                columnNumber: 7
+            }, undefined),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(MainContent, {
+                children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.Outlet), {}, void 0, false, {
+                    fileName: "src/app.js",
+                    lineNumber: 71,
+                    columnNumber: 9
+                }, undefined)
+            }, void 0, false, {
+                fileName: "src/app.js",
+                lineNumber: 70,
+                columnNumber: 7
+            }, undefined),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _footerDefault.default), {}, void 0, false, {
+                fileName: "src/app.js",
+                lineNumber: 74,
                 columnNumber: 7
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/app.js",
-        lineNumber: 30,
+        lineNumber: 65,
         columnNumber: 5
     }, undefined);
 };
-_c1 = AppLayout;
+_c3 = AppLayout;
+// React Router
 const appRouter = (0, _reactRouterDom.createBrowserRouter)([
     {
         path: "/",
         element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(AppLayout, {}, void 0, false, {
             fileName: "src/app.js",
-            lineNumber: 40,
-            columnNumber: 13
+            lineNumber: 83,
+            columnNumber: 14
+        }, undefined),
+        errorElement: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _errorDefault.default), {}, void 0, false, {
+            fileName: "src/app.js",
+            lineNumber: 84,
+            columnNumber: 19
         }, undefined),
         children: [
             {
-                path: "/",
+                index: true,
                 element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyDefault.default), {}, void 0, false, {
                     fileName: "src/app.js",
-                    lineNumber: 44,
-                    columnNumber: 17
+                    lineNumber: 88,
+                    columnNumber: 18
                 }, undefined)
             },
             {
                 path: "/About",
                 element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _aboutDefault.default), {}, void 0, false, {
                     fileName: "src/app.js",
-                    lineNumber: 48,
-                    columnNumber: 13
+                    lineNumber: 92,
+                    columnNumber: 18
                 }, undefined)
             },
             {
                 path: "/contact",
                 element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _contactDefault.default), {}, void 0, false, {
                     fileName: "src/app.js",
-                    lineNumber: 52,
-                    columnNumber: 13
+                    lineNumber: 96,
+                    columnNumber: 18
                 }, undefined)
             },
             {
                 path: "/restaurants/:resId",
                 element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _restaurantMenuDefault.default), {}, void 0, false, {
                     fileName: "src/app.js",
-                    lineNumber: 56,
-                    columnNumber: 13
-                }, undefined)
-            },
-            {
-                path: "/grocery",
-                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Grocery, {}, void 0, false, {
-                    fileName: "src/app.js",
-                    lineNumber: 60,
-                    columnNumber: 13
+                    lineNumber: 100,
+                    columnNumber: 18
                 }, undefined)
             }
-        ],
-        errorElement: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _errorDefault.default), {}, void 0, false, {
-            fileName: "src/app.js",
-            lineNumber: 63,
-            columnNumber: 18
-        }, undefined)
+        ]
     }
 ]);
 // Rendering
@@ -835,19 +879,21 @@ root.render(/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.RouterP
     router: appRouter
 }, void 0, false, {
     fileName: "src/app.js",
-    lineNumber: 72,
+    lineNumber: 111,
     columnNumber: 13
 }, undefined));
-var _c, _c1;
-$RefreshReg$(_c, "Grocery");
-$RefreshReg$(_c1, "AppLayout");
+var _c, _c1, _c2, _c3;
+$RefreshReg$(_c, "GlobalStyle");
+$RefreshReg$(_c1, "AppContainer");
+$RefreshReg$(_c2, "MainContent");
+$RefreshReg$(_c3, "AppLayout");
 
   $parcel$ReactRefreshHelpers$0bfa.postlude(module);
 } finally {
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-dom/client":"hrvwu","./components/Header":"8BCUx","./components/Body":"c4zl2","./components/About":"aOGfJ","./components/Error":"iEFdl","./components/Contact":"d75GN","react-router-dom":"61z4w","./components/RestaurantMenu":"92tsq","./components/Footer":"lU1xT","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"dVPUn":[function(require,module,exports,__globalThis) {
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-dom/client":"hrvwu","./components/Header":"8BCUx","./components/Body":"c4zl2","./components/About":"aOGfJ","./components/Error":"iEFdl","./components/Contact":"d75GN","react-router-dom":"61z4w","./components/RestaurantMenu":"92tsq","./components/Footer":"lU1xT","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","styled-components":"9aFyZ"}],"dVPUn":[function(require,module,exports,__globalThis) {
 'use strict';
 module.exports = require("ee51401569654d91");
 
@@ -19171,130 +19217,227 @@ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _jsxDevRuntime = require("react/jsx-dev-runtime");
 var _reactRouterDom = require("react-router-dom");
+var _styledComponents = require("styled-components");
+var _styledComponentsDefault = parcelHelpers.interopDefault(_styledComponents);
 var _useOnlineStatus = require("../utils/useOnlineStatus");
 var _useOnlineStatusDefault = parcelHelpers.interopDefault(_useOnlineStatus);
 var _s = $RefreshSig$();
+// Main Navbar
+const HeaderContainer = (0, _styledComponentsDefault.default).header`
+  width: 100%;
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+`;
+_c = HeaderContainer;
+const Navbar = (0, _styledComponentsDefault.default).nav`
+  max-width: 1250px;
+  margin: auto;
+  padding: 12px 25px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @media (max-width: 650px) {
+    flex-direction: column;
+    gap: 15px;
+  }
+`;
+_c1 = Navbar;
+// Logo
+const LogoContainer = (0, _styledComponentsDefault.default).div`
+  display: flex;
+  align-items: center;
+`;
+_c2 = LogoContainer;
+const Logo = (0, _styledComponentsDefault.default).img`
+  width: 75px;
+  height: 65px;
+  object-fit: contain;
+  border-radius: 12px;
+  cursor: pointer;
+`;
+_c3 = Logo;
+// Navigation
+const NavItems = (0, _styledComponentsDefault.default).ul`
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  list-style: none;
+
+  @media (max-width: 650px) {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+`;
+_c4 = NavItems;
+const StyledNavLink = (0, _styledComponentsDefault.default)((0, _reactRouterDom.NavLink))`
+  text-decoration: none;
+  color: #3d4152;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+
+  &:hover {
+    color: #fc8019;
+  }
+
+  &.active {
+    color: #fc8019;
+  }
+`;
+_c5 = StyledNavLink;
+// Online Status
+const Status = (0, _styledComponentsDefault.default).span`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3d4152;
+`;
+_c6 = Status;
+const StatusDot = (0, _styledComponentsDefault.default).span`
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: ${(props)=>props.$online ? "#16a34a" : "#dc2626"};
+`;
+_c7 = StatusDot;
 const Header = ()=>{
     _s();
     const onlineStatus = (0, _useOnlineStatusDefault.default)();
-    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-        className: "header",
-        children: [
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                className: "logo-container",
-                children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("img", {
-                    className: "logo",
-                    src: "https://cdn.dribbble.com/userupload/49143783/file/e6d3d7dffa6e76553a3622aa27cc8830.jpg?resize=1024x768&vertical=center",
-                    alt: "Logo"
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(HeaderContainer, {
+        children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Navbar, {
+            children: [
+                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(LogoContainer, {
+                    children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Logo, {
+                        src: "https://cdn.dribbble.com/userupload/49143783/file/e6d3d7dffa6e76553a3622aa27cc8830.jpg?resize=1024x768&vertical=center",
+                        alt: "FoodVilla Logo"
+                    }, void 0, false, {
+                        fileName: "src/components/Header.jsx",
+                        lineNumber: 100,
+                        columnNumber: 11
+                    }, undefined)
                 }, void 0, false, {
                     fileName: "src/components/Header.jsx",
-                    lineNumber: 11,
+                    lineNumber: 99,
                     columnNumber: 9
-                }, undefined)
-            }, void 0, false, {
-                fileName: "src/components/Header.jsx",
-                lineNumber: 10,
-                columnNumber: 7
-            }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                className: "nav-items",
-                children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
+                }, undefined),
+                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(NavItems, {
                     children: [
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                            children: [
-                                "online status:",
-                                onlineStatus ? "\u2705" : "\uD83D\uDD34"
-                            ]
-                        }, void 0, true, {
+                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Status, {
+                                children: [
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StatusDot, {
+                                        $online: onlineStatus
+                                    }, void 0, false, {
+                                        fileName: "src/components/Header.jsx",
+                                        lineNumber: 109,
+                                        columnNumber: 15
+                                    }, undefined),
+                                    onlineStatus ? "Online" : "Offline"
+                                ]
+                            }, void 0, true, {
+                                fileName: "src/components/Header.jsx",
+                                lineNumber: 108,
+                                columnNumber: 13
+                            }, undefined)
+                        }, void 0, false, {
                             fileName: "src/components/Header.jsx",
-                            lineNumber: 20,
-                            columnNumber: 9
+                            lineNumber: 107,
+                            columnNumber: 11
                         }, undefined),
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.Link), {
+                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StyledNavLink, {
                                 to: "/",
+                                end: true,
                                 children: "Home"
                             }, void 0, false, {
                                 fileName: "src/components/Header.jsx",
-                                lineNumber: 21,
+                                lineNumber: 115,
                                 columnNumber: 13
                             }, undefined)
                         }, void 0, false, {
                             fileName: "src/components/Header.jsx",
-                            lineNumber: 21,
-                            columnNumber: 9
+                            lineNumber: 114,
+                            columnNumber: 11
                         }, undefined),
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.Link), {
-                                to: "/about",
+                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StyledNavLink, {
+                                to: "/About",
                                 children: "About Us"
                             }, void 0, false, {
                                 fileName: "src/components/Header.jsx",
-                                lineNumber: 22,
+                                lineNumber: 121,
                                 columnNumber: 13
                             }, undefined)
                         }, void 0, false, {
                             fileName: "src/components/Header.jsx",
-                            lineNumber: 22,
-                            columnNumber: 9
+                            lineNumber: 120,
+                            columnNumber: 11
                         }, undefined),
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.Link), {
-                                to: "/Contact",
+                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StyledNavLink, {
+                                to: "/contact",
                                 children: "Contact Us"
                             }, void 0, false, {
                                 fileName: "src/components/Header.jsx",
-                                lineNumber: 23,
+                                lineNumber: 127,
                                 columnNumber: 13
                             }, undefined)
                         }, void 0, false, {
                             fileName: "src/components/Header.jsx",
-                            lineNumber: 23,
-                            columnNumber: 9
+                            lineNumber: 126,
+                            columnNumber: 11
                         }, undefined),
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.Link), {
+                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StyledNavLink, {
                                 to: "/grocery",
                                 children: "Grocery"
                             }, void 0, false, {
                                 fileName: "src/components/Header.jsx",
-                                lineNumber: 24,
+                                lineNumber: 133,
                                 columnNumber: 13
                             }, undefined)
                         }, void 0, false, {
                             fileName: "src/components/Header.jsx",
-                            lineNumber: 24,
-                            columnNumber: 9
+                            lineNumber: 132,
+                            columnNumber: 11
                         }, undefined),
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.Link), {
+                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StyledNavLink, {
                                 to: "/Cart",
                                 children: "Cart"
                             }, void 0, false, {
                                 fileName: "src/components/Header.jsx",
-                                lineNumber: 25,
+                                lineNumber: 139,
                                 columnNumber: 13
                             }, undefined)
                         }, void 0, false, {
                             fileName: "src/components/Header.jsx",
-                            lineNumber: 25,
-                            columnNumber: 9
+                            lineNumber: 138,
+                            columnNumber: 11
                         }, undefined)
                     ]
                 }, void 0, true, {
                     fileName: "src/components/Header.jsx",
-                    lineNumber: 19,
-                    columnNumber: 7
+                    lineNumber: 106,
+                    columnNumber: 9
                 }, undefined)
-            }, void 0, false, {
-                fileName: "src/components/Header.jsx",
-                lineNumber: 18,
-                columnNumber: 5
-            }, undefined)
-        ]
-    }, void 0, true, {
+            ]
+        }, void 0, true, {
+            fileName: "src/components/Header.jsx",
+            lineNumber: 98,
+            columnNumber: 7
+        }, undefined)
+    }, void 0, false, {
         fileName: "src/components/Header.jsx",
-        lineNumber: 9,
+        lineNumber: 97,
         columnNumber: 5
     }, undefined);
 };
@@ -19303,17 +19446,25 @@ _s(Header, "BeiHlydESflTSIJPqoNT0QzUPXE=", false, function() {
         (0, _useOnlineStatusDefault.default)
     ];
 });
-_c = Header;
+_c8 = Header;
 exports.default = Header;
-var _c;
-$RefreshReg$(_c, "Header");
+var _c, _c1, _c2, _c3, _c4, _c5, _c6, _c7, _c8;
+$RefreshReg$(_c, "HeaderContainer");
+$RefreshReg$(_c1, "Navbar");
+$RefreshReg$(_c2, "LogoContainer");
+$RefreshReg$(_c3, "Logo");
+$RefreshReg$(_c4, "NavItems");
+$RefreshReg$(_c5, "StyledNavLink");
+$RefreshReg$(_c6, "Status");
+$RefreshReg$(_c7, "StatusDot");
+$RefreshReg$(_c8, "Header");
 
   $parcel$ReactRefreshHelpers$bb7d.postlude(module);
 } finally {
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","react-router-dom":"61z4w","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","../utils/useOnlineStatus":"gQStc"}],"61z4w":[function(require,module,exports,__globalThis) {
+},{"react/jsx-dev-runtime":"dVPUn","react-router-dom":"61z4w","styled-components":"9aFyZ","../utils/useOnlineStatus":"gQStc","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"61z4w":[function(require,module,exports,__globalThis) {
 /**
  * React Router DOM v6.30.6
  *
@@ -26591,7 +26742,2002 @@ exports.export = function(dest, destName, get) {
     });
 };
 
-},{}],"7h6Pi":[function(require,module,exports,__globalThis) {
+},{}],"9aFyZ":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "ServerStyleSheet", ()=>jt);
+parcelHelpers.export(exports, "StyleSheetConsumer", ()=>ot);
+parcelHelpers.export(exports, "StyleSheetContext", ()=>nt);
+parcelHelpers.export(exports, "StyleSheetManager", ()=>rt);
+parcelHelpers.export(exports, "ThemeConsumer", ()=>at);
+parcelHelpers.export(exports, "ThemeContext", ()=>it);
+parcelHelpers.export(exports, "ThemeProvider", ()=>ct);
+parcelHelpers.export(exports, "__PRIVATE__", ()=>xt);
+parcelHelpers.export(exports, "configureServerStyles", ()=>tt);
+parcelHelpers.export(exports, "createGlobalStyle", ()=>Ct);
+parcelHelpers.export(exports, "createTheme", ()=>At);
+parcelHelpers.export(exports, "css", ()=>gt);
+parcelHelpers.export(exports, "default", ()=>bt);
+parcelHelpers.export(exports, "isStyledComponent", ()=>ae);
+parcelHelpers.export(exports, "keyframes", ()=>_t);
+parcelHelpers.export(exports, "styled", ()=>bt);
+parcelHelpers.export(exports, "stylisPluginRSC", ()=>Ft);
+parcelHelpers.export(exports, "useTheme", ()=>lt);
+parcelHelpers.export(exports, "version", ()=>h);
+parcelHelpers.export(exports, "withTheme", ()=>$t);
+var _isPropValid = require("@emotion/is-prop-valid");
+var _isPropValidDefault = parcelHelpers.interopDefault(_isPropValid);
+var _react = require("react");
+var _reactDefault = parcelHelpers.interopDefault(_react);
+var _stylis = require("stylis");
+const r = {
+    1: "Cannot create styled-component for component: %s.\n\n",
+    2: "Can't collect styles once you've consumed a `ServerStyleSheet`'s styles! `ServerStyleSheet` is a one off instance for each server-side render cycle.\n\n- Are you trying to reuse it across renders?\n- Are you accidentally calling collectStyles twice?\n\n",
+    3: "Streaming SSR is only supported in a Node.js environment; Please do not try to call this method in the browser.\n\n",
+    4: "The `StyleSheetManager` expects a valid target or sheet prop!\n\n- Does this error occur on the client and is your target falsy?\n- Does this error occur on the server and is the sheet falsy?\n\n",
+    5: "The clone method cannot be used on the client!\n\n- Are you running in a client-like environment on the server?\n- Are you trying to run SSR on the client?\n\n",
+    6: "Trying to insert a new style tag, but the given Node is unmounted!\n\n- Are you using a custom target that isn't mounted?\n- Does your document not have a valid head element?\n- Have you accidentally removed a style tag manually?\n\n",
+    7: 'ThemeProvider: Please return an object from your "theme" prop function, e.g.\n\n```js\ntheme={() => ({})}\n```\n\n',
+    8: 'ThemeProvider: Please make your "theme" prop an object.\n\n',
+    9: "Missing document `<head>`\n\n",
+    10: "Cannot find a StyleSheet instance. Usually this happens if there are multiple copies of styled-components loaded at once. Check out this issue for how to troubleshoot and fix the common cases where this situation can happen: https://github.com/styled-components/styled-components/issues/1941#issuecomment-417862021\n\n",
+    11: "_This error was replaced with a dev-time warning, it will be deleted for v4 final._ [createGlobalStyle] received children which will not be rendered. Please use the component without passing children elements.\n\n",
+    12: "It seems you are interpolating a keyframe declaration (%s) into an untagged string. Please wrap your string in the css\\`\\` helper which ensures the styles are injected correctly. See https://styled-components.com/docs/api#css\n\n",
+    13: "%s is not a styled component and cannot be referred to via component selector. See https://styled-components.com/docs/advanced#referring-to-other-components for more details.\n\n",
+    14: 'ThemeProvider: "theme" prop is required.\n\n',
+    15: "A stylis plugin has been supplied that is not named. We need a name for each plugin to be able to prevent styling collisions between different stylis configurations within the same app. Before you pass your plugin to `<StyleSheetManager stylisPlugins={[]}>`, please make sure each plugin is uniquely-named, e.g.\n\n```js\nObject.defineProperty(importedPlugin, 'name', { value: 'some-unique-name' });\n```\n\n",
+    16: "Reached the limit of how many styled components may be created at group %s.\nYou may only create up to 1,073,741,824 components. If you're creating components dynamically,\nas for instance in your render method then you may be running into this limitation.\n\n",
+    17: "CSSStyleSheet could not be found on HTMLStyleElement.\nHas styled-components' style tag been unmounted or altered by another script?\n\n",
+    18: "Accessing `useTheme` hook outside of a `<ThemeProvider>` element.\n\n```jsx\nimport { useTheme } from 'styled-components';\nexport function StyledComponent({ children }) {\n  const theme = useTheme();\n  return <div style={{ width: theme.sizes.full }}>{children}</div>;\n}\n\nimport { StyledComponent } from './StyledComponent';\nimport { theme } from './theme';\nexport function App() {\n  return (\n    <ThemeProvider theme={theme}>\n      <StyledComponent />\n    </ThemeProvider>\n  );\n}\n```\n\nIf you need access to the theme in an uncertain composition scenario, `React.useContext(ThemeContext)` will not emit an error if there is no `ThemeProvider` ancestor.\n\n",
+    19: "styled-components loaded its browser build in a React Server Components environment. This usually happens when a route renders on the server with the edge runtime, or when a server bundle resolves the package's browser build. Remove `export const runtime = 'edge'`, or set it to `'nodejs'`, on every route that renders styled-components on the server, and make sure server code resolves the package's server build.\n\n",
+    20: "styled-components tried to create a `<style>` element on the server, where no `document` exists. This usually happens when a route renders on the server with the edge runtime, or when a server bundle resolves the package's browser build. Remove `export const runtime = 'edge'`, or set it to `'nodejs'`, on every route that renders styled-components on the server, and make sure server code resolves the package's server build.\n"
+};
+function i(e, ...t) {
+    return new Error((function(...e) {
+        let t = e[0];
+        const n = [];
+        for(let t = 1, o = e.length; t < o; t += 1)n.push(e[t]);
+        return n.forEach((e)=>{
+            t = t.replace(/%[a-z]/, e);
+        }), t;
+    })(r[e], ...t).trim());
+}
+var a, l;
+const c = "data-styled", u = "active", d = "data-styled-version", h = "6.7.0", p = "/*!sc*/\n", f = "undefined" != typeof window && "undefined" != typeof document;
+if (!(0, _reactDefault.default).createContext) throw i(19);
+function m(e) {}
+const y = Boolean("boolean" == typeof SC_DISABLE_SPEEDY ? SC_DISABLE_SPEEDY : null !== (l = null !== (a = m("REACT_APP_SC_DISABLE_SPEEDY")) && void 0 !== a ? a : m("SC_DISABLE_SPEEDY")) && void 0 !== l ? l : false), g = "sc-keyframes-", v = {}, S = 1073741824;
+let b = new Map, w = new Map, N = 1;
+const C = (e)=>{
+    if (b.has(e)) return b.get(e);
+    for(; w.has(N);)N++;
+    const t = N++;
+    if ((0 | t) < 0 || t > S) throw i(16, `${t}`);
+    return b.set(e, t), w.set(t, e), t;
+}, O = (e)=>w.get(e), E = (e, t)=>{
+    N = t + 1, b.set(e, t), w.set(t, e);
+}, A = /invalid hook call/i, I = new Set, P = (e, n)=>{
+    {
+        const o = `The component ${e}${n ? ` with the id of "${n}"` : ""} has been created dynamically.\nYou may see this warning because you've called styled inside another component.\nTo resolve this only create new StyledComponents outside of any render method and function component.\nSee https://styled-components.com/docs/basics#define-styled-components-outside-of-the-render-method for more info.\n`, s = console.error;
+        try {
+            let e = !0;
+            console.error = (t, ...n)=>{
+                A.test(t) ? (e = !1, I.delete(o)) : s(t, ...n);
+            }, "function" == typeof (0, _reactDefault.default).useState && (0, _reactDefault.default).useState(null), e && !I.has(o) && (console.warn(o), I.add(o));
+        } catch (e) {
+            A.test(e.message) && I.delete(o);
+        } finally{
+            console.error = s;
+        }
+    }
+}, _ = Object.freeze([]), $ = Object.freeze({});
+function j(e, t, n = $) {
+    return e.theme !== n.theme && e.theme || t || n.theme;
+}
+const x = /[!"#$%&'()*+,./:;<=>?@[\\\]^`{|}~-]+/g, k = /(^-|-$)/g;
+function R(e) {
+    return e.replace(x, "-").replace(k, "");
+}
+const T = /(a)(d)/gi, D = (e)=>String.fromCharCode(e + (e > 25 ? 39 : 97));
+function V(e) {
+    let t, n = "";
+    for(t = Math.abs(e); t > 52; t = t / 52 | 0)n = D(t % 52) + n;
+    return (D(t % 52) + n).replace(T, "$1-$2");
+}
+const M = 5381, F = (e, t)=>{
+    let n = t.length;
+    for(; n;)e = 33 * e ^ t.charCodeAt(--n);
+    return e;
+}, G = (e)=>F(M, e);
+function z(e) {
+    return V(G(e) >>> 0);
+}
+function W(e) {
+    return "string" == typeof e && e || e.displayName || e.name || "Component";
+}
+function L(e) {
+    return "string" == typeof e && e.charAt(0) === e.charAt(0).toLowerCase();
+}
+function B(e) {
+    return L(e) ? `styled.${e}` : `Styled(${W(e)})`;
+}
+const q = Symbol.for("react.memo"), H = Symbol.for("react.forward_ref"), Y = {
+    contextType: !0,
+    defaultProps: !0,
+    displayName: !0,
+    getDerivedStateFromError: !0,
+    getDerivedStateFromProps: !0,
+    propTypes: !0,
+    type: !0
+}, U = {
+    name: !0,
+    length: !0,
+    prototype: !0,
+    caller: !0,
+    callee: !0,
+    arguments: !0,
+    arity: !0
+}, J = {
+    $$typeof: !0,
+    compare: !0,
+    defaultProps: !0,
+    displayName: !0,
+    propTypes: !0,
+    type: !0
+}, X = {
+    [H]: {
+        $$typeof: !0,
+        render: !0,
+        defaultProps: !0,
+        displayName: !0,
+        propTypes: !0
+    },
+    [q]: J
+};
+function K(e) {
+    var t;
+    return ("type" in (t = e) && t.type.$$typeof) === q ? J : "$$typeof" in e ? X[e.$$typeof] : Y;
+}
+const Q = Object.defineProperty, Z = Object.getOwnPropertyNames, ee = Object.getOwnPropertySymbols, te = Object.getOwnPropertyDescriptor, ne = Object.getPrototypeOf, oe = Object.prototype;
+function se(e, t, n) {
+    if ("string" != typeof t) {
+        const o = ne(t);
+        o && o !== oe && se(e, o, n);
+        const s = Z(t).concat(ee(t)), r = K(e), i = K(t);
+        for(let o = 0; o < s.length; ++o){
+            const a = s[o];
+            if (!(a in U || n && n[a] || i && a in i || r && a in r)) {
+                const n = te(t, a);
+                try {
+                    Q(e, a, n);
+                } catch (e) {}
+            }
+        }
+    }
+    return e;
+}
+function re(e) {
+    return "function" == typeof e;
+}
+const ie = Symbol.for("react.forward_ref");
+function ae(e) {
+    return null != e && ("object" == typeof e || "function" == typeof e) && e.$$typeof === ie && (le(e) || !0 === e.styledComponentId);
+}
+function le(e) {
+    const t = e.styledComponentId;
+    return "string" == typeof t && t.length > 0;
+}
+function ce(e, t) {
+    return e && t ? e + " " + t : e || t || "";
+}
+function ue(e, t) {
+    return e.join(t || "");
+}
+function de(e) {
+    return null !== e && "object" == typeof e && e.constructor.name === Object.name && !("props" in e && e.$$typeof);
+}
+function he(e, t, n = !1) {
+    if (!n && !de(e) && !Array.isArray(e)) return t;
+    if (Array.isArray(t)) for(let n = 0; n < t.length; n++)e[n] = he(e[n], t[n]);
+    else if (de(t)) for(const n in t)e[n] = he(e[n], t[n]);
+    return e;
+}
+function pe(e, t) {
+    Object.defineProperty(e, "toString", {
+        value: t
+    });
+}
+const fe = class {
+    constructor(e){
+        this.groupSizes = new Uint32Array(512), this.length = 512, this.tag = e, this._cGroup = 0, this._cIndex = 0;
+    }
+    indexOfGroup(e) {
+        if (e === this._cGroup) return this._cIndex;
+        let t = this._cIndex;
+        if (e > this._cGroup) for(let n = this._cGroup; n < e; n++)t += this.groupSizes[n];
+        else for(let n = this._cGroup - 1; n >= e; n--)t -= this.groupSizes[n];
+        return this._cGroup = e, this._cIndex = t, t;
+    }
+    insertRules(e, t) {
+        if (e >= this.groupSizes.length) {
+            const t = this.groupSizes, n = t.length;
+            let o = n;
+            for(; e >= o;)if (o <<= 1, o < 0) throw i(16, `${e}`);
+            this.groupSizes = new Uint32Array(o), this.groupSizes.set(t), this.length = o;
+            for(let e = n; e < o; e++)this.groupSizes[e] = 0;
+        }
+        let n = this.indexOfGroup(e + 1), o = 0;
+        for(let s = 0, r = t.length; s < r; s++)this.tag.insertRule(n, t[s]) && (this.groupSizes[e]++, n++, o++);
+        o > 0 && this._cGroup > e && (this._cIndex += o);
+    }
+    clearGroup(e) {
+        if (e < this.length) {
+            const t = this.groupSizes[e], n = this.indexOfGroup(e), o = n + t;
+            this.groupSizes[e] = 0;
+            for(let e = n; e < o; e++)this.tag.deleteRule(n);
+            t > 0 && this._cGroup > e && (this._cIndex -= t);
+        }
+    }
+    getGroup(e) {
+        let t = "";
+        if (e >= this.length || 0 === this.groupSizes[e]) return t;
+        const n = this.groupSizes[e], o = this.indexOfGroup(e), s = o + n;
+        for(let e = o; e < s; e++)t += this.tag.getRule(e) + p;
+        return t;
+    }
+}, me = `style[${c}][${d}="${h}"]`, ye = new RegExp(`^${c}\\.g(\\d+)\\[id="([\\w\\d-]+)"\\].*?"([^"]*)`);
+let ge = !1;
+const ve = (e)=>"undefined" != typeof ShadowRoot && e instanceof ShadowRoot || "host" in e && 11 === e.nodeType, Se = (e)=>{
+    if (!e) return document;
+    if (ve(e)) return e;
+    if ("getRootNode" in e) {
+        const t = e.getRootNode();
+        if (ve(t)) return t;
+    }
+    return document;
+}, be = (e, t, n)=>{
+    const o = n.split(",");
+    let s;
+    for(let n = 0, r = o.length; n < r; n++)(s = o[n]) && e.registerName(t, s);
+}, we = (e, t)=>{
+    var n;
+    const o = (null !== (n = t.textContent) && void 0 !== n ? n : "").split(p), s = [];
+    for(let t = 0, n = o.length; t < n; t++){
+        const n = o[t].trim();
+        if (!n) continue;
+        const r = n.match(ye);
+        if (r) {
+            const t = 0 | parseInt(r[1], 10), n = r[2];
+            0 !== t && (E(n, t), be(e, n, r[3]), e.getTag().insertRules(t, s)), s.length = 0;
+        } else s.push(n);
+    }
+}, Ne = (e)=>{
+    const t = Se(e.options.target);
+    ((e)=>{
+        {
+            if (ge) return;
+            const t = e.querySelectorAll(`style[${c}]`);
+            for(let e = 0, n = t.length; e < n; e++){
+                if (t[e].getAttribute(c) === u) continue;
+                const n = t[e].getAttribute(d);
+                if (null !== n && n !== h) return ge = !0, void console.warn(`Found server-rendered styles from styled-components ${n}, but this copy is ${h}. If both come from the same app, class names will not match and hydration will fail: make sure the server and the browser load the same version (run \`npm ls styled-components\` to find duplicates). Pages that intentionally host separate apps on different versions can ignore this.`);
+            }
+        }
+    })(t);
+    const n = t.querySelectorAll(me);
+    for(let t = 0, o = n.length; t < o; t++){
+        const o = n[t];
+        o && o.getAttribute(c) !== u && (we(e, o), o.parentNode && o.parentNode.removeChild(o));
+    }
+};
+let Ce = !1;
+function Oe() {
+    if (!1 !== Ce) return Ce;
+    if ("undefined" != typeof document) {
+        const e = document.head.querySelector('meta[property="csp-nonce"]');
+        if (e) return Ce = e.nonce || e.getAttribute("content") || void 0;
+        const t = document.head.querySelector('meta[name="sc-nonce"]');
+        if (t) return Ce = t.getAttribute("content") || void 0;
+    }
+    return Ce = "undefined" != typeof __webpack_nonce__ ? __webpack_nonce__ : void 0;
+}
+const Ee = (e, t)=>{
+    if ("undefined" == typeof document) throw i(20);
+    const n = document.head, o = e || n, s = document.createElement("style"), r = ((e)=>{
+        const t = Array.from(e.querySelectorAll(`style[${c}]`));
+        return t[t.length - 1];
+    })(o), a = void 0 !== r ? r.nextSibling : null;
+    s.setAttribute(c, u), s.setAttribute(d, h);
+    const l = t || Oe();
+    return l && s.setAttribute("nonce", l), o.insertBefore(s, a), s;
+}, Ae = class {
+    constructor(e, t){
+        this.element = Ee(e, t), this.element.appendChild(document.createTextNode("")), this.sheet = ((e)=>{
+            var t;
+            if (e.sheet) return e.sheet;
+            const n = null !== (t = e.getRootNode().styleSheets) && void 0 !== t ? t : document.styleSheets;
+            for(let t = 0, o = n.length; t < o; t++){
+                const o = n[t];
+                if (o.ownerNode === e) return o;
+            }
+            throw i(17);
+        })(this.element), this.length = 0;
+    }
+    insertRule(e, t) {
+        try {
+            return this.sheet.insertRule(t, e), this.length++, !0;
+        } catch (e) {
+            return !1;
+        }
+    }
+    deleteRule(e) {
+        this.sheet.deleteRule(e), this.length--;
+    }
+    getRule(e) {
+        const t = this.sheet.cssRules[e];
+        return t && t.cssText ? t.cssText : "";
+    }
+}, Ie = class {
+    constructor(e, t){
+        this.element = Ee(e, t), this.nodes = this.element.childNodes, this.length = 0;
+    }
+    insertRule(e, t) {
+        if (e <= this.length && e >= 0) {
+            const n = document.createTextNode(t);
+            return this.element.insertBefore(n, this.nodes[e] || null), this.length++, !0;
+        }
+        return !1;
+    }
+    deleteRule(e) {
+        this.element.removeChild(this.nodes[e]), this.length--;
+    }
+    getRule(e) {
+        return e < this.length ? this.nodes[e].textContent : "";
+    }
+};
+let Pe = f;
+const _e = {
+    isServer: !f,
+    useCSSOMInjection: !y
+};
+class $e {
+    static registerId(e) {
+        return C(e);
+    }
+    constructor(e = $, t = {}, n){
+        this.options = Object.assign(Object.assign({}, _e), e), this.gs = t, this.keyframeIds = new Set, this.names = new Map(n), this.server = !!e.isServer, !this.server && f && Pe && (Pe = !1, Ne(this)), pe(this, ()=>((e)=>{
+                const t = e.getTag(), { length: n } = t;
+                let o = "";
+                for(let s = 0; s < n; s++){
+                    const n = O(s);
+                    if (void 0 === n) continue;
+                    const r = e.names.get(n);
+                    if (void 0 === r || !r.size) continue;
+                    const i = t.getGroup(s);
+                    if (0 === i.length) continue;
+                    const a = c + ".g" + s + '[id="' + n + '"]';
+                    let l = "";
+                    for (const e of r)e.length > 0 && (l += e + ",");
+                    o += i + a + '{content:"' + l + '"}' + p;
+                }
+                return o;
+            })(this));
+    }
+    rehydrate() {
+        !this.server && f && Ne(this);
+    }
+    reconstructWithOptions(e, t = !0) {
+        const n = new $e(Object.assign(Object.assign({}, this.options), e), this.gs, t && this.names || void 0);
+        return n.keyframeIds = new Set(this.keyframeIds), !this.server && f && e.target !== this.options.target && Se(this.options.target) !== Se(e.target) && Ne(n), n;
+    }
+    allocateGSInstance(e) {
+        return this.gs[e] = (this.gs[e] || 0) + 1;
+    }
+    getTag() {
+        var e;
+        return this.tag || (this.tag = (e = (({ useCSSOMInjection: e, target: t, nonce: n })=>e ? new Ae(t, n) : new Ie(t, n))(this.options), new fe(e)));
+    }
+    hasNameForId(e, t) {
+        var n, o;
+        return null !== (o = null === (n = this.names.get(e)) || void 0 === n ? void 0 : n.has(t)) && void 0 !== o && o;
+    }
+    registerName(e, t) {
+        C(e), e.startsWith(g) && this.keyframeIds.add(e);
+        const n = this.names.get(e);
+        n ? n.add(t) : this.names.set(e, new Set([
+            t
+        ]));
+    }
+    insertRules(e, t, n) {
+        this.registerName(e, t), this.getTag().insertRules(C(e), n);
+    }
+    clearNames(e) {
+        this.names.has(e) && this.names.get(e).clear();
+    }
+    clearRules(e) {
+        this.getTag().clearGroup(C(e)), this.clearNames(e);
+    }
+    clearTag() {
+        this.tag = void 0;
+    }
+}
+const je = new WeakSet, xe = new Set("WebkitLineClamp animationIterationCount aspectRatio borderImageOutset borderImageSlice borderImageWidth columnCount columns fillOpacity flex flexGrow flexShrink floodOpacity fontSizeAdjust fontWeight gridColumn gridColumnEnd gridColumnSpan gridColumnStart gridRow gridRowEnd gridRowSpan gridRowStart hyphenateLimitChars initialLetter lineHeight maskBorderOutset maskBorderSlice maskBorderWidth mathDepth opacity order orphans scale shapeImageThreshold stopOpacity strokeDasharray strokeDashoffset strokeMiterlimit strokeOpacity strokeWidth tabSize widows zIndex zoom".split(" "));
+function ke(e, t) {
+    return null == t || "boolean" == typeof t || "" === t ? "" : "number" != typeof t || 0 === t || xe.has(e) || e.startsWith("--") ? String(t).trim() : t + "px";
+}
+const Re = 47;
+function Te(e) {
+    if (45 === e.charCodeAt(0) && 45 === e.charCodeAt(1)) return e;
+    let t = "";
+    for(let n = 0; n < e.length; n++){
+        const o = e.charCodeAt(n);
+        t += o >= 65 && o <= 90 ? "-" + String.fromCharCode(o + 32) : e[n];
+    }
+    return t.startsWith("ms-") ? "-" + t : t;
+}
+const De = Symbol.for("sc-keyframes");
+function Ve(e) {
+    return "object" == typeof e && null !== e && De in e;
+}
+function Me(e) {
+    return re(e) && !(e.prototype && e.prototype.isReactComponent);
+}
+const Fe = (e)=>null == e || !1 === e || "" === e, Ge = Symbol.for("react.client.reference");
+function ze(e) {
+    return e.$$typeof === Ge;
+}
+function We(e) {
+    const t = e.$$id, n = (t && t.includes("#") ? t.split("#").pop() : t) || e.name || "unknown";
+    console.warn(`Interpolating a client component (${n}) as a selector is not supported in server components. The component selector pattern requires access to the component's internal class name, which is not available across the server/client boundary. Use a plain CSS class selector instead.`);
+}
+function Le(e, t) {
+    for(const n in e){
+        const o = e[n];
+        e.hasOwnProperty(n) && !Fe(o) && (Array.isArray(o) && je.has(o) || re(o) ? t.push(Te(n) + ":", o, ";") : de(o) ? (t.push(n + " {"), Le(o, t), t.push("}")) : t.push(Te(n) + ": " + ke(n, o) + ";"));
+    }
+}
+function Be(e, t, n, o, s = []) {
+    if (Fe(e)) return s;
+    if ("string" == typeof e) return s.push(e), s;
+    if ("function" == typeof e) {
+        if (ze(e)) return We(e), s;
+        if (le(e)) return s.push(`.${e.styledComponentId}`), s;
+        if (Me(e) && t) {
+            const r = e(t);
+            return "object" != typeof r || null === r || Array.isArray(r) || ze(r) || Ve(r) || de(r) || console.error(`${W(e)} is not a styled component and cannot be referred to via component selector. See https://styled-components.com/docs/advanced#referring-to-other-components for more details.`), Be(r, t, n, o, s);
+        }
+        return s.push(e), s;
+    }
+    if (Array.isArray(e)) {
+        for(let r = 0; r < e.length; r++)Be(e[r], t, n, o, s);
+        return s;
+    }
+    if ("object" == typeof e) {
+        if (ze(e)) return We(e), s;
+        if (le(e)) return s.push(`.${e.styledComponentId}`), s;
+        if (Ve(e)) return n ? (e.inject(n, o), s.push(e.getName(o))) : s.push(e), s;
+        if (de(e)) return e.toString !== Object.prototype.toString ? (s.push(e.toString()), s) : (Le(e, s), s);
+    }
+    return s.push(e.toString()), s;
+}
+const qe = G(h);
+class He {
+    constructor(e, t, n){
+        this.rules = e, this.componentId = t, this.baseHash = F(qe, t), this.baseStyle = n, $e.registerId(t);
+    }
+    generateAndInjectStyles(e, t, n) {
+        let o = this.baseStyle ? this.baseStyle.generateAndInjectStyles(e, t, n) : "";
+        {
+            let s = "";
+            for(let o = 0; o < this.rules.length; o++){
+                const r = this.rules[o];
+                if ("string" == typeof r) s += r;
+                else if (r) {
+                    if (Me(r)) {
+                        const o = r(e);
+                        "string" == typeof o ? s += o : null != o && !1 !== o && ("object" != typeof o || Array.isArray(o) || ze(o) || Ve(o) || de(o) || console.error(`${W(r)} is not a styled component and cannot be referred to via component selector. See https://styled-components.com/docs/advanced#referring-to-other-components for more details.`), s += ue(Be(o, e, t, n)));
+                    } else s += ue(Be(r, e, t, n));
+                }
+            }
+            if (s) {
+                this.dynamicNameCache || (this.dynamicNameCache = new Map);
+                const e = n.hash ? n.hash + s : s;
+                let r = this.dynamicNameCache.get(e);
+                if (!r) {
+                    if (r = V(F(F(this.baseHash, n.hash), s) >>> 0), this.dynamicNameCache.size >= 200) {
+                        const e = this.dynamicNameCache.keys().next().value;
+                        void 0 !== e && this.dynamicNameCache.delete(e);
+                    }
+                    this.dynamicNameCache.set(e, r);
+                }
+                if (!t.hasNameForId(this.componentId, r)) {
+                    const e = n(s, "." + r, void 0, this.componentId);
+                    t.insertRules(this.componentId, r, e);
+                }
+                o = ce(o, r);
+            }
+        }
+        return o;
+    }
+}
+const Ye = /&/g;
+function Ue(e, t) {
+    let n = 0;
+    for(; --t >= 0 && 92 === e.charCodeAt(t);)n++;
+    return !(1 & ~n);
+}
+function Je(e) {
+    const t = e.length;
+    let n = "", o = 0, s = 0, r = 0, i = !1, a = !1;
+    for(let l = 0; l < t; l++){
+        const c = e.charCodeAt(l);
+        if (0 !== r || i || c !== Re || 42 !== e.charCodeAt(l + 1)) {
+            if (i) 42 === c && e.charCodeAt(l + 1) === Re && (i = !1, l++);
+            else if (34 !== c && 39 !== c || Ue(e, l)) {
+                if (0 === r) {
+                    if (123 === c) s++;
+                    else if (125 === c) {
+                        if (s--, s < 0) {
+                            a = !0;
+                            let n = l + 1;
+                            for(; n < t;){
+                                const t = e.charCodeAt(n);
+                                if (59 === t || 10 === t) break;
+                                n++;
+                            }
+                            n < t && 59 === e.charCodeAt(n) && n++, s = 0, l = n - 1, o = n;
+                            continue;
+                        }
+                        0 === s && (n += e.substring(o, l + 1), o = l + 1);
+                    } else 59 === c && 0 === s && (n += e.substring(o, l + 1), o = l + 1);
+                }
+            } else 0 === r ? r = c : r === c && (r = 0);
+        } else i = !0, l++;
+    }
+    return a || 0 !== s || 0 !== r ? (o < t && 0 === s && 0 === r && (n += e.substring(o)), n) : e;
+}
+function Xe(e, t) {
+    const n = t + " ", o = "," + n;
+    for(let s = 0; s < e.length; s++){
+        const r = e[s];
+        if ("rule" === r.type) {
+            r.value = (n + r.value).replaceAll(",", o);
+            const e = r.props, t = [];
+            for(let o = 0; o < e.length; o++)t[o] = n + e[o];
+            r.props = t;
+        }
+        Array.isArray(r.children) && "@keyframes" !== r.type && Xe(r.children, t);
+    }
+    return e;
+}
+function Ke({ options: e = $, plugins: t = _ } = $) {
+    let n, s, r;
+    const a = (e, t, o)=>o.startsWith(s) && o.endsWith(s) && o.replaceAll(s, "").length > 0 ? `.${n}` : e, l = t.slice();
+    l.push((e)=>{
+        e.type === _stylis.RULESET && e.value.includes("&") && (r || (r = new RegExp(`\\${s}\\b`, "g")), e.props[0] = e.props[0].replace(Ye, s).replace(r, a));
+    }), e.prefix && l.push(_stylis.prefixer), l.push(_stylis.stringify);
+    let c = [];
+    const u = _stylis.middleware(l.concat(_stylis.rulesheet((e)=>c.push(e)))), d = (t, i = "", a = "", l = "&")=>{
+        n = l, s = i, r = void 0;
+        const d = function(e) {
+            const t = -1 !== e.indexOf("//"), n = -1 !== e.indexOf("}");
+            if (!t && !n) return e;
+            if (!t) return Je(e);
+            const o = e.length;
+            let s = "", r = 0, i = 0, a = 0, l = 0, c = 0, u = !1;
+            for(; i < o;){
+                const t = e.charCodeAt(i);
+                if (34 !== t && 39 !== t || Ue(e, i)) {
+                    if (0 === a) {
+                        if (t === Re && i + 1 < o && 42 === e.charCodeAt(i + 1)) {
+                            for(i += 2; i + 1 < o && (42 !== e.charCodeAt(i) || e.charCodeAt(i + 1) !== Re);)i++;
+                            i += 2;
+                        } else if (40 !== t) {
+                            if (41 !== t) {
+                                if (l > 0) i++;
+                                else if (42 === t && i + 1 < o && e.charCodeAt(i + 1) === Re) s += e.substring(r, i), i += 2, r = i, u = !0;
+                                else if (t === Re && i + 1 < o && e.charCodeAt(i + 1) === Re) {
+                                    for(s += e.substring(r, i); i < o && 10 !== e.charCodeAt(i);)i++;
+                                    r = i, u = !0;
+                                } else 123 === t ? c++ : 125 === t && c--, i++;
+                            } else l > 0 && l--, i++;
+                        } else l++, i++;
+                    } else i++;
+                } else 0 === a ? a = t : a === t && (a = 0), i++;
+            }
+            return u ? (r < o && (s += e.substring(r)), 0 === c ? s : Je(s)) : 0 === c ? e : Je(e);
+        }(t);
+        let h = _stylis.compile(a || i ? a + " " + i + " { " + d + " }" : d);
+        return e.namespace && (h = Xe(h, e.namespace)), c = [], _stylis.serialize(h, u), c;
+    }, h = e;
+    let p = M;
+    for(let e = 0; e < t.length; e++){
+        if (!t[e].name) throw i(15);
+        p = F(p, t[e].name);
+    }
+    return (null == h ? void 0 : h.namespace) && (p = F(p, h.namespace)), (null == h ? void 0 : h.prefix) && (p = F(p, "p")), d.hash = p !== M ? p.toString() : "", d;
+}
+const Qe = new $e, Ze = Ke();
+let et = !1;
+function tt(e) {
+    et || (et = !0, console.warn("configureServerStyles has no effect in the browser. Call it at the top level of a server component module, such as the root layout in Next.js, never from a client component or code bundled for the browser."));
+}
+const nt = (0, _reactDefault.default).createContext({
+    shouldForwardProp: void 0,
+    styleSheet: Qe,
+    stylis: Ze,
+    stylisPlugins: void 0
+}), ot = nt.Consumer;
+function st() {
+    return (0, _reactDefault.default).useContext(nt);
+}
+function rt(e) {
+    var n;
+    const o = st(), { styleSheet: s } = o, r = (0, _reactDefault.default).useMemo(()=>{
+        let t = s;
+        return e.sheet ? t = e.sheet : e.target ? t = t.reconstructWithOptions(void 0 !== e.nonce ? {
+            target: e.target,
+            nonce: e.nonce
+        } : {
+            target: e.target
+        }, !1) : void 0 !== e.nonce && (t = t.reconstructWithOptions({
+            nonce: e.nonce
+        })), e.disableCSSOMInjection && (t = t.reconstructWithOptions({
+            useCSSOMInjection: !1
+        })), t;
+    }, [
+        e.disableCSSOMInjection,
+        e.nonce,
+        e.sheet,
+        e.target,
+        s
+    ]), i = (0, _reactDefault.default).useMemo(()=>{
+        var t;
+        return void 0 === e.stylisPlugins && void 0 === e.namespace && void 0 === e.enableVendorPrefixes ? o.stylis : Ke({
+            options: {
+                namespace: e.namespace,
+                prefix: e.enableVendorPrefixes
+            },
+            plugins: null !== (t = e.stylisPlugins) && void 0 !== t ? t : o.stylisPlugins
+        });
+    }, [
+        e.enableVendorPrefixes,
+        e.namespace,
+        e.stylisPlugins,
+        o.stylis,
+        o.stylisPlugins
+    ]), a = "shouldForwardProp" in e ? e.shouldForwardProp : o.shouldForwardProp, l = null !== (n = e.stylisPlugins) && void 0 !== n ? n : o.stylisPlugins, c = (0, _reactDefault.default).useMemo(()=>({
+            shouldForwardProp: a,
+            styleSheet: r,
+            stylis: i,
+            stylisPlugins: l
+        }), [
+        a,
+        r,
+        i,
+        l
+    ]);
+    return (0, _reactDefault.default).createElement(nt.Provider, {
+        value: c
+    }, e.children);
+}
+const it = (0, _reactDefault.default).createContext(void 0), at = it.Consumer;
+function lt() {
+    const e = (0, _reactDefault.default).useContext(it);
+    if (!e) throw i(18);
+    return e;
+}
+function ct(e) {
+    const n = (0, _reactDefault.default).useContext(it), o = (0, _reactDefault.default).useMemo(()=>(function(e, t) {
+            if (!e) throw i(14);
+            if (re(e)) {
+                const n = e(t);
+                if (null === n || Array.isArray(n) || "object" != typeof n) throw i(7);
+                return n;
+            }
+            if (Array.isArray(e) || "object" != typeof e) throw i(8);
+            return t ? Object.assign(Object.assign({}, t), e) : e;
+        })(e.theme, n), [
+        e.theme,
+        n
+    ]);
+    return e.children ? (0, _reactDefault.default).createElement(it.Provider, {
+        value: o
+    }, e.children) : null;
+}
+const ut = {};
+function dt(e, t) {
+    const n = "string" != typeof e ? "sc" : R(e);
+    ut[n] = (ut[n] || 0) + 1;
+    const o = n + "-" + z(h + n + ut[n]);
+    return t ? t + "-" + o : o;
+}
+let ht;
+function pt(o, s, r) {
+    const i = ae(o), a = o, l = !L(o), { attrs: c = _, componentId: u = dt(s.displayName, s.parentComponentId), displayName: d = B(o) } = s, h = s.displayName && s.componentId ? R(s.displayName) + "-" + s.componentId : s.componentId || u, p = i && a.attrs ? a.attrs.concat(c).filter(Boolean) : c;
+    let { shouldForwardProp: f } = s;
+    if (i && a.shouldForwardProp) {
+        const e = a.shouldForwardProp;
+        if (s.shouldForwardProp) {
+            const t = s.shouldForwardProp;
+            f = (n, o)=>e(n, o) && t(n, o);
+        } else f = e;
+    }
+    const m = new He(r, h, i ? a.componentStyle : void 0);
+    function y(o, s) {
+        return function(o, s, r) {
+            const { attrs: i, componentStyle: a, defaultProps: l, foldedComponentIds: c, styledComponentId: u, target: d } = o, h = (0, _reactDefault.default).useContext(it), p = st(), f = o.shouldForwardProp || p.shouldForwardProp;
+            (0, _reactDefault.default).useDebugValue && (0, _reactDefault.default).useDebugValue(u);
+            const m = j(s, h, l) || $, [y, g] = function(e, t, n) {
+                const o = Object.assign(Object.assign({}, t), {
+                    className: void 0,
+                    theme: n
+                });
+                let s = null;
+                const r = e.length > 1;
+                for(let t = 0; t < e.length; t++){
+                    const n = e[t], i = re(n) ? n(r ? Object.assign({}, o) : o) : n;
+                    for(const e in i)"className" === e ? o.className = ce(o.className, i[e]) : "style" === e ? o.style = Object.assign(Object.assign({}, o.style), i[e]) : void 0 === i[e] ? e in o && (void 0 !== o[e] && (s || (s = [])).push(e), o[e] = void 0) : o[e] = i[e];
+                }
+                return "className" in t && "string" == typeof t.className && (o.className = ce(o.className, t.className)), [
+                    o,
+                    s
+                ];
+            }(i, s, m), v = a.generateAndInjectStyles(y, p.styleSheet, p.stylis);
+            (0, _reactDefault.default).useDebugValue && (0, _reactDefault.default).useDebugValue(v), o.warnTooManyClasses && o.warnTooManyClasses(v);
+            const S = y.as || d, b = L(S), w = function(t, n, o, s, r, i) {
+                const a = {};
+                for(const l in t)"$" === l[0] || "as" === l || "theme" === l && t.theme === o || ("forwardedAs" === l ? void 0 !== t.forwardedAs && (a.as = t.forwardedAs) : void 0 === t[l] ? "className" === l || r || null !== i && -1 !== i.indexOf(l) || s && !s(l, n) || (a[l] = void 0) : s && !s(l, n) || (a[l] = t[l], s || false || (0, _isPropValidDefault.default)(l) || (ht || (ht = new Set)).has(l) || !L(n) || n.includes("-") || (ht.add(l), console.warn(`styled-components: it looks like an unknown prop "${l}" is being sent through to the DOM, which will likely trigger a React console error. If you would like automatic filtering of unknown props, you can opt-into that behavior via \`<StyleSheetManager shouldForwardProp={...}>\` (connect an API like \`@emotion/is-prop-valid\`) or consider using transient props (\`$\` prefix for automatic filtering.)`))));
+                return a;
+            }(y, S, m, f, b, g);
+            let N = ce(c, u);
+            return v && (N += " " + v), y.className && (N += " " + y.className), w[b && S.includes("-") ? "class" : "className"] = N, r && (w.ref = r), (0, _react.createElement)(S, w);
+        }(g, o, s);
+    }
+    y.displayName = d;
+    let g = (0, _reactDefault.default).forwardRef(y);
+    return g.attrs = p, g.componentStyle = m, g.displayName = d, g.shouldForwardProp = f, g.foldedComponentIds = i ? ce(a.foldedComponentIds, a.styledComponentId) : "", g.styledComponentId = h, g.target = i ? a.target : o, Object.defineProperty(g, "defaultProps", {
+        get () {
+            return this._foldedDefaultProps;
+        },
+        set (e) {
+            this._foldedDefaultProps = i ? function(e, ...t) {
+                for (const n of t)he(e, n, !0);
+                return e;
+            }({}, a.defaultProps, e) : e;
+        }
+    }), P(d, h), g.warnTooManyClasses = ((e, t)=>{
+        let n = {}, o = !1;
+        return (s)=>{
+            !o && (n[s] = !0, Object.keys(n).length >= 200) && (console.warn(`Over 200 classes were generated for component ${e}${t ? ` with the id of "${t}"` : ""}.\nConsider using the attrs method, together with a style object for frequently changed styles.\nExample:\n  const Component = styled.div.attrs(props => ({\n    style: {\n      background: props.background,\n    },\n  }))\`width: 100%;\`\n\n  <Component />`), o = !0, n = {});
+        };
+    })(d, h), pe(g, ()=>`.${g.styledComponentId}`), l && se(g, o, {
+        attrs: !0,
+        componentStyle: !0,
+        displayName: !0,
+        foldedComponentIds: !0,
+        shouldForwardProp: !0,
+        styledComponentId: !0,
+        target: !0
+    }), g;
+}
+var ft = new Set([
+    "a",
+    "abbr",
+    "address",
+    "area",
+    "article",
+    "aside",
+    "audio",
+    "b",
+    "bdi",
+    "bdo",
+    "blockquote",
+    "body",
+    "button",
+    "br",
+    "canvas",
+    "caption",
+    "cite",
+    "code",
+    "col",
+    "colgroup",
+    "data",
+    "datalist",
+    "dd",
+    "del",
+    "details",
+    "dfn",
+    "dialog",
+    "div",
+    "dl",
+    "dt",
+    "em",
+    "embed",
+    "fieldset",
+    "figcaption",
+    "figure",
+    "footer",
+    "form",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "header",
+    "hgroup",
+    "hr",
+    "html",
+    "i",
+    "iframe",
+    "img",
+    "input",
+    "ins",
+    "kbd",
+    "label",
+    "legend",
+    "li",
+    "main",
+    "map",
+    "mark",
+    "menu",
+    "meter",
+    "nav",
+    "object",
+    "ol",
+    "optgroup",
+    "option",
+    "output",
+    "p",
+    "picture",
+    "pre",
+    "progress",
+    "q",
+    "rp",
+    "rt",
+    "ruby",
+    "s",
+    "samp",
+    "search",
+    "section",
+    "select",
+    "slot",
+    "small",
+    "span",
+    "strong",
+    "sub",
+    "summary",
+    "sup",
+    "table",
+    "tbody",
+    "td",
+    "template",
+    "textarea",
+    "tfoot",
+    "th",
+    "thead",
+    "time",
+    "tr",
+    "u",
+    "ul",
+    "var",
+    "video",
+    "wbr",
+    "circle",
+    "clipPath",
+    "defs",
+    "ellipse",
+    "feBlend",
+    "feColorMatrix",
+    "feComponentTransfer",
+    "feComposite",
+    "feConvolveMatrix",
+    "feDiffuseLighting",
+    "feDisplacementMap",
+    "feDistantLight",
+    "feDropShadow",
+    "feFlood",
+    "feFuncA",
+    "feFuncB",
+    "feFuncG",
+    "feFuncR",
+    "feGaussianBlur",
+    "feImage",
+    "feMerge",
+    "feMergeNode",
+    "feMorphology",
+    "feOffset",
+    "fePointLight",
+    "feSpecularLighting",
+    "feSpotLight",
+    "feTile",
+    "feTurbulence",
+    "filter",
+    "foreignObject",
+    "g",
+    "image",
+    "line",
+    "linearGradient",
+    "marker",
+    "mask",
+    "path",
+    "pattern",
+    "polygon",
+    "polyline",
+    "radialGradient",
+    "rect",
+    "stop",
+    "svg",
+    "switch",
+    "symbol",
+    "text",
+    "textPath",
+    "tspan",
+    "use"
+]);
+function mt(e, t) {
+    const n = [
+        e[0]
+    ];
+    for(let o = 0, s = t.length; o < s; o += 1)n.push(t[o], e[o + 1]);
+    return n;
+}
+const yt = (e)=>(je.add(e), e);
+function gt(e, ...t) {
+    if (re(e) || de(e)) return yt(Be(mt(_, [
+        e,
+        ...t
+    ])));
+    const n = e;
+    return 0 === t.length && 1 === n.length && "string" == typeof n[0] ? Be(n) : yt(Be(mt(n, t)));
+}
+function vt(e, t, n = $) {
+    if (!t) throw i(1, t);
+    const o = (o, ...s)=>e(t, n, gt(o, ...s));
+    return o.attrs = (o)=>vt(e, t, Object.assign(Object.assign({}, n), {
+            attrs: Array.prototype.concat(n.attrs, o).filter(Boolean)
+        })), o.withConfig = (o)=>vt(e, t, Object.assign(Object.assign({}, n), o)), o;
+}
+const St = (e)=>vt(pt, e), bt = St;
+ft.forEach((e)=>{
+    bt[e] = St(e);
+});
+const wt = new WeakMap;
+class Nt {
+    constructor(e, t){
+        this.rules = e, this.componentId = t, this.isStatic = function(e) {
+            for(let t = 0; t < e.length; t += 1)if (re(e[t])) return !1;
+            return !0;
+        }(e), $e.registerId(this.componentId);
+    }
+    removeStyles(e, t) {
+        var n;
+        !function(e, t, n) {
+            const o = wt.get(e), s = null == o ? void 0 : o.get(t);
+            void 0 !== o && void 0 !== s && (s.delete(n), 0 === s.size && o.delete(t));
+        }(t, this.componentId, e), this.rebuildGroup(t, null === (n = wt.get(t)) || void 0 === n ? void 0 : n.get(this.componentId));
+    }
+    renderStyles(e, t, n, o) {
+        const s = this.componentId;
+        if (this.isStatic) {
+            if (n.hasNameForId(s, s + e)) void 0 === function(e, t, n) {
+                var o, s;
+                return null === (s = null === (o = wt.get(e)) || void 0 === o ? void 0 : o.get(t)) || void 0 === s ? void 0 : s.get(n);
+            }(n, s, e) && this.computeRules(e, t, n, o);
+            else {
+                const r = this.computeRules(e, t, n, o);
+                n.insertRules(s, r.name, r.rules);
+            }
+            return;
+        }
+        const r = this.buildEntry(e, t, n, o), i = this.entriesFor(n), a = i.get(e);
+        if (i.set(e, r), n.server && !a) n.insertRules(s, r.name, r.rules);
+        else {
+            if (!n.server && a) {
+                const e = a.rules, t = r.rules;
+                if (e.length === t.length) {
+                    let n = !0;
+                    for(let o = 0; o < e.length; o++)if (e[o] !== t[o]) {
+                        n = !1;
+                        break;
+                    }
+                    if (n) return;
+                }
+            }
+            this.rebuildGroup(n, i);
+        }
+    }
+    buildEntry(e, t, n, o) {
+        const s = ue(Be(this.rules, t, n, o));
+        return {
+            name: this.componentId + e,
+            rules: o(s, "")
+        };
+    }
+    computeRules(e, t, n, o) {
+        const s = this.buildEntry(e, t, n, o);
+        return this.entriesFor(n).set(e, s), s;
+    }
+    entriesFor(e) {
+        let t = wt.get(e);
+        void 0 === t && (t = new Map, wt.set(e, t));
+        let n = t.get(this.componentId);
+        return void 0 === n && (n = new Map, t.set(this.componentId, n)), n;
+    }
+    rebuildGroup(e, t) {
+        if (e.clearRules(this.componentId), void 0 !== t) for (const n of t.values())e.insertRules(this.componentId, n.name, n.rules);
+    }
+}
+function Ct(e, ...n) {
+    const o = gt(e, ...n), s = `sc-global-${z(JSON.stringify(o))}`, r = new Nt(o, s);
+    P(s);
+    const i = (e)=>{
+        const n = st(), i = (0, _reactDefault.default).useContext(it);
+        let l;
+        {
+            const e = (0, _reactDefault.default).useRef(null);
+            null !== e.current && e.current.sheet === n.styleSheet || (e.current = {
+                instance: n.styleSheet.allocateGSInstance(s),
+                sheet: n.styleSheet
+            }), l = e.current.instance;
+        }
+        return (0, _reactDefault.default).Children.count(e.children) && console.warn(`The global style component ${s} was given child JSX. createGlobalStyle does not render children.`), o.some((e)=>"string" == typeof e && -1 !== e.indexOf("@import")) && console.warn("Please do not use @import CSS syntax in createGlobalStyle at this time, as the CSSOM APIs we use in production do not handle it well. Instead, we recommend using a library such as react-helmet to inject a typical <link> meta tag to the stylesheet, or simply embedding it manually in your index.html <head> section for a simpler app."), n.styleSheet.server && a(l, e, n.styleSheet, i, n.stylis), (0, _reactDefault.default).useLayoutEffect(()=>{
+            n.styleSheet.server || a(l, e, n.styleSheet, i, n.stylis);
+        }, r.isStatic ? [
+            l,
+            n.styleSheet,
+            r
+        ] : [
+            l,
+            e,
+            n.styleSheet,
+            i,
+            n.stylis,
+            r
+        ]), (0, _reactDefault.default).useLayoutEffect(()=>()=>{
+                n.styleSheet.server || r.removeStyles(l, n.styleSheet);
+            }, [
+            l,
+            n.styleSheet,
+            r
+        ]), null;
+    };
+    function a(e, t, n, o, s) {
+        if (r.isStatic) r.renderStyles(e, v, n, s);
+        else {
+            const a = Object.assign(Object.assign({}, t), {
+                theme: j(t, o, i.defaultProps)
+            });
+            r.renderStyles(e, a, n, s);
+        }
+    }
+    return (0, _reactDefault.default).memo(i);
+}
+function Ot(e, t, n, o, s) {
+    for(const r in e){
+        const i = e[r], a = s ? s + "-" + r : r;
+        if ("object" == typeof i && null !== i) {
+            const e = {};
+            Ot(i, t, e, o, a), n[r] = e;
+        } else n[r] = o(a, i, r);
+    }
+}
+function Et(e, t, n, o) {
+    let s = "";
+    for(const r in e){
+        const i = e[r], a = t[r], l = o ? o + "-" + r : r;
+        "object" == typeof i && null !== i ? "object" == typeof a && null !== a && (s += Et(i, a, n, l)) : void 0 !== a && "function" != typeof a && (s += "--" + n + l + ":" + a + ";");
+    }
+    return s;
+}
+function At(e, t) {
+    var n, o;
+    const s = (null !== (n = null == t ? void 0 : t.prefix) && void 0 !== n ? n : "sc") + "-", r = null !== (o = null == t ? void 0 : t.selector) && void 0 !== o ? o : ":root", i = function(e, t) {
+        const n = {};
+        return Ot(e, t, n, (e)=>"--" + t + e), n;
+    }(e, s), a = function(e, t) {
+        const n = {};
+        return Ot(e, t, n, (e, n)=>{
+            {
+                const t = String(n);
+                let o = 0;
+                for(let e = 0; e < t.length && (40 === t.charCodeAt(e) ? o++ : 41 === t.charCodeAt(e) && o--, !(o < 0)); e++);
+                0 !== o && console.warn(`createTheme: value "${t}" at "${e}" contains unbalanced parentheses and may break the var() fallback`);
+            }
+            return "var(--" + t + e + ", " + n + ")";
+        }), n;
+    }(e, s), l = Ct`
+    ${r} {
+      ${(t)=>Et(e, t.theme, s)}
+    }
+  `;
+    return Object.assign(a, {
+        GlobalStyle: l,
+        raw: e,
+        vars: i,
+        resolve (t) {
+            if (!f) throw new Error("createTheme.resolve() is client-only");
+            const n = null != t ? t : document.documentElement;
+            return function(e, t, n) {
+                const o = {};
+                return Ot(e, t, o, (e, o)=>n.getPropertyValue("--" + t + e).trim() || o), o;
+            }(e, s, getComputedStyle(n));
+        }
+    });
+}
+var It;
+class Pt {
+    constructor(e, t){
+        this[It] = !0, this.inject = (e, t = Ze)=>{
+            const n = this.getName(t);
+            if (!e.hasNameForId(this.id, n)) {
+                const o = t(this.rules, n, "@keyframes");
+                e.insertRules(this.id, n, o);
+            }
+        }, this.name = e, this.id = g + e, this.rules = t, C(this.id), pe(this, ()=>{
+            throw i(12, String(this.name));
+        });
+    }
+    getName(e = Ze) {
+        return e.hash ? this.name + V(+e.hash >>> 0) : this.name;
+    }
+}
+function _t(e, ...t) {
+    "undefined" != typeof navigator && "ReactNative" === navigator.product && console.warn("`keyframes` cannot be used on ReactNative, only on the web. To do animation in ReactNative please use Animated.");
+    const n = ue(gt(e, ...t)), o = z(n);
+    return new Pt(o, n);
+}
+function $t(e) {
+    const n = (0, _reactDefault.default).forwardRef((n, o)=>{
+        const s = j(n, (0, _reactDefault.default).useContext(it), e.defaultProps);
+        return void 0 === s && console.warn(`[withTheme] You are not using a ThemeProvider nor passing a theme prop or a theme in defaultProps in component class "${W(e)}"`), (0, _reactDefault.default).createElement(e, Object.assign(Object.assign({}, n), {
+            theme: s,
+            ref: o
+        }));
+    });
+    return n.displayName = `WithTheme(${W(e)})`, se(n, e);
+}
+It = De;
+class jt {
+    constructor({ nonce: e } = {}){
+        this._emitSheetCSS = ()=>{
+            const e = this.instance.toString();
+            if (!e) return "";
+            const t = this.instance.options.nonce || Oe();
+            return `<style ${ue([
+                t && `nonce="${t}"`,
+                `${c}="true"`,
+                `${d}="${h}"`
+            ].filter(Boolean), " ")}>${e}</style>`;
+        }, this.getStyleTags = ()=>{
+            if (this.sealed) throw i(2);
+            return this._emitSheetCSS();
+        }, this.getStyleElement = ()=>{
+            if (this.sealed) throw i(2);
+            const e = this.instance.toString();
+            if (!e) return [];
+            const n = {
+                [c]: "",
+                [d]: h,
+                dangerouslySetInnerHTML: {
+                    __html: e
+                }
+            }, o = this.instance.options.nonce || Oe();
+            return o && (n.nonce = o), [
+                (0, _reactDefault.default).createElement("style", Object.assign({}, n, {
+                    key: "sc-0-0"
+                }))
+            ];
+        }, this.seal = ()=>{
+            this.sealed = !0;
+        }, this.instance = new $e({
+            isServer: !0,
+            nonce: e
+        }), this.sealed = !1;
+    }
+    collectStyles(e) {
+        if (this.sealed) throw i(2);
+        return (0, _reactDefault.default).createElement(rt, {
+            sheet: this.instance
+        }, e);
+    }
+    interleaveWithNodeStream(e) {
+        throw i(3);
+    }
+}
+const xt = {
+    StyleSheet: $e,
+    mainSheet: Qe
+};
+"undefined" != typeof navigator && "ReactNative" === navigator.product && console.warn("It looks like you've imported 'styled-components' on React Native.\nPerhaps you're looking to import 'styled-components/native'?\nRead more about this at https://styled-components.com/docs/basics#react-native");
+const kt = `__sc-${c}__`;
+"undefined" != typeof window && (window[kt] || (window[kt] = 0), 1 === window[kt] && console.warn("It looks like there are several instances of 'styled-components' initialized in this application. This may cause dynamic styles to not render properly, errors during the rehydration process, a missing theme prop, and makes your application bigger without good reason.\n\nSee https://styled-components.com/docs/faqs#why-am-i-getting-a-warning-about-several-instances-of-module-on-the-page for more info."), window[kt] += 1);
+const Rt = /:(?:(first)-child|(last)-child|(only)-child|(nth-child)\(([^()]+)\)|(nth-last-child)\(([^()]+)\))/g, Tt = `:not(style[${c}])`, Dt = `style[${c}]`;
+function Vt(e) {
+    return -1 === e.indexOf("-child") ? e : (Rt.lastIndex = 0, e.replace(Rt, (e, t, n, o, s, r, i, a)=>t ? `:nth-child(1 of ${Tt})` : n ? `:nth-last-child(1 of ${Tt})` : o ? `:nth-child(1 of ${Tt}):nth-last-child(1 of ${Tt})` : s ? -1 !== r.indexOf(" of ") ? e : `:nth-child(${r} of ${Tt})` : -1 !== a.indexOf(" of ") ? e : `:nth-last-child(${a} of ${Tt})`));
+}
+function Mt(e, t) {
+    if (-1 === e.indexOf("+")) return;
+    let n = 0, o = 0;
+    for(let s = 0; s < e.length; s++){
+        const r = e.charCodeAt(s);
+        if (40 === r) n++;
+        else if (41 === r) n--;
+        else if (91 === r) o++;
+        else if (93 === r) o--;
+        else if (43 === r && 0 === n && 0 === o && !Ue(e, s)) {
+            const n = e.substring(0, s), o = e.substring(s + 1);
+            t.push(n + "+" + Dt + "+" + o), t.push(n + "+" + Dt + "+" + Dt + "+" + o);
+        }
+    }
+}
+const Ft = /*#__PURE__*/ Object.defineProperty((e)=>{
+    if (e.type === (0, _stylis.RULESET)) {
+        const t = e.props, n = [];
+        for(let e = 0; e < t.length; e++){
+            const o = Vt(t[e]);
+            n.push(o), Mt(o, n);
+        }
+        e.props = n;
+    }
+}, "name", {
+    value: "stylisPluginRSC"
+});
+
+},{"@emotion/is-prop-valid":"64e9S","react":"jMk1U","stylis":"jLaPU","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"64e9S":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "default", ()=>isPropValid);
+var _memoize = require("@emotion/memoize");
+var _memoizeDefault = parcelHelpers.interopDefault(_memoize);
+// eslint-disable-next-line no-undef
+var reactPropsRegex = /^((children|dangerouslySetInnerHTML|key|ref|autoFocus|defaultValue|defaultChecked|innerHTML|suppressContentEditableWarning|suppressHydrationWarning|valueLink|abbr|accept|acceptCharset|accessKey|action|allow|allowUserMedia|allowPaymentRequest|allowFullScreen|allowTransparency|alt|async|autoComplete|autoPlay|capture|cellPadding|cellSpacing|challenge|charSet|checked|cite|classID|className|cols|colSpan|content|contentEditable|contextMenu|controls|controlsList|coords|crossOrigin|data|dateTime|decoding|default|defer|dir|disabled|disablePictureInPicture|disableRemotePlayback|download|draggable|encType|enterKeyHint|fetchpriority|fetchPriority|form|formAction|formEncType|formMethod|formNoValidate|formTarget|frameBorder|headers|height|hidden|high|href|hrefLang|htmlFor|httpEquiv|id|inputMode|integrity|is|keyParams|keyType|kind|label|lang|list|loading|loop|low|marginHeight|marginWidth|max|maxLength|media|mediaGroup|method|min|minLength|multiple|muted|name|nonce|noValidate|open|optimum|pattern|placeholder|playsInline|popover|popoverTarget|popoverTargetAction|poster|preload|profile|radioGroup|readOnly|referrerPolicy|rel|required|reversed|role|rows|rowSpan|sandbox|scope|scoped|scrolling|seamless|selected|shape|size|sizes|slot|span|spellCheck|src|srcDoc|srcLang|srcSet|start|step|style|summary|tabIndex|target|title|translate|type|useMap|value|width|wmode|wrap|about|datatype|inlist|prefix|property|resource|typeof|vocab|autoCapitalize|autoCorrect|autoSave|color|incremental|fallback|inert|itemProp|itemScope|itemType|itemID|itemRef|on|option|results|security|unselectable|accentHeight|accumulate|additive|alignmentBaseline|allowReorder|alphabetic|amplitude|arabicForm|ascent|attributeName|attributeType|autoReverse|azimuth|baseFrequency|baselineShift|baseProfile|bbox|begin|bias|by|calcMode|capHeight|clip|clipPathUnits|clipPath|clipRule|colorInterpolation|colorInterpolationFilters|colorProfile|colorRendering|contentScriptType|contentStyleType|cursor|cx|cy|d|decelerate|descent|diffuseConstant|direction|display|divisor|dominantBaseline|dur|dx|dy|edgeMode|elevation|enableBackground|end|exponent|externalResourcesRequired|fill|fillOpacity|fillRule|filter|filterRes|filterUnits|floodColor|floodOpacity|focusable|fontFamily|fontSize|fontSizeAdjust|fontStretch|fontStyle|fontVariant|fontWeight|format|from|fr|fx|fy|g1|g2|glyphName|glyphOrientationHorizontal|glyphOrientationVertical|glyphRef|gradientTransform|gradientUnits|hanging|horizAdvX|horizOriginX|ideographic|imageRendering|in|in2|intercept|k|k1|k2|k3|k4|kernelMatrix|kernelUnitLength|kerning|keyPoints|keySplines|keyTimes|lengthAdjust|letterSpacing|lightingColor|limitingConeAngle|local|markerEnd|markerMid|markerStart|markerHeight|markerUnits|markerWidth|mask|maskContentUnits|maskUnits|mathematical|mode|numOctaves|offset|opacity|operator|order|orient|orientation|origin|overflow|overlinePosition|overlineThickness|panose1|paintOrder|pathLength|patternContentUnits|patternTransform|patternUnits|pointerEvents|points|pointsAtX|pointsAtY|pointsAtZ|preserveAlpha|preserveAspectRatio|primitiveUnits|r|radius|refX|refY|renderingIntent|repeatCount|repeatDur|requiredExtensions|requiredFeatures|restart|result|rotate|rx|ry|scale|seed|shapeRendering|slope|spacing|specularConstant|specularExponent|speed|spreadMethod|startOffset|stdDeviation|stemh|stemv|stitchTiles|stopColor|stopOpacity|strikethroughPosition|strikethroughThickness|string|stroke|strokeDasharray|strokeDashoffset|strokeLinecap|strokeLinejoin|strokeMiterlimit|strokeOpacity|strokeWidth|surfaceScale|systemLanguage|tableValues|targetX|targetY|textAnchor|textDecoration|textRendering|textLength|to|transform|u1|u2|underlinePosition|underlineThickness|unicode|unicodeBidi|unicodeRange|unitsPerEm|vAlphabetic|vHanging|vIdeographic|vMathematical|values|vectorEffect|version|vertAdvY|vertOriginX|vertOriginY|viewBox|viewTarget|visibility|widths|wordSpacing|writingMode|x|xHeight|x1|x2|xChannelSelector|xlinkActuate|xlinkArcrole|xlinkHref|xlinkRole|xlinkShow|xlinkTitle|xlinkType|xmlBase|xmlns|xmlnsXlink|xmlLang|xmlSpace|y|y1|y2|yChannelSelector|z|zoomAndPan|for|class|autofocus)|(([Dd][Aa][Tt][Aa]|[Aa][Rr][Ii][Aa]|x)-.*))$/; // https://esbench.com/bench/5bfee68a4cd7e6009ef61d23
+var isPropValid = /* #__PURE__ */ (0, _memoizeDefault.default)(function(prop) {
+    return reactPropsRegex.test(prop) || prop.charCodeAt(0) === 111 && prop.charCodeAt(1) === 110 && prop.charCodeAt(2) < 91;
+});
+
+},{"@emotion/memoize":"a2LeB","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"a2LeB":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "default", ()=>memoize);
+function memoize(fn) {
+    var cache = Object.create(null);
+    return function(arg) {
+        if (cache[arg] === undefined) cache[arg] = fn(arg);
+        return cache[arg];
+    };
+}
+
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"jLaPU":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "CHARSET", ()=>f);
+parcelHelpers.export(exports, "COMMENT", ()=>c);
+parcelHelpers.export(exports, "COUNTER_STYLE", ()=>w);
+parcelHelpers.export(exports, "DECLARATION", ()=>s);
+parcelHelpers.export(exports, "DOCUMENT", ()=>p);
+parcelHelpers.export(exports, "FONT_FACE", ()=>h);
+parcelHelpers.export(exports, "FONT_FEATURE_VALUES", ()=>d);
+parcelHelpers.export(exports, "IMPORT", ()=>i);
+parcelHelpers.export(exports, "KEYFRAMES", ()=>b);
+parcelHelpers.export(exports, "LAYER", ()=>g);
+parcelHelpers.export(exports, "MEDIA", ()=>u);
+parcelHelpers.export(exports, "MOZ", ()=>r);
+parcelHelpers.export(exports, "MS", ()=>e);
+parcelHelpers.export(exports, "NAMESPACE", ()=>v);
+parcelHelpers.export(exports, "PAGE", ()=>t);
+parcelHelpers.export(exports, "RULESET", ()=>n);
+parcelHelpers.export(exports, "SCOPE", ()=>k);
+parcelHelpers.export(exports, "SUPPORTS", ()=>l);
+parcelHelpers.export(exports, "VIEWPORT", ()=>o);
+parcelHelpers.export(exports, "WEBKIT", ()=>a);
+parcelHelpers.export(exports, "abs", ()=>$);
+parcelHelpers.export(exports, "alloc", ()=>Y);
+parcelHelpers.export(exports, "append", ()=>B);
+parcelHelpers.export(exports, "assign", ()=>x);
+parcelHelpers.export(exports, "caret", ()=>V);
+parcelHelpers.export(exports, "char", ()=>Q);
+parcelHelpers.export(exports, "character", ()=>J);
+parcelHelpers.export(exports, "characters", ()=>K);
+parcelHelpers.export(exports, "charat", ()=>A);
+parcelHelpers.export(exports, "column", ()=>G);
+parcelHelpers.export(exports, "combine", ()=>D);
+parcelHelpers.export(exports, "comment", ()=>oe);
+parcelHelpers.export(exports, "commenter", ()=>se);
+parcelHelpers.export(exports, "compile", ()=>ue);
+parcelHelpers.export(exports, "copy", ()=>N);
+parcelHelpers.export(exports, "dealloc", ()=>Z);
+parcelHelpers.export(exports, "declaration", ()=>le);
+parcelHelpers.export(exports, "delimit", ()=>_);
+parcelHelpers.export(exports, "delimiter", ()=>ne);
+parcelHelpers.export(exports, "escaping", ()=>ce);
+parcelHelpers.export(exports, "filter", ()=>E);
+parcelHelpers.export(exports, "from", ()=>m);
+parcelHelpers.export(exports, "hash", ()=>y);
+parcelHelpers.export(exports, "identifier", ()=>te);
+parcelHelpers.export(exports, "indexof", ()=>O);
+parcelHelpers.export(exports, "length", ()=>H);
+parcelHelpers.export(exports, "lift", ()=>P);
+parcelHelpers.export(exports, "line", ()=>F);
+parcelHelpers.export(exports, "match", ()=>z);
+parcelHelpers.export(exports, "middleware", ()=>he);
+parcelHelpers.export(exports, "namespace", ()=>ge);
+parcelHelpers.export(exports, "next", ()=>T);
+parcelHelpers.export(exports, "node", ()=>L);
+parcelHelpers.export(exports, "parse", ()=>ie);
+parcelHelpers.export(exports, "peek", ()=>U);
+parcelHelpers.export(exports, "position", ()=>I);
+parcelHelpers.export(exports, "prefix", ()=>pe);
+parcelHelpers.export(exports, "prefixer", ()=>de);
+parcelHelpers.export(exports, "prev", ()=>R);
+parcelHelpers.export(exports, "replace", ()=>C);
+parcelHelpers.export(exports, "ruleset", ()=>fe);
+parcelHelpers.export(exports, "rulesheet", ()=>we);
+parcelHelpers.export(exports, "serialize", ()=>ve);
+parcelHelpers.export(exports, "sizeof", ()=>q);
+parcelHelpers.export(exports, "slice", ()=>W);
+parcelHelpers.export(exports, "stringify", ()=>be);
+parcelHelpers.export(exports, "strlen", ()=>S);
+parcelHelpers.export(exports, "substr", ()=>M);
+parcelHelpers.export(exports, "token", ()=>X);
+parcelHelpers.export(exports, "tokenize", ()=>ee);
+parcelHelpers.export(exports, "tokenizer", ()=>ae);
+parcelHelpers.export(exports, "trim", ()=>j);
+parcelHelpers.export(exports, "whitespace", ()=>re);
+var e = "-ms-";
+var r = "-moz-";
+var a = "-webkit-";
+var c = "comm";
+var n = "rule";
+var s = "decl";
+var t = "@page";
+var u = "@media";
+var i = "@import";
+var f = "@charset";
+var o = "@viewport";
+var l = "@supports";
+var p = "@document";
+var v = "@namespace";
+var b = "@keyframes";
+var h = "@font-face";
+var w = "@counter-style";
+var d = "@font-feature-values";
+var g = "@layer";
+var k = "@scope";
+var $ = Math.abs;
+var m = String.fromCharCode;
+var x = Object.assign;
+function y(e, r) {
+    return A(e, 0) ^ 45 ? (((r << 2 ^ A(e, 0)) << 2 ^ A(e, 1)) << 2 ^ A(e, 2)) << 2 ^ A(e, 3) : 0;
+}
+function j(e) {
+    return e.trim();
+}
+function z(e, r) {
+    return (e = r.exec(e)) ? e[0] : e;
+}
+function C(e, r, a) {
+    return e.replace(r, a);
+}
+function O(e, r, a) {
+    return e.indexOf(r, a);
+}
+function A(e, r) {
+    return e.charCodeAt(r) | 0;
+}
+function M(e, r, a) {
+    return e.slice(r, a);
+}
+function S(e) {
+    return e.length;
+}
+function q(e) {
+    return e.length;
+}
+function B(e, r) {
+    return r.push(e), e;
+}
+function D(e, r) {
+    return e.map(r).join("");
+}
+function E(e, r) {
+    return e.filter(function(e) {
+        return !z(e, r);
+    });
+}
+var F = 1;
+var G = 1;
+var H = 0;
+var I = 0;
+var J = 0;
+var K = "";
+function L(e, r, a, c, n, s, t, u) {
+    return {
+        value: e,
+        root: r,
+        parent: a,
+        type: c,
+        props: n,
+        children: s,
+        line: F,
+        column: G,
+        length: t,
+        return: "",
+        siblings: u
+    };
+}
+function N(e, r) {
+    return x(L("", null, null, "", null, null, 0, e.siblings), e, {
+        length: -e.length
+    }, r);
+}
+function P(e) {
+    while(e.root)e = N(e.root, {
+        children: [
+            e
+        ]
+    });
+    B(e, e.siblings);
+}
+function Q() {
+    return J;
+}
+function R() {
+    J = I > 0 ? A(K, --I) : 0;
+    if (G--, J === 10) G = 1, F--;
+    return J;
+}
+function T() {
+    J = I < H ? A(K, I++) : 0;
+    if (G++, J === 10) G = 1, F++;
+    return J;
+}
+function U() {
+    return A(K, I);
+}
+function V() {
+    return I;
+}
+function W(e, r) {
+    return M(K, e, r);
+}
+function X(e) {
+    switch(e){
+        case 0:
+        case 9:
+        case 10:
+        case 13:
+        case 32:
+            return 5;
+        case 33:
+        case 43:
+        case 44:
+        case 47:
+        case 62:
+        case 64:
+        case 126:
+        case 59:
+        case 123:
+        case 125:
+            return 4;
+        case 58:
+            return 3;
+        case 34:
+        case 39:
+        case 40:
+        case 91:
+            return 2;
+        case 41:
+        case 93:
+            return 1;
+    }
+    return 0;
+}
+function Y(e) {
+    return F = G = 1, H = S(K = e), I = 0, [];
+}
+function Z(e) {
+    return K = "", e;
+}
+function _(e) {
+    return j(W(I - 1, ne(e === 91 ? e + 2 : e === 40 ? e + 1 : e)));
+}
+function ee(e) {
+    return Z(ae(Y(e)));
+}
+function re(e) {
+    while(J = U())if (J < 33) T();
+    else break;
+    return X(e) > 2 || X(J) > 3 ? "" : " ";
+}
+function ae(e) {
+    while(T())switch(X(J)){
+        case 0:
+            B(te(I - 1), e);
+            break;
+        case 2:
+            B(_(J), e);
+            break;
+        default:
+            B(m(J), e);
+    }
+    return e;
+}
+function ce(e, r) {
+    while(--r && T())if (J < 48 || J > 102 || J > 57 && J < 65 || J > 70 && J < 97) break;
+    return W(e, V() + (r < 6 && U() == 32 && T() == 32));
+}
+function ne(e) {
+    while(T())switch(J){
+        case e:
+            return I;
+        case 34:
+        case 39:
+            if (e !== 34 && e !== 39) ne(J);
+            break;
+        case 40:
+            if (e === 41) ne(e);
+            break;
+        case 92:
+            T();
+            break;
+    }
+    return I;
+}
+function se(e, r) {
+    while(T())if (e + J === 57) break;
+    else if (e + J === 84 && U() === 47) break;
+    return "/*" + W(r, I - 1) + "*" + m(e === 47 ? e : T());
+}
+function te(e) {
+    while(!X(U()))T();
+    return W(e, I);
+}
+function ue(e) {
+    return Z(ie("", null, null, null, [
+        ""
+    ], e = Y(e), 0, [
+        0
+    ], e));
+}
+function ie(e, r, a, c, n, s, t, u, i) {
+    var f = 0;
+    var o = 0;
+    var l = t;
+    var p = 0;
+    var v = 0;
+    var b = 0;
+    var h = 1;
+    var w = 1;
+    var d = 1;
+    var g = 0;
+    var k = "";
+    var x = n;
+    var y = s;
+    var j = c;
+    var z = k;
+    while(w)switch(b = g, g = T()){
+        case 40:
+            if (b != 108 && A(z, l - 1) == 58) {
+                if (O(z += C(_(g), "&", "&\f"), "&\f", $(f ? u[f - 1] : 0)) != -1) d = -1;
+                break;
+            }
+        case 34:
+        case 39:
+        case 91:
+            z += _(g);
+            break;
+        case 9:
+        case 10:
+        case 13:
+        case 32:
+            z += re(b);
+            break;
+        case 92:
+            z += ce(V() - 1, 7);
+            continue;
+        case 47:
+            switch(U()){
+                case 42:
+                case 47:
+                    B(oe(se(T(), V()), r, a, i), i);
+                    if ((X(b || 1) == 5 || X(U() || 1) == 5) && S(z) && M(z, -1, void 0) !== " ") z += " ";
+                    break;
+                default:
+                    z += "/";
+            }
+            break;
+        case 123 * h:
+            u[f++] = S(z) * d;
+        case 125 * h:
+        case 59:
+        case 0:
+            switch(g){
+                case 0:
+                case 125:
+                    w = 0;
+                case 59 + o:
+                    if (d == -1) z = C(z, /\f/g, "");
+                    if (v > 0 && (S(z) - l || h === 0 && b === 47)) B(v > 32 ? le(z + ";", c, a, l - 1, i) : le(C(z, " ", "") + ";", c, a, l - 2, i), i);
+                    break;
+                case 59:
+                    z += ";";
+                default:
+                    B(j = fe(z, r, a, f, o, n, u, k, x = [], y = [], l, s), s);
+                    if (g === 123) {
+                        if (o === 0) ie(z, r, j, j, x, s, l, u, y);
+                        else {
+                            switch(p){
+                                case 99:
+                                    if (A(z, 3) === 110) break;
+                                case 108:
+                                    if (A(z, 2) === 97) break;
+                                default:
+                                    o = 0;
+                                case 100:
+                                case 109:
+                                case 115:
+                            }
+                            if (o) ie(e, j, j, c && B(fe(e, j, j, 0, 0, n, u, k, n, x = [], l, y), y), n, y, l, u, c ? x : y);
+                            else ie(z, j, j, j, [
+                                ""
+                            ], y, 0, u, y);
+                        }
+                    }
+            }
+            f = o = v = 0, h = d = 1, k = z = "", l = t;
+            break;
+        case 58:
+            l = 1 + S(z), v = b;
+        default:
+            if (h < 1) {
+                if (g == 123) --h;
+                else if (g == 125 && h++ == 0 && R() == 125) continue;
+            }
+            switch(z += m(g), g * h){
+                case 38:
+                    d = o > 0 ? 1 : (z += "\f", -1);
+                    break;
+                case 44:
+                    u[f++] = (S(z) - 1) * d, d = 1;
+                    break;
+                case 64:
+                    if (U() === 45) z += _(T());
+                    p = U(), o = l = S(k = z += te(V())), g++;
+                    break;
+                case 45:
+                    if (b === 45 && S(z) == 2) h = 0;
+            }
+    }
+    return s;
+}
+function fe(e, r, a, c, s, t, u, i, f, o, l, p) {
+    var v = s - 1;
+    var b = s === 0 ? t : [
+        ""
+    ];
+    var h = q(b);
+    for(var w = 0, d = 0, g = 0; w < c; ++w)for(var k = 0, m = M(e, v + 1, v = $(d = u[w])), x = e; k < h; ++k)if (x = j(d > 0 ? b[k] + " " + m : C(m, /&\f/g, b[k]))) f[g++] = x;
+    return L(e, r, a, s === 0 ? n : i, f, o, l, p);
+}
+function oe(e, r, a, n) {
+    return L(e, r, a, c, m(Q()), M(e, 2, -2), 0, n);
+}
+function le(e, r, a, c, n) {
+    return L(e, r, a, s, M(e, 0, c), M(e, c + 1, -1), c, n);
+}
+function pe(c, n, s) {
+    switch(y(c, n)){
+        case 5103:
+            return a + "print-" + c + c;
+        case 5737:
+        case 4201:
+        case 3177:
+        case 3433:
+        case 1641:
+        case 4457:
+        case 2921:
+        case 5572:
+        case 6356:
+        case 5844:
+        case 3191:
+        case 6645:
+        case 3005:
+        case 4215:
+        case 6389:
+        case 5109:
+        case 5365:
+        case 5621:
+        case 3829:
+        case 6391:
+        case 5879:
+        case 5623:
+        case 6135:
+        case 4599:
+            return a + c + c;
+        case 4855:
+            return a + c.replace("add", "source-over").replace("substract", "source-out").replace("intersect", "source-in").replace("exclude", "xor") + c;
+        case 4789:
+            return r + c + c;
+        case 5349:
+        case 4246:
+        case 4810:
+        case 6968:
+        case 2756:
+            return a + c + r + c + e + c + c;
+        case 5936:
+            switch(A(c, n + 11)){
+                case 114:
+                    return a + c + e + C(c, /[svh]\w+-[tblr]{2}/, "tb") + c;
+                case 108:
+                    return a + c + e + C(c, /[svh]\w+-[tblr]{2}/, "tb-rl") + c;
+                case 45:
+                    return a + c + e + C(c, /[svh]\w+-[tblr]{2}/, "lr") + c;
+            }
+        case 6828:
+        case 4268:
+        case 2903:
+            return a + c + e + c + c;
+        case 6165:
+            return a + c + e + "flex-" + c + c;
+        case 5187:
+            return a + c + C(c, /(\w+).+(:[^]+)/, a + "box-$1$2" + e + "flex-$1$2") + c;
+        case 5443:
+            return a + c + e + "flex-item-" + C(c, /flex-|-self/g, "") + (!z(c, /flex-|baseline/) ? e + "grid-row-" + C(c, /flex-|-self/g, "") : "") + c;
+        case 4675:
+            return a + c + e + "flex-line-pack" + C(c, /align-content|flex-|-self/g, "") + c;
+        case 5548:
+            return a + c + e + C(c, "shrink", "negative") + c;
+        case 5292:
+            return a + c + e + C(c, "basis", "preferred-size") + c;
+        case 6060:
+            return a + "box-" + C(c, "-grow", "") + a + c + e + C(c, "grow", "positive") + c;
+        case 4554:
+            return a + C(c, /([^-])(transform)/g, "$1" + a + "$2") + c;
+        case 6187:
+            return C(C(C(c, /(zoom-|grab)/, a + "$1"), /(image-set)/, a + "$1"), c, "") + c;
+        case 5495:
+        case 3959:
+            return C(c, /(image-set\([^]*)/, a + "$1" + "$`$1");
+        case 4968:
+            return C(C(c, /(.+:)(flex-)?(.*)/, a + "box-pack:$3" + e + "flex-pack:$3"), /space-between/, "justify") + a + c + c;
+        case 4200:
+            if (!z(c, /flex-|baseline/)) return e + "grid-column-align" + M(c, n) + c;
+            break;
+        case 2592:
+        case 3360:
+            return e + C(c, "template-", "") + c;
+        case 4384:
+        case 3616:
+            if (s && s.some(function(e, r) {
+                return n = r, z(e.props, /grid-\w+-end/);
+            })) return ~O(c + (s = s[n].value), "span", 0) ? c : e + C(c, "-start", "") + c + e + "grid-row-span:" + (~O(s, "span", 0) ? z(s, /\d+/) : +z(s, /\d+/) - +z(c, /\d+/)) + ";";
+            return e + C(c, "-start", "") + c;
+        case 4896:
+        case 4128:
+            return s && s.some(function(e) {
+                return z(e.props, /grid-\w+-start/);
+            }) ? c : e + C(C(c, "-end", "-span"), "span ", "") + c;
+        case 4095:
+        case 3583:
+        case 4068:
+        case 2532:
+            return C(c, /(.+)-inline(.+)/, a + "$1$2") + c;
+        case 8116:
+        case 7059:
+        case 5753:
+        case 5535:
+        case 5445:
+        case 5701:
+        case 4933:
+        case 4677:
+        case 5533:
+        case 5789:
+        case 5021:
+        case 4765:
+            if (S(c) - 1 - n > 6) switch(A(c, n + 1)){
+                case 109:
+                    if (A(c, n + 4) !== 45) break;
+                case 102:
+                    return C(c, /(.+:)(.+)-([^]+)/, "$1" + a + "$2-$3" + "$1" + r + (A(c, n + 3) == 108 ? "$3" : "$2-$3")) + c;
+                case 115:
+                    return ~O(c, "stretch", 0) ? pe(C(c, "stretch", "fill-available"), n, s) + c : c;
+            }
+            break;
+        case 5152:
+        case 5920:
+            return C(c, /(.+?):(\d+)(\s*\/\s*(span)?\s*(\d+))?(.*)/, function(r, a, n, s, t, u, i) {
+                return e + a + ":" + n + i + (s ? e + a + "-span:" + (t ? u : +u - +n) + i : "") + c;
+            });
+        case 4949:
+            if (A(c, n + 6) === 121) return C(c, ":", ":" + a) + c;
+            break;
+        case 6444:
+            switch(A(c, A(c, 14) === 45 ? 18 : 11)){
+                case 120:
+                    return C(c, /(.+:)([^;\s!]+)(;|(\s+)?!.+)?/, "$1" + a + (A(c, 14) === 45 ? "inline-" : "") + "box$3" + "$1" + a + "$2$3" + "$1" + e + "$2box$3") + c;
+                case 100:
+                    return C(c, ":", ":" + e) + c;
+            }
+            break;
+        case 5719:
+        case 2647:
+        case 2135:
+        case 3927:
+        case 2391:
+            return C(c, "scroll-", "scroll-snap-") + c;
+    }
+    return c;
+}
+function ve(e, r) {
+    var a = "";
+    for(var c = 0; c < e.length; c++)a += r(e[c], c, e, r) || "";
+    return a;
+}
+function be(e, r, a, t) {
+    switch(e.type){
+        case g:
+            if (e.children.length) break;
+        case i:
+        case v:
+        case s:
+            return e.return = e.return || e.value;
+        case c:
+            return "";
+        case b:
+            return e.return = e.value + "{" + ve(e.children, t) + "}";
+        case n:
+            if (!S(e.value = e.props.join(","))) return "";
+    }
+    return S(a = ve(e.children, t)) ? e.return = e.value + "{" + a + "}" : "";
+}
+function he(e) {
+    var r = q(e);
+    return function(a, c, n, s) {
+        var t = "";
+        for(var u = 0; u < r; u++)t += e[u](a, c, n, s) || "";
+        return t;
+    };
+}
+function we(e) {
+    return function(r) {
+        if (!r.root) {
+            if (r = r.return) e(r);
+        }
+    };
+}
+function de(c, t, u, i) {
+    if (c.length > -1) {
+        if (!c.return) switch(c.type){
+            case s:
+                c.return = pe(c.value, c.length, u);
+                return;
+            case b:
+                return ve([
+                    N(c, {
+                        value: C(c.value, "@", "@" + a)
+                    })
+                ], i);
+            case n:
+                if (c.length) return D(u = c.props, function(n) {
+                    switch(z(n, i = /(::plac\w+|:read-\w+)/)){
+                        case ":read-only":
+                        case ":read-write":
+                            P(N(c, {
+                                props: [
+                                    C(n, /:(read-\w+)/, ":" + r + "$1")
+                                ]
+                            }));
+                            P(N(c, {
+                                props: [
+                                    n
+                                ]
+                            }));
+                            x(c, {
+                                props: E(u, i)
+                            });
+                            break;
+                        case "::placeholder":
+                            P(N(c, {
+                                props: [
+                                    C(n, /:(plac\w+)/, ":" + a + "input-$1")
+                                ]
+                            }));
+                            P(N(c, {
+                                props: [
+                                    C(n, /:(plac\w+)/, ":" + r + "$1")
+                                ]
+                            }));
+                            P(N(c, {
+                                props: [
+                                    C(n, /:(plac\w+)/, e + "input-$1")
+                                ]
+                            }));
+                            P(N(c, {
+                                props: [
+                                    n
+                                ]
+                            }));
+                            x(c, {
+                                props: E(u, i)
+                            });
+                            break;
+                    }
+                    return "";
+                });
+        }
+    }
+}
+function ge(e) {
+    switch(e.type){
+        case n:
+            e.props = e.props.map(function(r) {
+                return D(ee(r), function(r, a, c) {
+                    switch(A(r, 0)){
+                        case 12:
+                            return M(r, 1, S(r));
+                        case 0:
+                        case 40:
+                        case 43:
+                        case 62:
+                        case 126:
+                            return r;
+                        case 58:
+                            if (c[++a] === "global") c[a] = "", c[++a] = "\f" + M(c[a], a = 1, -1);
+                        case 32:
+                            return a === 1 ? "" : r;
+                        default:
+                            switch(a){
+                                case 0:
+                                    e = r;
+                                    return q(c) > 1 ? "" : r;
+                                case a = q(c) - 1:
+                                case 2:
+                                    return a === 2 ? r + e + e : r + e;
+                                default:
+                                    return r;
+                            }
+                    }
+                });
+            });
+    }
+}
+
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"gQStc":[function(require,module,exports,__globalThis) {
+var $parcel$ReactRefreshHelpers$a124 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
+$parcel$ReactRefreshHelpers$a124.init();
+var prevRefreshReg = globalThis.$RefreshReg$;
+var prevRefreshSig = globalThis.$RefreshSig$;
+$parcel$ReactRefreshHelpers$a124.prelude(module);
+
+try {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _react = require("react");
+var _s = $RefreshSig$();
+const useOnlineStatus = ()=>{
+    _s();
+    const [onlineStatus, setOnlineStatus] = (0, _react.useState)(true);
+    (0, _react.useEffect)(()=>{
+        window.addEventListener("offline", ()=>{
+            setOnlineStatus(false);
+        });
+        window.addEventListener("online", ()=>{
+            setOnlineStatus(true);
+        });
+    }, []);
+    return onlineStatus;
+};
+_s(useOnlineStatus, "qDLN4CKTUyO1Uktrrx41NP8Q2H4=");
+exports.default = useOnlineStatus;
+
+  $parcel$ReactRefreshHelpers$a124.postlude(module);
+} finally {
+  globalThis.$RefreshReg$ = prevRefreshReg;
+  globalThis.$RefreshSig$ = prevRefreshSig;
+}
+},{"react":"jMk1U","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"7h6Pi":[function(require,module,exports,__globalThis) {
 "use strict";
 var Refresh = require("7422ead32dcc1e6b");
 function debounce(func, delay) {
@@ -28869,40 +31015,7 @@ function $da9882e673ac146b$var$ErrorOverlay() {
     return null;
 }
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"gQStc":[function(require,module,exports,__globalThis) {
-var $parcel$ReactRefreshHelpers$a124 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
-$parcel$ReactRefreshHelpers$a124.init();
-var prevRefreshReg = globalThis.$RefreshReg$;
-var prevRefreshSig = globalThis.$RefreshSig$;
-$parcel$ReactRefreshHelpers$a124.prelude(module);
-
-try {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-var _react = require("react");
-var _s = $RefreshSig$();
-const useOnlineStatus = ()=>{
-    _s();
-    const [onlineStatus, setOnlineStatus] = (0, _react.useState)(true);
-    (0, _react.useEffect)(()=>{
-        window.addEventListener("offline", ()=>{
-            setOnlineStatus(false);
-        });
-        window.addEventListener("online", ()=>{
-            setOnlineStatus(true);
-        });
-    }, []);
-    return onlineStatus;
-};
-_s(useOnlineStatus, "qDLN4CKTUyO1Uktrrx41NP8Q2H4=");
-exports.default = useOnlineStatus;
-
-  $parcel$ReactRefreshHelpers$a124.postlude(module);
-} finally {
-  globalThis.$RefreshReg$ = prevRefreshReg;
-  globalThis.$RefreshSig$ = prevRefreshSig;
-}
-},{"react":"jMk1U","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"c4zl2":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"c4zl2":[function(require,module,exports,__globalThis) {
 var $parcel$ReactRefreshHelpers$3c85 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
 $parcel$ReactRefreshHelpers$3c85.init();
 var prevRefreshReg = globalThis.$RefreshReg$;
@@ -28915,11 +31028,235 @@ parcelHelpers.defineInteropFlag(exports);
 var _jsxDevRuntime = require("react/jsx-dev-runtime");
 var _react = require("react");
 var _reactDefault = parcelHelpers.interopDefault(_react);
+var _styledComponents = require("styled-components");
+var _styledComponentsDefault = parcelHelpers.interopDefault(_styledComponents);
 var _shimmer = require("./Shimmer");
 var _shimmerDefault = parcelHelpers.interopDefault(_shimmer);
 var _useOnlineStatus = require("../utils/useOnlineStatus");
 var _useOnlineStatusDefault = parcelHelpers.interopDefault(_useOnlineStatus);
 var _s = $RefreshSig$();
+// ================= STYLED COMPONENTS =================
+// Main Container
+const BodyContainer = (0, _styledComponentsDefault.default).div`
+  width: 100%;
+  padding: 20px 0;
+`;
+_c = BodyContainer;
+// Heading
+const PageHeading = (0, _styledComponentsDefault.default).h2`
+  font-size: 28px;
+  font-weight: 800;
+  color: #282c3f;
+  margin-bottom: 25px;
+
+  @media (max-width: 600px) {
+    font-size: 23px;
+  }
+`;
+_c1 = PageHeading;
+// Search and Filter Section
+const FilterContainer = (0, _styledComponentsDefault.default).div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+
+  @media (max-width: 650px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+`;
+_c2 = FilterContainer;
+const SearchContainer = (0, _styledComponentsDefault.default).div`
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  max-width: 500px;
+
+  @media (max-width: 650px) {
+    max-width: 100%;
+  }
+`;
+_c3 = SearchContainer;
+const SearchInput = (0, _styledComponentsDefault.default).input`
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px;
+  border: 1px solid #d4d5d9;
+  border-radius: 10px;
+  outline: none;
+  font-size: 15px;
+  transition: 0.3s;
+
+  &:focus {
+    border-color: #fc8019;
+    box-shadow: 0 0 0 3px rgba(252, 128, 25, 0.12);
+  }
+`;
+_c4 = SearchInput;
+const PrimaryButton = (0, _styledComponentsDefault.default).button`
+  padding: 12px 22px;
+  background: #fc8019;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.3s;
+
+  &:hover {
+    background: #e66d0c;
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+`;
+_c5 = PrimaryButton;
+const SecondaryButton = (0, _styledComponentsDefault.default).button`
+  padding: 12px 20px;
+  background: white;
+  color: #3d4152;
+  border: 1px solid #d4d5d9;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+
+  &:hover {
+    border-color: #fc8019;
+    color: #fc8019;
+    transform: translateY(-2px);
+  }
+`;
+_c6 = SecondaryButton;
+// Restaurant Count
+const RestaurantCount = (0, _styledComponentsDefault.default).h3`
+  font-size: 20px;
+  color: #282c3f;
+  margin-bottom: 22px;
+  font-weight: 700;
+`;
+_c7 = RestaurantCount;
+// Restaurant Grid
+const RestaurantGrid = (0, _styledComponentsDefault.default).div`
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+
+  @media (max-width: 850px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 550px) {
+    grid-template-columns: 1fr;
+  }
+`;
+_c8 = RestaurantGrid;
+// Restaurant Card
+const RestaurantCard = (0, _styledComponentsDefault.default).div`
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+  }
+`;
+_c9 = RestaurantCard;
+// Restaurant Image
+const RestaurantImage = (0, _styledComponentsDefault.default).img`
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+`;
+_c10 = RestaurantImage;
+// Card Details
+const CardDetails = (0, _styledComponentsDefault.default).div`
+  padding: 17px;
+`;
+_c11 = CardDetails;
+const RestaurantName = (0, _styledComponentsDefault.default).h3`
+  font-size: 19px;
+  font-weight: 750;
+  color: #282c3f;
+  margin-bottom: 9px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+`;
+_c12 = RestaurantName;
+const Cuisines = (0, _styledComponentsDefault.default).p`
+  font-size: 13px;
+  color: #686b78;
+  margin-bottom: 15px;
+  line-height: 1.5;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+`;
+_c13 = Cuisines;
+const RestaurantInfo = (0, _styledComponentsDefault.default).div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+`;
+_c14 = RestaurantInfo;
+const Rating = (0, _styledComponentsDefault.default).span`
+  background: #48c479;
+  color: white;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+`;
+_c15 = Rating;
+const AreaName = (0, _styledComponentsDefault.default).span`
+  color: #686b78;
+  font-size: 12px;
+  text-align: right;
+`;
+_c16 = AreaName;
+// Load More Section
+const LoadMoreContainer = (0, _styledComponentsDefault.default).div`
+  display: flex;
+  justify-content: center;
+  padding: 35px 0;
+`;
+_c17 = LoadMoreContainer;
+const LoadMoreButton = (0, _styledComponentsDefault.default)(PrimaryButton)`
+  padding: 14px 30px;
+  font-size: 15px;
+`;
+_c18 = LoadMoreButton;
+// Messages
+const Message = (0, _styledComponentsDefault.default).h3`
+  text-align: center;
+  color: #686b78;
+  padding: 35px 10px;
+`;
+_c19 = Message;
+const ErrorMessage = (0, _styledComponentsDefault.default).h2`
+  color: #dc2626;
+  text-align: center;
+  padding: 30px 10px;
+`;
+_c20 = ErrorMessage;
+// ================= API AND LOGIC =================
 const API_URL = "https://www.swiggy.com/dapi/restaurants/list/v5?lat=18.5204&lng=73.8567&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING";
 // Extract restaurants from API response
 const extractRestaurants = (json)=>{
@@ -28942,30 +31279,23 @@ const removeDuplicates = (restaurants)=>{
             restaurant
         ])).values());
 };
+// ================= BODY COMPONENT =================
 const Body = ()=>{
     _s();
-    // All restaurants
     const [listOfRestaurants, setListOfRestaurants] = (0, _react.useState)([]);
-    // Restaurants displayed on screen
     const [filteredRestaurants, setFilteredRestaurants] = (0, _react.useState)([]);
-    // Search input
     const [searchText, setSearchText] = (0, _react.useState)("");
-    // Pagination cursor
     const [nextOffset, setNextOffset] = (0, _react.useState)(null);
-    // Loading states
     const [loading, setLoading] = (0, _react.useState)(true);
     const [loadingMore, setLoadingMore] = (0, _react.useState)(false);
-    // Error state
     const [error, setError] = (0, _react.useState)("");
-    // Current filter
     const [activeFilter, setActiveFilter] = (0, _react.useState)("all");
-    // Custom Hook - ALWAYS call before conditional returns
     const onlineStatus = (0, _useOnlineStatusDefault.default)();
-    // Fetch first batch when component loads
+    // Fetch first batch
     (0, _react.useEffect)(()=>{
         fetchData();
     }, []);
-    // Apply current search or filter
+    // Apply search and filters
     const applyFilter = (restaurants, filter, search)=>{
         if (filter === "top") return restaurants.filter((restaurant)=>Number(restaurant.avgRating) > 4);
         if (filter === "search") {
@@ -28985,7 +31315,6 @@ const Body = ()=>{
             const restaurants = removeDuplicates(extractRestaurants(json));
             setListOfRestaurants(restaurants);
             setFilteredRestaurants(restaurants);
-            // Save next page cursor
             setNextOffset(json?.data?.pageOffset?.nextOffset || null);
             console.log("First batch:", restaurants.length);
             console.log("Next offset:", json?.data?.pageOffset?.nextOffset);
@@ -28996,7 +31325,7 @@ const Body = ()=>{
             setLoading(false);
         }
     };
-    // Fetch next batch of restaurants
+    // Fetch next batch
     const loadMoreRestaurants = async ()=>{
         if (!nextOffset || loadingMore) return;
         try {
@@ -29005,15 +31334,12 @@ const Body = ()=>{
             if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
             const json = await response.json();
             const newRestaurants = extractRestaurants(json);
-            // Combine old and new restaurants
             const updatedRestaurants = removeDuplicates([
                 ...listOfRestaurants,
                 ...newRestaurants
             ]);
             setListOfRestaurants(updatedRestaurants);
-            // Preserve the current search/filter
             setFilteredRestaurants(applyFilter(updatedRestaurants, activeFilter, searchText));
-            // Save next cursor
             setNextOffset(json?.data?.pageOffset?.nextOffset || null);
             console.log("New restaurants received:", newRestaurants.length);
             console.log("Total unique restaurants:", updatedRestaurants.length);
@@ -29041,64 +31367,73 @@ const Body = ()=>{
         setSearchText("");
         setFilteredRestaurants(listOfRestaurants);
     };
-    // Online/offline condition
-    if (onlineStatus === false) return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h1", {
+    // Offline condition
+    if (onlineStatus === false) return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Message, {
         children: "Looks like you are offline!! Please check your internet connection."
     }, void 0, false, {
         fileName: "src/components/Body.jsx",
-        lineNumber: 188,
+        lineNumber: 429,
         columnNumber: 7
     }, undefined);
     // Loading condition
-    if (loading) return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-        className: "body",
+    if (loading) return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(BodyContainer, {
         children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _shimmerDefault.default), {
             count: 8
         }, void 0, false, {
             fileName: "src/components/Body.jsx",
-            lineNumber: 198,
+            lineNumber: 439,
             columnNumber: 9
         }, undefined)
     }, void 0, false, {
         fileName: "src/components/Body.jsx",
-        lineNumber: 197,
+        lineNumber: 438,
         columnNumber: 7
     }, undefined);
     // Error condition
-    if (error) return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-        className: "body",
+    if (error) return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(BodyContainer, {
         children: [
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(ErrorMessage, {
                 children: error
             }, void 0, false, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 207,
+                lineNumber: 448,
                 columnNumber: 9
             }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
-                onClick: fetchData,
-                children: "Retry"
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(LoadMoreContainer, {
+                children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(PrimaryButton, {
+                    onClick: fetchData,
+                    children: "Retry"
+                }, void 0, false, {
+                    fileName: "src/components/Body.jsx",
+                    lineNumber: 451,
+                    columnNumber: 11
+                }, undefined)
             }, void 0, false, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 208,
+                lineNumber: 450,
                 columnNumber: 9
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/components/Body.jsx",
-        lineNumber: 206,
+        lineNumber: 447,
         columnNumber: 7
     }, undefined);
-    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-        className: "body",
+    // Main UI
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(BodyContainer, {
         children: [
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                className: "filter",
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(PageHeading, {
+                children: "Discover the best food near you"
+            }, void 0, false, {
+                fileName: "src/components/Body.jsx",
+                lineNumber: 462,
+                columnNumber: 7
+            }, undefined),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(FilterContainer, {
                 children: [
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                        className: "search",
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(SearchContainer, {
                         children: [
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("input", {
+                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(SearchInput, {
                                 type: "text",
                                 placeholder: "Search restaurants...",
                                 value: searchText,
@@ -29108,213 +31443,156 @@ const Body = ()=>{
                                 }
                             }, void 0, false, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 219,
+                                lineNumber: 469,
                                 columnNumber: 11
                             }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(PrimaryButton, {
                                 onClick: handleSearch,
                                 children: "Search"
                             }, void 0, false, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 229,
+                                lineNumber: 479,
                                 columnNumber: 11
                             }, undefined)
                         ]
                     }, void 0, true, {
                         fileName: "src/components/Body.jsx",
-                        lineNumber: 218,
+                        lineNumber: 468,
                         columnNumber: 9
                     }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(SecondaryButton, {
                         onClick: filterTopRatedRestaurants,
-                        children: "Top Rated Restaurants"
+                        children: "\u2B50 Top Rated"
                     }, void 0, false, {
                         fileName: "src/components/Body.jsx",
-                        lineNumber: 232,
+                        lineNumber: 484,
                         columnNumber: 9
                     }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(SecondaryButton, {
                         onClick: showAllRestaurants,
                         children: "Show All"
                     }, void 0, false, {
                         fileName: "src/components/Body.jsx",
-                        lineNumber: 236,
+                        lineNumber: 488,
                         columnNumber: 9
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 217,
+                lineNumber: 467,
                 columnNumber: 7
             }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(RestaurantCount, {
                 children: [
                     "Restaurants Found: ",
                     filteredRestaurants.length
                 ]
             }, void 0, true, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 240,
+                lineNumber: 494,
                 columnNumber: 7
             }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                className: "res-container",
-                children: filteredRestaurants.length === 0 ? /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(RestaurantGrid, {
+                children: filteredRestaurants.length === 0 ? /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Message, {
                     children: "No restaurants found!"
                 }, void 0, false, {
                     fileName: "src/components/Body.jsx",
-                    lineNumber: 245,
+                    lineNumber: 501,
                     columnNumber: 11
-                }, undefined) : filteredRestaurants.map((restaurant)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                        className: "restaurant-card",
-                        style: {
-                            backgroundColor: "#f0f0f0",
-                            width: "250px",
-                            padding: "15px",
-                            borderRadius: "12px",
-                            boxShadow: "0 4px 10px rgba(0,0,0,0.08)",
-                            transition: "transform 0.2s ease"
-                        },
+                }, undefined) : filteredRestaurants.map((restaurant)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(RestaurantCard, {
                         children: [
-                            restaurant.cloudinaryImageId && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("img", {
+                            restaurant.cloudinaryImageId && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(RestaurantImage, {
                                 src: "https://media-assets.swiggy.com/swiggy/image/upload/" + restaurant.cloudinaryImageId,
-                                alt: restaurant.name,
-                                style: {
-                                    width: "100%",
-                                    height: "150px",
-                                    objectFit: "cover",
-                                    borderRadius: "8px",
-                                    marginBottom: "12px"
-                                }
+                                alt: restaurant.name
                             }, void 0, false, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 262,
+                                lineNumber: 506,
                                 columnNumber: 17
                             }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
-                                style: {
-                                    fontSize: "18px",
-                                    margin: "0 0 8px 0",
-                                    color: "#333"
-                                },
-                                children: restaurant.name
-                            }, void 0, false, {
-                                fileName: "src/components/Body.jsx",
-                                lineNumber: 279,
-                                columnNumber: 15
-                            }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
-                                style: {
-                                    fontSize: "13px",
-                                    color: "#666",
-                                    margin: "0 0 6px 0",
-                                    whiteSpace: "nowrap",
-                                    overflow: "hidden",
-                                    textOverflow: "ellipsis"
-                                },
-                                children: restaurant.cuisines?.join(", ")
-                            }, void 0, false, {
-                                fileName: "src/components/Body.jsx",
-                                lineNumber: 290,
-                                columnNumber: 15
-                            }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                                style: {
-                                    display: "flex",
-                                    justifyContent: "space-between",
-                                    alignItems: "center",
-                                    marginTop: "10px",
-                                    fontSize: "14px",
-                                    fontWeight: "bold"
-                                },
+                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(CardDetails, {
                                 children: [
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("span", {
-                                        style: {
-                                            backgroundColor: "#48c479",
-                                            color: "#fff",
-                                            padding: "2px 6px",
-                                            borderRadius: "4px",
-                                            fontSize: "12px"
-                                        },
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(RestaurantName, {
+                                        children: restaurant.name
+                                    }, void 0, false, {
+                                        fileName: "src/components/Body.jsx",
+                                        lineNumber: 516,
+                                        columnNumber: 17
+                                    }, undefined),
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Cuisines, {
+                                        children: restaurant.cuisines?.join(", ")
+                                    }, void 0, false, {
+                                        fileName: "src/components/Body.jsx",
+                                        lineNumber: 520,
+                                        columnNumber: 17
+                                    }, undefined),
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(RestaurantInfo, {
                                         children: [
-                                            "\u2B50 ",
-                                            restaurant.avgRating || "New"
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Rating, {
+                                                children: [
+                                                    "\u2B50 ",
+                                                    restaurant.avgRating || "New"
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "src/components/Body.jsx",
+                                                lineNumber: 525,
+                                                columnNumber: 19
+                                            }, undefined),
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(AreaName, {
+                                                children: restaurant.areaName
+                                            }, void 0, false, {
+                                                fileName: "src/components/Body.jsx",
+                                                lineNumber: 529,
+                                                columnNumber: 19
+                                            }, undefined)
                                         ]
                                     }, void 0, true, {
                                         fileName: "src/components/Body.jsx",
-                                        lineNumber: 314,
-                                        columnNumber: 17
-                                    }, undefined),
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("span", {
-                                        style: {
-                                            color: "#555",
-                                            fontSize: "13px"
-                                        },
-                                        children: restaurant.areaName
-                                    }, void 0, false, {
-                                        fileName: "src/components/Body.jsx",
-                                        lineNumber: 326,
+                                        lineNumber: 524,
                                         columnNumber: 17
                                     }, undefined)
                                 ]
                             }, void 0, true, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 304,
+                                lineNumber: 515,
                                 columnNumber: 15
                             }, undefined)
                         ]
                     }, restaurant.id, true, {
                         fileName: "src/components/Body.jsx",
-                        lineNumber: 248,
+                        lineNumber: 504,
                         columnNumber: 13
                     }, undefined))
             }, void 0, false, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 243,
+                lineNumber: 499,
                 columnNumber: 7
             }, undefined),
-            nextOffset && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                style: {
-                    textAlign: "center",
-                    padding: "30px"
-                },
-                children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+            nextOffset && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(LoadMoreContainer, {
+                children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(LoadMoreButton, {
                     onClick: loadMoreRestaurants,
                     disabled: loadingMore,
-                    style: {
-                        padding: "12px 30px",
-                        backgroundColor: "#fc8019",
-                        color: "white",
-                        border: "none",
-                        borderRadius: "8px",
-                        fontSize: "16px",
-                        cursor: "pointer"
-                    },
                     children: loadingMore ? "Loading..." : "Load More Restaurants"
                 }, void 0, false, {
                     fileName: "src/components/Body.jsx",
-                    lineNumber: 343,
+                    lineNumber: 542,
                     columnNumber: 11
                 }, undefined)
             }, void 0, false, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 342,
+                lineNumber: 541,
                 columnNumber: 9
             }, undefined),
-            !nextOffset && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
-                style: {
-                    textAlign: "center"
-                },
+            !nextOffset && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Message, {
                 children: "No more restaurants available."
             }, void 0, false, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 362,
+                lineNumber: 554,
                 columnNumber: 9
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/components/Body.jsx",
-        lineNumber: 214,
+        lineNumber: 461,
         columnNumber: 5
     }, undefined);
 };
@@ -29323,17 +31601,38 @@ _s(Body, "yI5NB7Z7+ul8bFvHQfI1ozlqeys=", false, function() {
         (0, _useOnlineStatusDefault.default)
     ];
 });
-_c = Body;
+_c21 = Body;
 exports.default = Body;
-var _c;
-$RefreshReg$(_c, "Body");
+var _c, _c1, _c2, _c3, _c4, _c5, _c6, _c7, _c8, _c9, _c10, _c11, _c12, _c13, _c14, _c15, _c16, _c17, _c18, _c19, _c20, _c21;
+$RefreshReg$(_c, "BodyContainer");
+$RefreshReg$(_c1, "PageHeading");
+$RefreshReg$(_c2, "FilterContainer");
+$RefreshReg$(_c3, "SearchContainer");
+$RefreshReg$(_c4, "SearchInput");
+$RefreshReg$(_c5, "PrimaryButton");
+$RefreshReg$(_c6, "SecondaryButton");
+$RefreshReg$(_c7, "RestaurantCount");
+$RefreshReg$(_c8, "RestaurantGrid");
+$RefreshReg$(_c9, "RestaurantCard");
+$RefreshReg$(_c10, "RestaurantImage");
+$RefreshReg$(_c11, "CardDetails");
+$RefreshReg$(_c12, "RestaurantName");
+$RefreshReg$(_c13, "Cuisines");
+$RefreshReg$(_c14, "RestaurantInfo");
+$RefreshReg$(_c15, "Rating");
+$RefreshReg$(_c16, "AreaName");
+$RefreshReg$(_c17, "LoadMoreContainer");
+$RefreshReg$(_c18, "LoadMoreButton");
+$RefreshReg$(_c19, "Message");
+$RefreshReg$(_c20, "ErrorMessage");
+$RefreshReg$(_c21, "Body");
 
   $parcel$ReactRefreshHelpers$3c85.postlude(module);
 } finally {
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","./Shimmer":"hJyAf","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","../utils/useOnlineStatus":"gQStc"}],"hJyAf":[function(require,module,exports,__globalThis) {
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","styled-components":"9aFyZ","./Shimmer":"hJyAf","../utils/useOnlineStatus":"gQStc","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"hJyAf":[function(require,module,exports,__globalThis) {
 var $parcel$ReactRefreshHelpers$ca0f = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
 $parcel$ReactRefreshHelpers$ca0f.init();
 var prevRefreshReg = globalThis.$RefreshReg$;
@@ -29832,32 +32131,54 @@ try {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _jsxDevRuntime = require("react/jsx-dev-runtime");
+var _styledComponents = require("styled-components");
+var _styledComponentsDefault = parcelHelpers.interopDefault(_styledComponents);
+const FooterContainer = (0, _styledComponentsDefault.default).footer`
+  width: 100%;
+  background: #222;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+  margin-top: 40px;
+`;
+_c = FooterContainer;
+const FooterText = (0, _styledComponentsDefault.default).p`
+  font-size: 14px;
+  margin: 0;
+  color: #ddd;
+
+  @media (max-width: 480px) {
+    font-size: 12px;
+  }
+`;
+_c1 = FooterText;
 const Footer = ()=>{
-    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-        className: "footer",
-        children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(FooterContainer, {
+        children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(FooterText, {
             children: "\xa9 2026 Food App. All rights reserved."
         }, void 0, false, {
             fileName: "src/components/Footer.jsx",
-            lineNumber: 4,
+            lineNumber: 26,
             columnNumber: 7
         }, undefined)
     }, void 0, false, {
         fileName: "src/components/Footer.jsx",
-        lineNumber: 3,
+        lineNumber: 25,
         columnNumber: 5
     }, undefined);
 };
-_c = Footer;
+_c2 = Footer;
 exports.default = Footer;
-var _c;
-$RefreshReg$(_c, "Footer");
+var _c, _c1, _c2;
+$RefreshReg$(_c, "FooterContainer");
+$RefreshReg$(_c1, "FooterText");
+$RefreshReg$(_c2, "Footer");
 
   $parcel$ReactRefreshHelpers$cfa1.postlude(module);
 } finally {
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}]},["7wZbQ","2R06K"], "2R06K", "parcelRequire164e", {}, null, null, "http://localhost:1234")
+},{"react/jsx-dev-runtime":"dVPUn","styled-components":"9aFyZ","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}]},["7wZbQ","2R06K"], "2R06K", "parcelRequire164e", {}, null, null, "http://localhost:1234")
 
 //# sourceMappingURL=Namaste React.0f77c784.js.map
