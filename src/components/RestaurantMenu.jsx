@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import styled, { keyframes } from "styled-components";
+import { useCart } from "../utils/CartContext";
+import { API_BASE } from "../utils/constants";
 
 /* ================= CONFIG ================= */
 
@@ -18,7 +20,7 @@ const fetchMenu = async (resId, signal) => {
     `page-type=REGULAR_MENU&complete-menu=true&lat=${LAT}&lng=${LNG}` +
     `&restaurantId=${resId}&submitAction=ENTER`;
 
-  const urls = [`/swiggy/mapi/menu/pl?${qs}`, `/swiggy/dapi/menu/pl?${qs}`];
+  const urls = [`${API_BASE}/mapi/menu/pl?${qs}`, `${API_BASE}/dapi/menu/pl?${qs}`];
 
   for (const url of urls) {
     try {
@@ -533,13 +535,8 @@ const RestaurantMenu = () => {
   const [sort, setSort] = useState("default");
   const [closed, setClosed] = useState({});
 
-  const [cart, setCart] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem("foodvilla_cart")) || {};
-    } catch {
-      return {};
-    }
-  });
+  const { cart, addItem: addToCart, removeItem, clearCart, cartCount, cartTotal } =
+    useCart();
 
   // Fetch menu
   useEffect(() => {
@@ -563,15 +560,6 @@ const RestaurantMenu = () => {
 
     return () => controller.abort();
   }, [resId, reloadKey]);
-
-  // Persist cart
-  useEffect(() => {
-    try {
-      localStorage.setItem("foodvilla_cart", JSON.stringify(cart));
-    } catch {
-      /* ignore */
-    }
-  }, [cart]);
 
   // Restaurant details
   const info = useMemo(
@@ -654,50 +642,15 @@ const RestaurantMenu = () => {
 
   /* ---------- cart actions ---------- */
 
-  const addItem = (it) => {
-    const entries = Object.values(cart);
-
-    if (entries.length && entries[0].resId !== resId) {
-      const ok = window.confirm(
-        "Your cart has items from another restaurant. Clear it and add this item?"
-      );
-      if (!ok) return;
-
-      setCart({
-        [it.id]: { id: it.id, name: it.name, price: priceOf(it), qty: 1, resId },
-      });
-      return;
-    }
-
-    setCart((prev) => ({
-      ...prev,
-      [it.id]: {
-        id: it.id,
-        name: it.name,
-        price: priceOf(it),
-        qty: (prev[it.id]?.qty || 0) + 1,
-        resId,
-      },
-    }));
-  };
-
-  const removeItem = (it) => {
-    setCart((prev) => {
-      const current = prev[it.id];
-      if (!current) return prev;
-
-      if (current.qty <= 1) {
-        const { [it.id]: _removed, ...rest } = prev;
-        return rest;
-      }
-
-      return { ...prev, [it.id]: { ...current, qty: current.qty - 1 } };
+  const addItem = (it) =>
+    addToCart({
+      id: String(it.id),
+      name: it.name,
+      price: priceOf(it),
+      image: it.imageId ? IMG + it.imageId : "",
+      source: String(resId),
+      sourceName: name || "Restaurant",
     });
-  };
-
-  const cartList = Object.values(cart);
-  const cartCount = cartList.reduce((sum, i) => sum + i.qty, 0);
-  const cartTotal = cartList.reduce((sum, i) => sum + i.qty * i.price, 0);
 
   const scrollToSection = (idx) => {
     setClosed((prev) => ({ ...prev, [idx]: false }));
@@ -846,7 +799,7 @@ const RestaurantMenu = () => {
                         <AddBtn onClick={() => addItem(it)}>ADD</AddBtn>
                       ) : (
                         <Stepper>
-                          <button onClick={() => removeItem(it)}>−</button>
+                          <button onClick={() => removeItem(String(it.id))}>−</button>
                           <b>{qty}</b>
                           <button onClick={() => addItem(it)}>+</button>
                         </Stepper>
@@ -862,7 +815,7 @@ const RestaurantMenu = () => {
       {cartCount > 0 && (
         <>
           <div style={{ textAlign: "center", marginTop: 10 }}>
-            <ClearBtn onClick={() => setCart({})}>Clear cart</ClearBtn>
+            <ClearBtn onClick={clearCart}>Clear cart</ClearBtn>
           </div>
 
           <CartBar to="/Cart">

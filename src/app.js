@@ -1,111 +1,68 @@
-
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import ReactDOM from "react-dom/client";
+import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
+import styled, { keyframes } from "styled-components";
 
 import Header from "./components/Header";
 import Body from "./components/Body";
-import About from "./components/About";
-import Error from "./components/Error";
-import Contact from "./components/Contact";
-import RestaurantMenu from "./components/RestaurantMenu";
-import Footer from "./components/Footer";
+import { CartProvider } from "./utils/CartContext";
 
-import {
-  createBrowserRouter,
-  Outlet,
-  RouterProvider,
-} from "react-router-dom";
+// keep your own CSS import line here, e.g. import "../index.css";
 
-import styled, { createGlobalStyle } from "styled-components";
+const Grocery = lazy(() => import("./components/Grocery"));
+const Cart = lazy(() => import("./components/Cart"));
+const RestaurantMenu = lazy(() => import("./components/RestaurantMenu"));
+const About = lazy(() => import("./components/About"));
+const Contact = lazy(() => import("./components/Contact"));
 
-// Global Styling
-const GlobalStyle = createGlobalStyle`
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  body {
-    font-family: 'Arial', sans-serif;
-    background-color: #ffffff;
-    color: #282c3f;
-  }
-
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
-
-  button {
-    cursor: pointer;
-  }
+const spin = keyframes`
+  to { transform: rotate(360deg); }
 `;
 
-// Main App Container
-const AppContainer = styled.div`
-  min-height: 100vh;
+const Loader = styled.div`
   display: flex;
-  flex-direction: column;
-  background-color: #ffffff;
+  justify-content: center;
+  padding: 90px 0;
+
+  div {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 6px solid #e4ebd0;
+    border-top-color: #f08a4b;
+    animation: ${spin} 0.9s linear infinite;
+  }
 `;
 
-// Main Content
-const MainContent = styled.main`
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 25px 20px;
-  flex: 1;
-`;
+const PageLoader = () => (
+  <Loader>
+    <div />
+  </Loader>
+);
 
-// App Layout
-const AppLayout = () => {
-  return (
-    <AppContainer>
-      <GlobalStyle />
+const AppLayout = () => (
+  <CartProvider>
+    <Header />
+    <Suspense fallback={<PageLoader />}>
+      <Outlet />
+    </Suspense>
+  </CartProvider>
+);
 
-      <Header />
-
-      <MainContent>
-        <Outlet />
-      </MainContent>
-
-      <Footer />
-    </AppContainer>
-  );
-};
-
-// React Router
 const appRouter = createBrowserRouter([
   {
     path: "/",
     element: <AppLayout />,
-    errorElement: <Error />,
     children: [
-      {
-        index: true,
-        element: <Body />,
-      },
-      {
-        path: "/About",
-        element: <About />,
-      },
-      {
-        path: "/contact",
-        element: <Contact />,
-      },
-      {
-        path: "/restaurants/:resId",
-        element: <RestaurantMenu />,
-      },
+      { path: "/", element: <Body /> },
+      { path: "/about", element: <About /> },
+      { path: "/contact", element: <Contact /> },
+      { path: "/grocery", element: <Grocery /> },
+      { path: "/cart", element: <Cart /> },
+      { path: "/restaurants/:resId", element: <RestaurantMenu /> },
     ],
   },
 ]);
 
-// Rendering
-const root = ReactDOM.createRoot(
-  document.getElementById("root")
-);
-
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<RouterProvider router={appRouter} />);

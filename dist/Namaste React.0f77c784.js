@@ -727,173 +727,169 @@ var _react = require("react");
 var _reactDefault = parcelHelpers.interopDefault(_react);
 var _client = require("react-dom/client");
 var _clientDefault = parcelHelpers.interopDefault(_client);
+var _reactRouterDom = require("react-router-dom");
+var _styledComponents = require("styled-components");
+var _styledComponentsDefault = parcelHelpers.interopDefault(_styledComponents);
 var _header = require("./components/Header");
 var _headerDefault = parcelHelpers.interopDefault(_header);
 var _body = require("./components/Body");
 var _bodyDefault = parcelHelpers.interopDefault(_body);
-var _about = require("./components/About");
-var _aboutDefault = parcelHelpers.interopDefault(_about);
-var _error = require("./components/Error");
-var _errorDefault = parcelHelpers.interopDefault(_error);
-var _contact = require("./components/Contact");
-var _contactDefault = parcelHelpers.interopDefault(_contact);
-var _restaurantMenu = require("./components/RestaurantMenu");
-var _restaurantMenuDefault = parcelHelpers.interopDefault(_restaurantMenu);
-var _footer = require("./components/Footer");
-var _footerDefault = parcelHelpers.interopDefault(_footer);
-var _reactRouterDom = require("react-router-dom");
-var _styledComponents = require("styled-components");
-var _styledComponentsDefault = parcelHelpers.interopDefault(_styledComponents);
-// Global Styling
-const GlobalStyle = (0, _styledComponents.createGlobalStyle)`
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  body {
-    font-family: 'Arial', sans-serif;
-    background-color: #ffffff;
-    color: #282c3f;
-  }
-
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
-
-  button {
-    cursor: pointer;
-  }
+var _cartContext = require("./utils/CartContext");
+// keep your own CSS import line here, e.g. import "../index.css";
+const Grocery = /*#__PURE__*/ (0, _react.lazy)(()=>require("b9adce3e16aaa7b2"));
+_c = Grocery;
+const Cart = /*#__PURE__*/ (0, _react.lazy)(()=>require("591efcde6b5a188f"));
+_c1 = Cart;
+const RestaurantMenu = /*#__PURE__*/ (0, _react.lazy)(()=>require("3c9e0ae7f77c52f4"));
+_c2 = RestaurantMenu;
+const About = /*#__PURE__*/ (0, _react.lazy)(()=>require("fda898b62b95e223"));
+_c3 = About;
+const Contact = /*#__PURE__*/ (0, _react.lazy)(()=>require("7ed35e477eee33f1"));
+_c4 = Contact;
+const spin = (0, _styledComponents.keyframes)`
+  to { transform: rotate(360deg); }
 `;
-_c = GlobalStyle;
-// Main App Container
-const AppContainer = (0, _styledComponentsDefault.default).div`
-  min-height: 100vh;
+const Loader = (0, _styledComponentsDefault.default).div`
   display: flex;
-  flex-direction: column;
-  background-color: #ffffff;
+  justify-content: center;
+  padding: 90px 0;
+
+  div {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 6px solid #e4ebd0;
+    border-top-color: #f08a4b;
+    animation: ${spin} 0.9s linear infinite;
+  }
 `;
-_c1 = AppContainer;
-// Main Content
-const MainContent = (0, _styledComponentsDefault.default).main`
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 25px 20px;
-  flex: 1;
-`;
-_c2 = MainContent;
-// App Layout
-const AppLayout = ()=>{
-    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(AppContainer, {
+_c5 = Loader;
+const PageLoader = ()=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Loader, {
+        children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {}, void 0, false, {
+            fileName: "src/app.js",
+            lineNumber: 39,
+            columnNumber: 5
+        }, undefined)
+    }, void 0, false, {
+        fileName: "src/app.js",
+        lineNumber: 38,
+        columnNumber: 3
+    }, undefined);
+_c6 = PageLoader;
+const AppLayout = ()=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _cartContext.CartProvider), {
         children: [
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(GlobalStyle, {}, void 0, false, {
-                fileName: "src/app.js",
-                lineNumber: 66,
-                columnNumber: 7
-            }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _headerDefault.default), {}, void 0, false, {
                 fileName: "src/app.js",
-                lineNumber: 68,
-                columnNumber: 7
+                lineNumber: 45,
+                columnNumber: 5
             }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(MainContent, {
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _react.Suspense), {
+                fallback: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(PageLoader, {}, void 0, false, {
+                    fileName: "src/app.js",
+                    lineNumber: 46,
+                    columnNumber: 25
+                }, void 0),
                 children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.Outlet), {}, void 0, false, {
                     fileName: "src/app.js",
-                    lineNumber: 71,
-                    columnNumber: 9
+                    lineNumber: 47,
+                    columnNumber: 7
                 }, undefined)
             }, void 0, false, {
                 fileName: "src/app.js",
-                lineNumber: 70,
-                columnNumber: 7
-            }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _footerDefault.default), {}, void 0, false, {
-                fileName: "src/app.js",
-                lineNumber: 74,
-                columnNumber: 7
+                lineNumber: 46,
+                columnNumber: 5
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/app.js",
-        lineNumber: 65,
-        columnNumber: 5
+        lineNumber: 44,
+        columnNumber: 3
     }, undefined);
-};
-_c3 = AppLayout;
-// React Router
+_c7 = AppLayout;
 const appRouter = (0, _reactRouterDom.createBrowserRouter)([
     {
         path: "/",
         element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(AppLayout, {}, void 0, false, {
             fileName: "src/app.js",
-            lineNumber: 83,
+            lineNumber: 55,
             columnNumber: 14
-        }, undefined),
-        errorElement: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _errorDefault.default), {}, void 0, false, {
-            fileName: "src/app.js",
-            lineNumber: 84,
-            columnNumber: 19
         }, undefined),
         children: [
             {
-                index: true,
+                path: "/",
                 element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyDefault.default), {}, void 0, false, {
                     fileName: "src/app.js",
-                    lineNumber: 88,
-                    columnNumber: 18
+                    lineNumber: 57,
+                    columnNumber: 29
                 }, undefined)
             },
             {
-                path: "/About",
-                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _aboutDefault.default), {}, void 0, false, {
+                path: "/about",
+                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(About, {}, void 0, false, {
                     fileName: "src/app.js",
-                    lineNumber: 92,
-                    columnNumber: 18
+                    lineNumber: 58,
+                    columnNumber: 34
                 }, undefined)
             },
             {
                 path: "/contact",
-                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _contactDefault.default), {}, void 0, false, {
+                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Contact, {}, void 0, false, {
                     fileName: "src/app.js",
-                    lineNumber: 96,
-                    columnNumber: 18
+                    lineNumber: 59,
+                    columnNumber: 36
+                }, undefined)
+            },
+            {
+                path: "/grocery",
+                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Grocery, {}, void 0, false, {
+                    fileName: "src/app.js",
+                    lineNumber: 60,
+                    columnNumber: 36
+                }, undefined)
+            },
+            {
+                path: "/cart",
+                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Cart, {}, void 0, false, {
+                    fileName: "src/app.js",
+                    lineNumber: 61,
+                    columnNumber: 33
                 }, undefined)
             },
             {
                 path: "/restaurants/:resId",
-                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _restaurantMenuDefault.default), {}, void 0, false, {
+                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(RestaurantMenu, {}, void 0, false, {
                     fileName: "src/app.js",
-                    lineNumber: 100,
-                    columnNumber: 18
+                    lineNumber: 62,
+                    columnNumber: 47
                 }, undefined)
             }
         ]
     }
 ]);
-// Rendering
 const root = (0, _clientDefault.default).createRoot(document.getElementById("root"));
 root.render(/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.RouterProvider), {
     router: appRouter
 }, void 0, false, {
     fileName: "src/app.js",
-    lineNumber: 111,
+    lineNumber: 68,
     columnNumber: 13
 }, undefined));
-var _c, _c1, _c2, _c3;
-$RefreshReg$(_c, "GlobalStyle");
-$RefreshReg$(_c1, "AppContainer");
-$RefreshReg$(_c2, "MainContent");
-$RefreshReg$(_c3, "AppLayout");
+var _c, _c1, _c2, _c3, _c4, _c5, _c6, _c7;
+$RefreshReg$(_c, "Grocery");
+$RefreshReg$(_c1, "Cart");
+$RefreshReg$(_c2, "RestaurantMenu");
+$RefreshReg$(_c3, "About");
+$RefreshReg$(_c4, "Contact");
+$RefreshReg$(_c5, "Loader");
+$RefreshReg$(_c6, "PageLoader");
+$RefreshReg$(_c7, "AppLayout");
 
   $parcel$ReactRefreshHelpers$0bfa.postlude(module);
 } finally {
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-dom/client":"hrvwu","./components/Header":"8BCUx","./components/Body":"c4zl2","./components/About":"aOGfJ","./components/Error":"iEFdl","./components/Contact":"d75GN","react-router-dom":"61z4w","./components/RestaurantMenu":"92tsq","./components/Footer":"lU1xT","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","styled-components":"9aFyZ"}],"dVPUn":[function(require,module,exports,__globalThis) {
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-dom/client":"hrvwu","react-router-dom":"61z4w","styled-components":"9aFyZ","./components/Header":"8BCUx","./components/Body":"c4zl2","./utils/CartContext":"6breL","b9adce3e16aaa7b2":"5WtCZ","591efcde6b5a188f":"2N2Tw","3c9e0ae7f77c52f4":"jSH5J","fda898b62b95e223":"cWTLi","7ed35e477eee33f1":"fQ7v0","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"dVPUn":[function(require,module,exports,__globalThis) {
 'use strict';
 module.exports = require("ee51401569654d91");
 
@@ -19205,277 +19201,7 @@ module.exports = require("b0f0e6b9e8349dac");
     "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
 })();
 
-},{"6f0162e9ab224cd4":"jMk1U"}],"8BCUx":[function(require,module,exports,__globalThis) {
-var $parcel$ReactRefreshHelpers$bb7d = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
-$parcel$ReactRefreshHelpers$bb7d.init();
-var prevRefreshReg = globalThis.$RefreshReg$;
-var prevRefreshSig = globalThis.$RefreshSig$;
-$parcel$ReactRefreshHelpers$bb7d.prelude(module);
-
-try {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-var _jsxDevRuntime = require("react/jsx-dev-runtime");
-var _reactRouterDom = require("react-router-dom");
-var _styledComponents = require("styled-components");
-var _styledComponentsDefault = parcelHelpers.interopDefault(_styledComponents);
-var _useOnlineStatus = require("../utils/useOnlineStatus");
-var _useOnlineStatusDefault = parcelHelpers.interopDefault(_useOnlineStatus);
-var _s = $RefreshSig$();
-const HeaderContainer = (0, _styledComponentsDefault.default).header`
-  width: 100%;
-  background: rgba(251, 243, 224, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(107, 63, 23, 0.12);
-  box-shadow: 0 6px 24px rgba(107, 63, 23, 0.1);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-`;
-_c = HeaderContainer;
-const Navbar = (0, _styledComponentsDefault.default).nav`
-  max-width: 1250px;
-  margin: auto;
-  padding: 10px 25px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  @media (max-width: 650px) {
-    flex-direction: column;
-    gap: 12px;
-  }
-`;
-_c1 = Navbar;
-const LogoContainer = (0, _styledComponentsDefault.default).div`
-  display: flex;
-  align-items: center;
-`;
-_c2 = LogoContainer;
-const Logo = (0, _styledComponentsDefault.default).img`
-  width: 75px;
-  height: 65px;
-  object-fit: contain;
-  border-radius: 16px;
-  cursor: pointer;
-  transition: transform 0.4s ease;
-
-  &:hover {
-    transform: rotate(-6deg) scale(1.08);
-  }
-`;
-_c3 = Logo;
-const NavItems = (0, _styledComponentsDefault.default).ul`
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  list-style: none;
-
-  @media (max-width: 650px) {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-`;
-_c4 = NavItems;
-const StyledNavLink = (0, _styledComponentsDefault.default)((0, _reactRouterDom.NavLink))`
-  display: inline-block;
-  text-decoration: none;
-  color: #1f4d3a;
-  font-size: 15px;
-  font-weight: 600;
-  padding: 8px 18px;
-  border-radius: 999px;
-  transition: all 0.3s ease;
-
-  &:hover {
-    background: #e4ebd0;
-  }
-
-  &.active {
-    color: #fbf3e0;
-    background: #1f4d3a;
-    box-shadow: 0 6px 14px rgba(31, 77, 58, 0.35);
-  }
-`;
-_c5 = StyledNavLink;
-const Status = (0, _styledComponentsDefault.default).span`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #1f4d3a;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: #e4ebd0;
-`;
-_c6 = Status;
-const StatusDot = (0, _styledComponentsDefault.default).span`
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background-color: ${(props)=>props.$online ? "#2e9e5b" : "#dc2626"};
-  box-shadow: 0 0 8px ${(props)=>props.$online ? "#2e9e5b" : "#dc2626"};
-`;
-_c7 = StatusDot;
-const Header = ()=>{
-    _s();
-    const onlineStatus = (0, _useOnlineStatusDefault.default)();
-    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(HeaderContainer, {
-        children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Navbar, {
-            children: [
-                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(LogoContainer, {
-                    children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Logo, {
-                        src: "https://cdn.dribbble.com/userupload/49143783/file/e6d3d7dffa6e76553a3622aa27cc8830.jpg?resize=1024x768&vertical=center",
-                        alt: "FoodVilla Logo"
-                    }, void 0, false, {
-                        fileName: "src/components/Header.jsx",
-                        lineNumber: 109,
-                        columnNumber: 11
-                    }, undefined)
-                }, void 0, false, {
-                    fileName: "src/components/Header.jsx",
-                    lineNumber: 108,
-                    columnNumber: 9
-                }, undefined),
-                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(NavItems, {
-                    children: [
-                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Status, {
-                                children: [
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StatusDot, {
-                                        $online: onlineStatus
-                                    }, void 0, false, {
-                                        fileName: "src/components/Header.jsx",
-                                        lineNumber: 118,
-                                        columnNumber: 15
-                                    }, undefined),
-                                    onlineStatus ? "Online" : "Offline"
-                                ]
-                            }, void 0, true, {
-                                fileName: "src/components/Header.jsx",
-                                lineNumber: 117,
-                                columnNumber: 13
-                            }, undefined)
-                        }, void 0, false, {
-                            fileName: "src/components/Header.jsx",
-                            lineNumber: 116,
-                            columnNumber: 11
-                        }, undefined),
-                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StyledNavLink, {
-                                to: "/",
-                                end: true,
-                                children: "Home"
-                            }, void 0, false, {
-                                fileName: "src/components/Header.jsx",
-                                lineNumber: 123,
-                                columnNumber: 13
-                            }, undefined)
-                        }, void 0, false, {
-                            fileName: "src/components/Header.jsx",
-                            lineNumber: 122,
-                            columnNumber: 11
-                        }, undefined),
-                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StyledNavLink, {
-                                to: "/About",
-                                children: "About Us"
-                            }, void 0, false, {
-                                fileName: "src/components/Header.jsx",
-                                lineNumber: 126,
-                                columnNumber: 13
-                            }, undefined)
-                        }, void 0, false, {
-                            fileName: "src/components/Header.jsx",
-                            lineNumber: 125,
-                            columnNumber: 11
-                        }, undefined),
-                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StyledNavLink, {
-                                to: "/contact",
-                                children: "Contact Us"
-                            }, void 0, false, {
-                                fileName: "src/components/Header.jsx",
-                                lineNumber: 129,
-                                columnNumber: 13
-                            }, undefined)
-                        }, void 0, false, {
-                            fileName: "src/components/Header.jsx",
-                            lineNumber: 128,
-                            columnNumber: 11
-                        }, undefined),
-                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StyledNavLink, {
-                                to: "/grocery",
-                                children: "Grocery"
-                            }, void 0, false, {
-                                fileName: "src/components/Header.jsx",
-                                lineNumber: 132,
-                                columnNumber: 13
-                            }, undefined)
-                        }, void 0, false, {
-                            fileName: "src/components/Header.jsx",
-                            lineNumber: 131,
-                            columnNumber: 11
-                        }, undefined),
-                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StyledNavLink, {
-                                to: "/Cart",
-                                children: "Cart"
-                            }, void 0, false, {
-                                fileName: "src/components/Header.jsx",
-                                lineNumber: 135,
-                                columnNumber: 13
-                            }, undefined)
-                        }, void 0, false, {
-                            fileName: "src/components/Header.jsx",
-                            lineNumber: 134,
-                            columnNumber: 11
-                        }, undefined)
-                    ]
-                }, void 0, true, {
-                    fileName: "src/components/Header.jsx",
-                    lineNumber: 115,
-                    columnNumber: 9
-                }, undefined)
-            ]
-        }, void 0, true, {
-            fileName: "src/components/Header.jsx",
-            lineNumber: 107,
-            columnNumber: 7
-        }, undefined)
-    }, void 0, false, {
-        fileName: "src/components/Header.jsx",
-        lineNumber: 106,
-        columnNumber: 5
-    }, undefined);
-};
-_s(Header, "BeiHlydESflTSIJPqoNT0QzUPXE=", false, function() {
-    return [
-        (0, _useOnlineStatusDefault.default)
-    ];
-});
-_c8 = Header;
-exports.default = Header;
-var _c, _c1, _c2, _c3, _c4, _c5, _c6, _c7, _c8;
-$RefreshReg$(_c, "HeaderContainer");
-$RefreshReg$(_c1, "Navbar");
-$RefreshReg$(_c2, "LogoContainer");
-$RefreshReg$(_c3, "Logo");
-$RefreshReg$(_c4, "NavItems");
-$RefreshReg$(_c5, "StyledNavLink");
-$RefreshReg$(_c6, "Status");
-$RefreshReg$(_c7, "StatusDot");
-$RefreshReg$(_c8, "Header");
-
-  $parcel$ReactRefreshHelpers$bb7d.postlude(module);
-} finally {
-  globalThis.$RefreshReg$ = prevRefreshReg;
-  globalThis.$RefreshSig$ = prevRefreshSig;
-}
-},{"react/jsx-dev-runtime":"dVPUn","react-router-dom":"61z4w","styled-components":"9aFyZ","../utils/useOnlineStatus":"gQStc","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"61z4w":[function(require,module,exports,__globalThis) {
+},{"6f0162e9ab224cd4":"jMk1U"}],"61z4w":[function(require,module,exports,__globalThis) {
 /**
  * React Router DOM v6.30.6
  *
@@ -28715,7 +28441,303 @@ function ge(e) {
     }
 }
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"gQStc":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"8BCUx":[function(require,module,exports,__globalThis) {
+var $parcel$ReactRefreshHelpers$bb7d = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
+$parcel$ReactRefreshHelpers$bb7d.init();
+var prevRefreshReg = globalThis.$RefreshReg$;
+var prevRefreshSig = globalThis.$RefreshSig$;
+$parcel$ReactRefreshHelpers$bb7d.prelude(module);
+
+try {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _jsxDevRuntime = require("react/jsx-dev-runtime");
+var _reactRouterDom = require("react-router-dom");
+var _styledComponents = require("styled-components");
+var _styledComponentsDefault = parcelHelpers.interopDefault(_styledComponents);
+var _useOnlineStatus = require("../utils/useOnlineStatus");
+var _useOnlineStatusDefault = parcelHelpers.interopDefault(_useOnlineStatus);
+var _cartContext = require("../utils/CartContext");
+var _s = $RefreshSig$();
+const HeaderContainer = (0, _styledComponentsDefault.default).header`
+  width: 100%;
+  background: rgba(251, 243, 224, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(107, 63, 23, 0.12);
+  box-shadow: 0 6px 24px rgba(107, 63, 23, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+`;
+_c = HeaderContainer;
+const Navbar = (0, _styledComponentsDefault.default).nav`
+  max-width: 1250px;
+  margin: auto;
+  padding: 10px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @media (max-width: 650px) {
+    flex-direction: column;
+    gap: 12px;
+  }
+`;
+_c1 = Navbar;
+const LogoContainer = (0, _styledComponentsDefault.default).div`
+  display: flex;
+  align-items: center;
+`;
+_c2 = LogoContainer;
+const Logo = (0, _styledComponentsDefault.default).img`
+  width: 75px;
+  height: 65px;
+  object-fit: contain;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+
+  &:hover {
+    transform: rotate(-6deg) scale(1.08);
+  }
+`;
+_c3 = Logo;
+const NavItems = (0, _styledComponentsDefault.default).ul`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+
+  @media (max-width: 650px) {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+`;
+_c4 = NavItems;
+const StyledNavLink = (0, _styledComponentsDefault.default)((0, _reactRouterDom.NavLink))`
+  display: inline-block;
+  text-decoration: none;
+  color: #1f4d3a;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #e4ebd0;
+  }
+
+  &.active {
+    color: #fbf3e0;
+    background: #1f4d3a;
+    box-shadow: 0 6px 14px rgba(31, 77, 58, 0.35);
+  }
+`;
+_c5 = StyledNavLink;
+const CartBadge = (0, _styledComponentsDefault.default).span`
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #f08a4b;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+`;
+_c6 = CartBadge;
+const Status = (0, _styledComponentsDefault.default).span`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f4d3a;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #e4ebd0;
+`;
+_c7 = Status;
+const StatusDot = (0, _styledComponentsDefault.default).span`
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: ${(props)=>props.$online ? "#2e9e5b" : "#dc2626"};
+  box-shadow: 0 0 8px ${(props)=>props.$online ? "#2e9e5b" : "#dc2626"};
+`;
+_c8 = StatusDot;
+const Header = ()=>{
+    _s();
+    const onlineStatus = (0, _useOnlineStatusDefault.default)();
+    const { cartCount } = (0, _cartContext.useCart)();
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(HeaderContainer, {
+        children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Navbar, {
+            children: [
+                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(LogoContainer, {
+                    children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Logo, {
+                        src: "https://cdn.dribbble.com/userupload/49143783/file/e6d3d7dffa6e76553a3622aa27cc8830.jpg?resize=1024x768&vertical=center",
+                        alt: "FoodVilla Logo"
+                    }, void 0, false, {
+                        fileName: "src/components/Header.jsx",
+                        lineNumber: 124,
+                        columnNumber: 11
+                    }, undefined)
+                }, void 0, false, {
+                    fileName: "src/components/Header.jsx",
+                    lineNumber: 123,
+                    columnNumber: 9
+                }, undefined),
+                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(NavItems, {
+                    children: [
+                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Status, {
+                                children: [
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StatusDot, {
+                                        $online: onlineStatus
+                                    }, void 0, false, {
+                                        fileName: "src/components/Header.jsx",
+                                        lineNumber: 133,
+                                        columnNumber: 15
+                                    }, undefined),
+                                    onlineStatus ? "Online" : "Offline"
+                                ]
+                            }, void 0, true, {
+                                fileName: "src/components/Header.jsx",
+                                lineNumber: 132,
+                                columnNumber: 13
+                            }, undefined)
+                        }, void 0, false, {
+                            fileName: "src/components/Header.jsx",
+                            lineNumber: 131,
+                            columnNumber: 11
+                        }, undefined),
+                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StyledNavLink, {
+                                to: "/",
+                                end: true,
+                                children: "Home"
+                            }, void 0, false, {
+                                fileName: "src/components/Header.jsx",
+                                lineNumber: 138,
+                                columnNumber: 13
+                            }, undefined)
+                        }, void 0, false, {
+                            fileName: "src/components/Header.jsx",
+                            lineNumber: 137,
+                            columnNumber: 11
+                        }, undefined),
+                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StyledNavLink, {
+                                to: "/About",
+                                children: "About Us"
+                            }, void 0, false, {
+                                fileName: "src/components/Header.jsx",
+                                lineNumber: 141,
+                                columnNumber: 13
+                            }, undefined)
+                        }, void 0, false, {
+                            fileName: "src/components/Header.jsx",
+                            lineNumber: 140,
+                            columnNumber: 11
+                        }, undefined),
+                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StyledNavLink, {
+                                to: "/contact",
+                                children: "Contact Us"
+                            }, void 0, false, {
+                                fileName: "src/components/Header.jsx",
+                                lineNumber: 144,
+                                columnNumber: 13
+                            }, undefined)
+                        }, void 0, false, {
+                            fileName: "src/components/Header.jsx",
+                            lineNumber: 143,
+                            columnNumber: 11
+                        }, undefined),
+                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StyledNavLink, {
+                                to: "/grocery",
+                                children: "Grocery"
+                            }, void 0, false, {
+                                fileName: "src/components/Header.jsx",
+                                lineNumber: 147,
+                                columnNumber: 13
+                            }, undefined)
+                        }, void 0, false, {
+                            fileName: "src/components/Header.jsx",
+                            lineNumber: 146,
+                            columnNumber: 11
+                        }, undefined),
+                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(StyledNavLink, {
+                                to: "/Cart",
+                                children: [
+                                    "\uD83D\uDED2 Cart",
+                                    cartCount > 0 && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(CartBadge, {
+                                        children: cartCount
+                                    }, void 0, false, {
+                                        fileName: "src/components/Header.jsx",
+                                        lineNumber: 152,
+                                        columnNumber: 33
+                                    }, undefined)
+                                ]
+                            }, void 0, true, {
+                                fileName: "src/components/Header.jsx",
+                                lineNumber: 150,
+                                columnNumber: 13
+                            }, undefined)
+                        }, void 0, false, {
+                            fileName: "src/components/Header.jsx",
+                            lineNumber: 149,
+                            columnNumber: 11
+                        }, undefined)
+                    ]
+                }, void 0, true, {
+                    fileName: "src/components/Header.jsx",
+                    lineNumber: 130,
+                    columnNumber: 9
+                }, undefined)
+            ]
+        }, void 0, true, {
+            fileName: "src/components/Header.jsx",
+            lineNumber: 122,
+            columnNumber: 7
+        }, undefined)
+    }, void 0, false, {
+        fileName: "src/components/Header.jsx",
+        lineNumber: 121,
+        columnNumber: 5
+    }, undefined);
+};
+_s(Header, "zbPcsBVGHpqgYRoQ3gQBFODlb/o=", false, function() {
+    return [
+        (0, _useOnlineStatusDefault.default),
+        (0, _cartContext.useCart)
+    ];
+});
+_c9 = Header;
+exports.default = Header;
+var _c, _c1, _c2, _c3, _c4, _c5, _c6, _c7, _c8, _c9;
+$RefreshReg$(_c, "HeaderContainer");
+$RefreshReg$(_c1, "Navbar");
+$RefreshReg$(_c2, "LogoContainer");
+$RefreshReg$(_c3, "Logo");
+$RefreshReg$(_c4, "NavItems");
+$RefreshReg$(_c5, "StyledNavLink");
+$RefreshReg$(_c6, "CartBadge");
+$RefreshReg$(_c7, "Status");
+$RefreshReg$(_c8, "StatusDot");
+$RefreshReg$(_c9, "Header");
+
+  $parcel$ReactRefreshHelpers$bb7d.postlude(module);
+} finally {
+  globalThis.$RefreshReg$ = prevRefreshReg;
+  globalThis.$RefreshSig$ = prevRefreshSig;
+}
+},{"react/jsx-dev-runtime":"dVPUn","react-router-dom":"61z4w","styled-components":"9aFyZ","../utils/useOnlineStatus":"gQStc","../utils/CartContext":"6breL","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"gQStc":[function(require,module,exports,__globalThis) {
 var $parcel$ReactRefreshHelpers$a124 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
 $parcel$ReactRefreshHelpers$a124.init();
 var prevRefreshReg = globalThis.$RefreshReg$;
@@ -31026,7 +31048,123 @@ function $da9882e673ac146b$var$ErrorOverlay() {
     return null;
 }
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"c4zl2":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"6breL":[function(require,module,exports,__globalThis) {
+var $parcel$ReactRefreshHelpers$cf12 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
+$parcel$ReactRefreshHelpers$cf12.init();
+var prevRefreshReg = globalThis.$RefreshReg$;
+var prevRefreshSig = globalThis.$RefreshSig$;
+$parcel$ReactRefreshHelpers$cf12.prelude(module);
+
+try {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "CartProvider", ()=>CartProvider);
+parcelHelpers.export(exports, "useCart", ()=>useCart);
+var _jsxDevRuntime = require("react/jsx-dev-runtime");
+var _react = require("react");
+var _s = $RefreshSig$(), _s1 = $RefreshSig$();
+const CartContext = /*#__PURE__*/ (0, _react.createContext)(null);
+const KEY = "foodvilla_cart";
+const load = ()=>{
+    try {
+        return JSON.parse(localStorage.getItem(KEY)) || {};
+    } catch  {
+        return {};
+    }
+};
+const CartProvider = ({ children })=>{
+    _s();
+    const [cart, setCart] = (0, _react.useState)(load);
+    // Persist on every change
+    (0, _react.useEffect)(()=>{
+        try {
+            localStorage.setItem(KEY, JSON.stringify(cart));
+        } catch  {
+        /* storage full / blocked */ }
+    }, [
+        cart
+    ]);
+    // item = { id, name, price, image?, emoji?, unit?, source, sourceName }
+    const addItem = (item)=>{
+        const first = Object.values(cart)[0];
+        // one cart = one restaurant / store
+        if (first && first.source !== item.source) {
+            const ok = window.confirm("Your cart has items from another restaurant or store. Clear it and add this item?");
+            if (!ok) return;
+            setCart({
+                [item.id]: {
+                    ...item,
+                    qty: 1
+                }
+            });
+            return;
+        }
+        setCart((prev)=>({
+                ...prev,
+                [item.id]: {
+                    ...item,
+                    qty: (prev[item.id]?.qty || 0) + 1
+                }
+            }));
+    };
+    const removeItem = (id)=>setCart((prev)=>{
+            const cur = prev[id];
+            if (!cur) return prev;
+            if (cur.qty <= 1) {
+                const { [id]: _gone, ...rest } = prev;
+                return rest;
+            }
+            return {
+                ...prev,
+                [id]: {
+                    ...cur,
+                    qty: cur.qty - 1
+                }
+            };
+        });
+    const deleteItem = (id)=>setCart((prev)=>{
+            const { [id]: _gone, ...rest } = prev;
+            return rest;
+        });
+    const clearCart = ()=>setCart({});
+    const list = Object.values(cart);
+    const cartCount = list.reduce((s, i)=>s + i.qty, 0);
+    const cartTotal = list.reduce((s, i)=>s + i.qty * i.price, 0);
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(CartContext.Provider, {
+        value: {
+            cart,
+            addItem,
+            removeItem,
+            deleteItem,
+            clearCart,
+            cartCount,
+            cartTotal
+        },
+        children: children
+    }, void 0, false, {
+        fileName: "src/utils/CartContext.jsx",
+        lineNumber: 70,
+        columnNumber: 5
+    }, undefined);
+};
+_s(CartProvider, "rmWQgjlMAt2HIO+SnNUJkgaN214=");
+_c = CartProvider;
+const useCart = ()=>{
+    _s1();
+    const ctx = (0, _react.useContext)(CartContext);
+    if (!ctx) throw new Error("useCart must be used inside <CartProvider>");
+    return ctx;
+};
+_s1(useCart, "/dMy7t63NXD4eYACoT93CePwGrg=");
+var _c;
+$RefreshReg$(_c, "CartProvider");
+
+  $parcel$ReactRefreshHelpers$cf12.postlude(module);
+} finally {
+  globalThis.$RefreshReg$ = prevRefreshReg;
+  globalThis.$RefreshSig$ = prevRefreshSig;
+}
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"c4zl2":[function(require,module,exports,__globalThis) {
 var $parcel$ReactRefreshHelpers$3c85 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
 $parcel$ReactRefreshHelpers$3c85.init();
 var prevRefreshReg = globalThis.$RefreshReg$;
@@ -31040,6 +31178,7 @@ var _jsxDevRuntime = require("react/jsx-dev-runtime");
 var _react = require("react");
 var _reactDefault = parcelHelpers.interopDefault(_react);
 var _reactRouterDom = require("react-router-dom");
+var _constants = require("../utils/constants");
 var _shimmer = require("./Shimmer");
 var _shimmerDefault = parcelHelpers.interopDefault(_shimmer);
 var _useOnlineStatus = require("../utils/useOnlineStatus");
@@ -31047,7 +31186,7 @@ var _useOnlineStatusDefault = parcelHelpers.interopDefault(_useOnlineStatus);
 var _bodyStyles = require("./BodyStyles");
 var _s = $RefreshSig$();
 // ================= API AND LOGIC =================
-const API_URL = "/swiggy/dapi/restaurants/list/v5?lat=18.5204&lng=73.8567&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING";
+const API_URL = `${(0, _constants.API_BASE)}/dapi/restaurants/list/v5?lat=18.5204&lng=73.8567&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING`;
 const IMG_URL = "https://media-assets.swiggy.com/swiggy/image/upload/";
 // Extract restaurants from API response
 const extractRestaurants = (json)=>{
@@ -31159,7 +31298,7 @@ const Body = ()=>{
         children: "Looks like you are offline!! Please check your internet connection."
     }, void 0, false, {
         fileName: "src/components/Body.jsx",
-        lineNumber: 209,
+        lineNumber: 210,
         columnNumber: 7
     }, undefined);
     // Loading condition
@@ -31168,12 +31307,12 @@ const Body = ()=>{
             count: 8
         }, void 0, false, {
             fileName: "src/components/Body.jsx",
-            lineNumber: 219,
+            lineNumber: 220,
             columnNumber: 9
         }, undefined)
     }, void 0, false, {
         fileName: "src/components/Body.jsx",
-        lineNumber: 218,
+        lineNumber: 219,
         columnNumber: 7
     }, undefined);
     // Error condition
@@ -31183,7 +31322,7 @@ const Body = ()=>{
                 children: error
             }, void 0, false, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 228,
+                lineNumber: 229,
                 columnNumber: 9
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.LoadMoreContainer), {
@@ -31192,18 +31331,18 @@ const Body = ()=>{
                     children: "Retry"
                 }, void 0, false, {
                     fileName: "src/components/Body.jsx",
-                    lineNumber: 231,
+                    lineNumber: 232,
                     columnNumber: 11
                 }, undefined)
             }, void 0, false, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 230,
+                lineNumber: 231,
                 columnNumber: 9
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/components/Body.jsx",
-        lineNumber: 227,
+        lineNumber: 228,
         columnNumber: 7
     }, undefined);
     // Main UI
@@ -31217,7 +31356,7 @@ const Body = ()=>{
                                 children: "\uD83C\uDF7D\uFE0F Fresh \u2022 Fast \u2022 Local"
                             }, void 0, false, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 243,
+                                lineNumber: 244,
                                 columnNumber: 11
                             }, undefined),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.HeroTitle), {
@@ -31227,21 +31366,21 @@ const Body = ()=>{
                                         children: "delivered"
                                     }, void 0, false, {
                                         fileName: "src/components/Body.jsx",
-                                        lineNumber: 245,
+                                        lineNumber: 246,
                                         columnNumber: 29
                                     }, undefined),
                                     " to your door"
                                 ]
                             }, void 0, true, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 244,
+                                lineNumber: 245,
                                 columnNumber: 11
                             }, undefined),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.HeroSub), {
                                 children: "Discover the best restaurants in Pune and order your favourite meals in a few clicks."
                             }, void 0, false, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 247,
+                                lineNumber: 248,
                                 columnNumber: 11
                             }, undefined),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.HeroCTA), {
@@ -31251,13 +31390,13 @@ const Body = ()=>{
                                 children: "Order Now"
                             }, void 0, false, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 251,
+                                lineNumber: 252,
                                 columnNumber: 11
                             }, undefined)
                         ]
                     }, void 0, true, {
                         fileName: "src/components/Body.jsx",
-                        lineNumber: 242,
+                        lineNumber: 243,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.HeroImages), {
@@ -31267,25 +31406,25 @@ const Body = ()=>{
                                 alt: r.name
                             }, r.id, false, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 266,
+                                lineNumber: 267,
                                 columnNumber: 17
                             }, undefined))
                     }, void 0, false, {
                         fileName: "src/components/Body.jsx",
-                        lineNumber: 262,
+                        lineNumber: 263,
                         columnNumber: 9
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 241,
+                lineNumber: 242,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.PageHeading), {
                 children: "Our Menu"
             }, void 0, false, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 277,
+                lineNumber: 278,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.FilterContainer), {
@@ -31302,7 +31441,7 @@ const Body = ()=>{
                                 }
                             }, void 0, false, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 282,
+                                lineNumber: 283,
                                 columnNumber: 11
                             }, undefined),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.PrimaryButton), {
@@ -31310,13 +31449,13 @@ const Body = ()=>{
                                 children: "Search"
                             }, void 0, false, {
                                 fileName: "src/components/Body.jsx",
-                                lineNumber: 292,
+                                lineNumber: 293,
                                 columnNumber: 11
                             }, undefined)
                         ]
                     }, void 0, true, {
                         fileName: "src/components/Body.jsx",
-                        lineNumber: 281,
+                        lineNumber: 282,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.SecondaryButton), {
@@ -31324,7 +31463,7 @@ const Body = ()=>{
                         children: "\u2B50 Top Rated"
                     }, void 0, false, {
                         fileName: "src/components/Body.jsx",
-                        lineNumber: 295,
+                        lineNumber: 296,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.SecondaryButton), {
@@ -31332,13 +31471,13 @@ const Body = ()=>{
                         children: "Show All"
                     }, void 0, false, {
                         fileName: "src/components/Body.jsx",
-                        lineNumber: 299,
+                        lineNumber: 300,
                         columnNumber: 9
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 280,
+                lineNumber: 281,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.RestaurantCount), {
@@ -31349,7 +31488,7 @@ const Body = ()=>{
                 ]
             }, void 0, true, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 305,
+                lineNumber: 306,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.RestaurantGrid), {
@@ -31357,7 +31496,7 @@ const Body = ()=>{
                     children: "No restaurants found!"
                 }, void 0, false, {
                     fileName: "src/components/Body.jsx",
-                    lineNumber: 312,
+                    lineNumber: 313,
                     columnNumber: 11
                 }, undefined) : filteredRestaurants.map((restaurant)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.Link), {
                         to: "/restaurants/" + restaurant.id,
@@ -31373,7 +31512,7 @@ const Body = ()=>{
                                     alt: restaurant.name
                                 }, void 0, false, {
                                     fileName: "src/components/Body.jsx",
-                                    lineNumber: 322,
+                                    lineNumber: 323,
                                     columnNumber: 17
                                 }, undefined),
                                 /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.CardDetails), {
@@ -31382,14 +31521,14 @@ const Body = ()=>{
                                             children: restaurant.name
                                         }, void 0, false, {
                                             fileName: "src/components/Body.jsx",
-                                            lineNumber: 329,
+                                            lineNumber: 330,
                                             columnNumber: 17
                                         }, undefined),
                                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.Cuisines), {
                                             children: restaurant.cuisines?.join(", ")
                                         }, void 0, false, {
                                             fileName: "src/components/Body.jsx",
-                                            lineNumber: 331,
+                                            lineNumber: 332,
                                             columnNumber: 17
                                         }, undefined),
                                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.RestaurantInfo), {
@@ -31401,42 +31540,42 @@ const Body = ()=>{
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "src/components/Body.jsx",
-                                                    lineNumber: 334,
+                                                    lineNumber: 335,
                                                     columnNumber: 19
                                                 }, undefined),
                                                 /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.AreaName), {
                                                     children: restaurant.areaName
                                                 }, void 0, false, {
                                                     fileName: "src/components/Body.jsx",
-                                                    lineNumber: 336,
+                                                    lineNumber: 337,
                                                     columnNumber: 19
                                                 }, undefined)
                                             ]
                                         }, void 0, true, {
                                             fileName: "src/components/Body.jsx",
-                                            lineNumber: 333,
+                                            lineNumber: 334,
                                             columnNumber: 17
                                         }, undefined)
                                     ]
                                 }, void 0, true, {
                                     fileName: "src/components/Body.jsx",
-                                    lineNumber: 328,
+                                    lineNumber: 329,
                                     columnNumber: 15
                                 }, undefined)
                             ]
                         }, void 0, true, {
                             fileName: "src/components/Body.jsx",
-                            lineNumber: 320,
+                            lineNumber: 321,
                             columnNumber: 13
                         }, undefined)
                     }, restaurant.id, false, {
                         fileName: "src/components/Body.jsx",
-                        lineNumber: 315,
+                        lineNumber: 316,
                         columnNumber: 13
                     }, undefined))
             }, void 0, false, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 310,
+                lineNumber: 311,
                 columnNumber: 7
             }, undefined),
             nextOffset && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.LoadMoreContainer), {
@@ -31446,25 +31585,25 @@ const Body = ()=>{
                     children: loadingMore ? "Loading..." : "Load More Restaurants"
                 }, void 0, false, {
                     fileName: "src/components/Body.jsx",
-                    lineNumber: 348,
+                    lineNumber: 349,
                     columnNumber: 11
                 }, undefined)
             }, void 0, false, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 347,
+                lineNumber: 348,
                 columnNumber: 9
             }, undefined),
             !nextOffset && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyStyles.Message), {
                 children: "No more restaurants available."
             }, void 0, false, {
                 fileName: "src/components/Body.jsx",
-                lineNumber: 357,
+                lineNumber: 358,
                 columnNumber: 23
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/components/Body.jsx",
-        lineNumber: 239,
+        lineNumber: 240,
         columnNumber: 5
     }, undefined);
 };
@@ -31483,7 +31622,15 @@ $RefreshReg$(_c, "Body");
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-router-dom":"61z4w","./Shimmer":"hJyAf","../utils/useOnlineStatus":"gQStc","./BodyStyles":"loWEM","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"hJyAf":[function(require,module,exports,__globalThis) {
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-router-dom":"61z4w","../utils/constants":"500Hc","./Shimmer":"hJyAf","../utils/useOnlineStatus":"gQStc","./BodyStyles":"loWEM","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"500Hc":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "CDN_URL", ()=>CDN_URL);
+parcelHelpers.export(exports, "API_BASE", ()=>API_BASE);
+const CDN_URL = "https://cdn.dribbble.com/userupload/49143783/file/e6d3d7dffa6e76553a3622aa27cc8830.jpg?resize=1024x768&vertical=center";
+const API_BASE = "/swiggy";
+
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"hJyAf":[function(require,module,exports,__globalThis) {
 var $parcel$ReactRefreshHelpers$ca0f = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
 $parcel$ReactRefreshHelpers$ca0f.init();
 var prevRefreshReg = globalThis.$RefreshReg$;
@@ -32054,1608 +32201,21 @@ const ErrorMessage = (0, _styledComponentsDefault.default).h2`
   padding: 30px 10px;
 `;
 
-},{"styled-components":"9aFyZ","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"aOGfJ":[function(require,module,exports,__globalThis) {
-var $parcel$ReactRefreshHelpers$80ee = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
-$parcel$ReactRefreshHelpers$80ee.init();
-var prevRefreshReg = globalThis.$RefreshReg$;
-var prevRefreshSig = globalThis.$RefreshSig$;
-$parcel$ReactRefreshHelpers$80ee.prelude(module);
+},{"styled-components":"9aFyZ","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"5WtCZ":[function(require,module,exports,__globalThis) {
+module.exports = import("./Grocery.ee206036.js").then(()=>module.bundle.root('hl7FJ'));
 
-try {
-//how react life cycle work in class based component
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-var _jsxDevRuntime = require("react/jsx-dev-runtime");
-var _user = require("./User");
-var _userDefault = parcelHelpers.interopDefault(_user);
-var _userClass = require("./UserClass");
-var _userClassDefault = parcelHelpers.interopDefault(_userClass);
-var _react = require("react");
-var _reactDefault = parcelHelpers.interopDefault(_react);
-class About extends (0, _reactDefault.default).Component {
-    constructor(props){
-        super(props);
-        console.log("constructor");
-    }
-    componentDidMount() {
-        console.log("it is called");
-    }
-    render() {
-        console.log("render");
-        return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-            children: [
-                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h1", {
-                    children: "About"
-                }, void 0, false, {
-                    fileName: "src/components/About.jsx",
-                    lineNumber: 21,
-                    columnNumber: 5
-                }, this),
-                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _userClassDefault.default), {
-                    name: 'first',
-                    location: 'pune class'
-                }, void 0, false, {
-                    fileName: "src/components/About.jsx",
-                    lineNumber: 22,
-                    columnNumber: 5
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "src/components/About.jsx",
-            lineNumber: 20,
-            columnNumber: 12
-        }, this);
-    }
-}
-exports.default = About;
+},{"hl7FJ":"hl7FJ"}],"2N2Tw":[function(require,module,exports,__globalThis) {
+module.exports = import("./Cart.f750acd3.js").then(()=>module.bundle.root('4jcyB'));
 
-  $parcel$ReactRefreshHelpers$80ee.postlude(module);
-} finally {
-  globalThis.$RefreshReg$ = prevRefreshReg;
-  globalThis.$RefreshSig$ = prevRefreshSig;
-}
-},{"react/jsx-dev-runtime":"dVPUn","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","./User":"hitJY","./UserClass":"5XsyJ","react":"jMk1U"}],"hitJY":[function(require,module,exports,__globalThis) {
-var $parcel$ReactRefreshHelpers$3250 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
-$parcel$ReactRefreshHelpers$3250.init();
-var prevRefreshReg = globalThis.$RefreshReg$;
-var prevRefreshSig = globalThis.$RefreshSig$;
-$parcel$ReactRefreshHelpers$3250.prelude(module);
+},{"4jcyB":"4jcyB"}],"jSH5J":[function(require,module,exports,__globalThis) {
+module.exports = import("./RestaurantMenu.6ddf810e.js").then(()=>module.bundle.root('92tsq'));
 
-try {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-var _jsxDevRuntime = require("react/jsx-dev-runtime");
-const User = (props)=>{
-    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-        className: "user-card",
-        children: [
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
-                children: [
-                    "Name:",
-                    props.name
-                ]
-            }, void 0, true, {
-                fileName: "src/components/User.jsx",
-                lineNumber: 4,
-                columnNumber: 13
-            }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
-                children: "Location:pune"
-            }, void 0, false, {
-                fileName: "src/components/User.jsx",
-                lineNumber: 5,
-                columnNumber: 13
-            }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
-                children: "contact:@manasikaka123@gmail.com"
-            }, void 0, false, {
-                fileName: "src/components/User.jsx",
-                lineNumber: 6,
-                columnNumber: 13
-            }, undefined)
-        ]
-    }, void 0, true, {
-        fileName: "src/components/User.jsx",
-        lineNumber: 3,
-        columnNumber: 9
-    }, undefined);
-};
-_c = User;
-exports.default = User;
-var _c;
-$RefreshReg$(_c, "User");
+},{"92tsq":"92tsq"}],"cWTLi":[function(require,module,exports,__globalThis) {
+module.exports = import("./About.81d5d48f.js").then(()=>module.bundle.root('aOGfJ'));
 
-  $parcel$ReactRefreshHelpers$3250.postlude(module);
-} finally {
-  globalThis.$RefreshReg$ = prevRefreshReg;
-  globalThis.$RefreshSig$ = prevRefreshSig;
-}
-},{"react/jsx-dev-runtime":"dVPUn","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"5XsyJ":[function(require,module,exports,__globalThis) {
-var $parcel$ReactRefreshHelpers$68bc = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
-$parcel$ReactRefreshHelpers$68bc.init();
-var prevRefreshReg = globalThis.$RefreshReg$;
-var prevRefreshSig = globalThis.$RefreshSig$;
-$parcel$ReactRefreshHelpers$68bc.prelude(module);
+},{"aOGfJ":"aOGfJ"}],"fQ7v0":[function(require,module,exports,__globalThis) {
+module.exports = import("./Contact.559d9a48.js").then(()=>module.bundle.root('d75GN'));
 
-try {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-var _jsxDevRuntime = require("react/jsx-dev-runtime");
-var _react = require("react");
-var _reactDefault = parcelHelpers.interopDefault(_react);
-class UserClass extends (0, _reactDefault.default).Component {
-    constructor(props){
-        super(props);
-        this.state = {
-            users: {
-                name: "mansi",
-                location: "pune"
-            }
-        };
-    }
-    async componentDidMount() {
-        const data = await fetch("https://api.github.com/users");
-        const json = await data.json();
-        console.log(json);
-        // Store it in state to trigger a re-render with the fetched data
-        this.setState({
-            users: json
-        });
-    }
-    render() {
-        const { name, location } = this.state.users;
-        return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-            className: "user-card",
-            children: [
-                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h1", {
-                    children: [
-                        "name:",
-                        name
-                    ]
-                }, void 0, true, {
-                    fileName: "src/components/UserClass.jsx",
-                    lineNumber: 30,
-                    columnNumber: 17
-                }, this),
-                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
-                    children: [
-                        "Location: ",
-                        location
-                    ]
-                }, void 0, true, {
-                    fileName: "src/components/UserClass.jsx",
-                    lineNumber: 31,
-                    columnNumber: 17
-                }, this),
-                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
-                    children: "Contact: @manasikaka123@gmail.com"
-                }, void 0, false, {
-                    fileName: "src/components/UserClass.jsx",
-                    lineNumber: 32,
-                    columnNumber: 17
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "src/components/UserClass.jsx",
-            lineNumber: 28,
-            columnNumber: 13
-        }, this);
-    }
-}
-exports.default = UserClass;
-
-  $parcel$ReactRefreshHelpers$68bc.postlude(module);
-} finally {
-  globalThis.$RefreshReg$ = prevRefreshReg;
-  globalThis.$RefreshSig$ = prevRefreshSig;
-}
-},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"iEFdl":[function(require,module,exports,__globalThis) {
-var $parcel$ReactRefreshHelpers$8655 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
-$parcel$ReactRefreshHelpers$8655.init();
-var prevRefreshReg = globalThis.$RefreshReg$;
-var prevRefreshSig = globalThis.$RefreshSig$;
-$parcel$ReactRefreshHelpers$8655.prelude(module);
-
-try {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-var _jsxDevRuntime = require("react/jsx-dev-runtime");
-var _reactRouterDom = require("react-router-dom");
-var _s = $RefreshSig$();
-const Error = ()=>{
-    _s();
-    const err = (0, _reactRouterDom.useRouteError)();
-    console.log(err);
-    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-        children: [
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h1", {
-                children: "oops"
-            }, void 0, false, {
-                fileName: "src/components/Error.jsx",
-                lineNumber: 8,
-                columnNumber: 7
-            }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
-                children: [
-                    err.status,
-                    ":",
-                    err.statusText
-                ]
-            }, void 0, true, {
-                fileName: "src/components/Error.jsx",
-                lineNumber: 9,
-                columnNumber: 7
-            }, undefined)
-        ]
-    }, void 0, true, {
-        fileName: "src/components/Error.jsx",
-        lineNumber: 7,
-        columnNumber: 5
-    }, undefined);
-};
-_s(Error, "U5GmGaAmh0j0MVy+E8WdBnjlm7s=", false, function() {
-    return [
-        (0, _reactRouterDom.useRouteError)
-    ];
-});
-_c = Error;
-exports.default = Error;
-var _c;
-$RefreshReg$(_c, "Error");
-
-  $parcel$ReactRefreshHelpers$8655.postlude(module);
-} finally {
-  globalThis.$RefreshReg$ = prevRefreshReg;
-  globalThis.$RefreshSig$ = prevRefreshSig;
-}
-},{"react/jsx-dev-runtime":"dVPUn","react-router-dom":"61z4w","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"d75GN":[function(require,module,exports,__globalThis) {
-var $parcel$ReactRefreshHelpers$3991 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
-$parcel$ReactRefreshHelpers$3991.init();
-var prevRefreshReg = globalThis.$RefreshReg$;
-var prevRefreshSig = globalThis.$RefreshSig$;
-$parcel$ReactRefreshHelpers$3991.prelude(module);
-
-try {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-var _jsxDevRuntime = require("react/jsx-dev-runtime");
-const Contact = ()=>{
-    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-        children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h1", {
-            children: "contact us"
-        }, void 0, false, {
-            fileName: "src/components/Contact.jsx",
-            lineNumber: 4,
-            columnNumber: 13
-        }, undefined)
-    }, void 0, false, {
-        fileName: "src/components/Contact.jsx",
-        lineNumber: 3,
-        columnNumber: 9
-    }, undefined);
-};
-_c = Contact;
-exports.default = Contact;
-var _c;
-$RefreshReg$(_c, "Contact");
-
-  $parcel$ReactRefreshHelpers$3991.postlude(module);
-} finally {
-  globalThis.$RefreshReg$ = prevRefreshReg;
-  globalThis.$RefreshSig$ = prevRefreshSig;
-}
-},{"react/jsx-dev-runtime":"dVPUn","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"92tsq":[function(require,module,exports,__globalThis) {
-var $parcel$ReactRefreshHelpers$0cb6 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
-$parcel$ReactRefreshHelpers$0cb6.init();
-var prevRefreshReg = globalThis.$RefreshReg$;
-var prevRefreshSig = globalThis.$RefreshSig$;
-$parcel$ReactRefreshHelpers$0cb6.prelude(module);
-
-try {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-var _jsxDevRuntime = require("react/jsx-dev-runtime");
-var _react = require("react");
-var _reactRouterDom = require("react-router-dom");
-var _styledComponents = require("styled-components");
-var _styledComponentsDefault = parcelHelpers.interopDefault(_styledComponents);
-var _s = $RefreshSig$();
-/* ================= CONFIG ================= */ // Keep the SAME coordinates as the restaurant list in Body.jsx
-const LAT = 18.5204;
-const LNG = 73.8567;
-const IMG = "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_300,h_300,c_fill/";
-/* ================= API ================= */ // Tries the mobile endpoint first, then the old web one.
-const fetchMenu = async (resId, signal)=>{
-    const qs = `page-type=REGULAR_MENU&complete-menu=true&lat=${LAT}&lng=${LNG}` + `&restaurantId=${resId}&submitAction=ENTER`;
-    const urls = [
-        `/swiggy/mapi/menu/pl?${qs}`,
-        `/swiggy/dapi/menu/pl?${qs}`
-    ];
-    for (const url of urls)try {
-        const res = await fetch(url, {
-            signal
-        });
-        if (!res.ok) continue;
-        const text = await res.text();
-        if (!text) continue; // empty 202 response
-        const data = JSON.parse(text)?.data;
-        if (data?.cards?.length) return data;
-    } catch (err) {
-        if (err.name === "AbortError") throw err;
-    }
-    throw new Error("Menu not available");
-};
-/* ================= HELPERS ================= */ const isVeg = (it)=>it?.isVeg === 1 || it?.itemAttribute?.vegClassifier === "VEG";
-const priceOf = (it)=>(it?.finalPrice || it?.price || it?.defaultPrice || 0) / 100;
-const basePriceOf = (it)=>(it?.price || it?.defaultPrice || 0) / 100;
-const rupee = (n)=>`\u{20B9}${Number.isInteger(n) ? n : n.toFixed(2)}`;
-/* ================= STYLES ================= */ const fadeUp = (0, _styledComponents.keyframes)`
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-`;
-const shimmer = (0, _styledComponents.keyframes)`
-  0% { background-position: -800px 0; }
-  100% { background-position: 800px 0; }
-`;
-const Page = (0, _styledComponentsDefault.default).div`
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 26px 20px 140px;
-`;
-_c = Page;
-const BackBtn = (0, _styledComponentsDefault.default).button`
-  border: none;
-  background: #e4ebd0;
-  color: #1f4d3a;
-  font-weight: 600;
-  font-size: 14px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  cursor: pointer;
-  margin-bottom: 18px;
-  transition: 0.3s;
-
-  &:hover {
-    background: #1f4d3a;
-    color: #fbf3e0;
-  }
-`;
-_c1 = BackBtn;
-const Hero = (0, _styledComponentsDefault.default).section`
-  position: relative;
-  overflow: hidden;
-  background: #1f4d3a;
-  color: #fbf3e0;
-  border-radius: 32px;
-  padding: 34px 30px;
-  margin-bottom: 26px;
-  box-shadow: 0 16px 36px rgba(31, 77, 58, 0.35);
-  animation: ${fadeUp} 0.6s ease both;
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: -70px;
-    right: -50px;
-    width: 230px;
-    height: 230px;
-    border-radius: 50%;
-    background: #f08a4b;
-    opacity: 0.9;
-  }
-
-  &::after {
-    content: "";
-    position: absolute;
-    bottom: -90px;
-    right: 120px;
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    background: #a9bd8b;
-    opacity: 0.35;
-  }
-
-  > * {
-    position: relative;
-    z-index: 1;
-  }
-`;
-_c2 = Hero;
-const Title = (0, _styledComponentsDefault.default).h1`
-  font-family: "Playfair Display", serif;
-  font-size: 40px;
-  font-weight: 800;
-  line-height: 1.15;
-  margin-bottom: 8px;
-  max-width: 85%;
-
-  @media (max-width: 600px) {
-    font-size: 28px;
-  }
-`;
-_c3 = Title;
-const Cuisine = (0, _styledComponentsDefault.default).p`
-  font-size: 15px;
-  color: #dcd3a6;
-  margin-bottom: 18px;
-`;
-_c4 = Cuisine;
-const PillRow = (0, _styledComponentsDefault.default).div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-`;
-_c5 = PillRow;
-const Pill = (0, _styledComponentsDefault.default).span`
-  padding: 7px 15px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  background: ${(p)=>p.$accent ? "#f08a4b" : "rgba(251, 243, 224, 0.15)"};
-  color: #fff;
-`;
-_c6 = Pill;
-const Toolbar = (0, _styledComponentsDefault.default).div`
-  position: sticky;
-  top: 88px;
-  z-index: 900;
-  background: rgba(251, 243, 224, 0.92);
-  backdrop-filter: blur(10px);
-  border-radius: 24px;
-  padding: 14px;
-  margin-bottom: 24px;
-  box-shadow: 0 8px 22px rgba(107, 63, 23, 0.12);
-`;
-_c7 = Toolbar;
-const ToolRow = (0, _styledComponentsDefault.default).div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-`;
-_c8 = ToolRow;
-const SearchBox = (0, _styledComponentsDefault.default).input`
-  flex: 1;
-  min-width: 160px;
-  padding: 11px 18px;
-  border-radius: 999px;
-  border: 2px solid #a9bd8b;
-  background: #fffaf0;
-  color: #3a2a14;
-  font-size: 14px;
-  outline: none;
-
-  &:focus {
-    border-color: #f08a4b;
-  }
-`;
-_c9 = SearchBox;
-const Chip = (0, _styledComponentsDefault.default).button`
-  padding: 9px 16px;
-  border-radius: 999px;
-  border: 2px solid ${(p)=>p.$on ? "#1f4d3a" : "#a9bd8b"};
-  background: ${(p)=>p.$on ? "#1f4d3a" : "#fffaf0"};
-  color: ${(p)=>p.$on ? "#fbf3e0" : "#1f4d3a"};
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: 0.25s;
-
-  &:hover {
-    transform: translateY(-2px);
-  }
-`;
-_c10 = Chip;
-const SortSelect = (0, _styledComponentsDefault.default).select`
-  padding: 10px 14px;
-  border-radius: 999px;
-  border: 2px solid #a9bd8b;
-  background: #fffaf0;
-  color: #1f4d3a;
-  font-size: 13px;
-  font-weight: 600;
-  outline: none;
-`;
-_c11 = SortSelect;
-const ChipScroll = (0, _styledComponentsDefault.default).div`
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-
-  &::-webkit-scrollbar {
-    height: 0;
-  }
-`;
-_c12 = ChipScroll;
-const Section = (0, _styledComponentsDefault.default).section`
-  margin-bottom: 22px;
-  scroll-margin-top: 190px;
-`;
-_c13 = Section;
-const SectionHead = (0, _styledComponentsDefault.default).button`
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border: none;
-  background: #e4ebd0;
-  color: #1f4d3a;
-  padding: 15px 22px;
-  border-radius: 22px;
-  cursor: pointer;
-  font-family: "Playfair Display", serif;
-  font-size: 20px;
-  font-weight: 700;
-  text-align: left;
-  margin-bottom: 14px;
-
-  span {
-    font-family: "Poppins", sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: #6b3f17;
-  }
-`;
-_c14 = SectionHead;
-const ItemCard = (0, _styledComponentsDefault.default).div`
-  display: flex;
-  justify-content: space-between;
-  gap: 18px;
-  background: #fffaf0;
-  border: 1px solid #e4ebd0;
-  border-radius: 24px;
-  padding: 18px;
-  margin-bottom: 14px;
-  box-shadow: 0 6px 18px rgba(107, 63, 23, 0.08);
-  animation: ${fadeUp} 0.5s ease both;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 28px rgba(107, 63, 23, 0.16);
-  }
-`;
-_c15 = ItemCard;
-const ItemInfo = (0, _styledComponentsDefault.default).div`
-  flex: 1;
-  min-width: 0;
-`;
-_c16 = ItemInfo;
-const VegMark = (0, _styledComponentsDefault.default).span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 17px;
-  height: 17px;
-  border: 2px solid ${(p)=>p.$veg ? "#2e9e5b" : "#b42318"};
-  border-radius: 4px;
-  margin-right: 8px;
-  vertical-align: middle;
-
-  &::after {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: ${(p)=>p.$veg ? "#2e9e5b" : "#b42318"};
-  }
-`;
-_c17 = VegMark;
-const Best = (0, _styledComponentsDefault.default).span`
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  color: #fff;
-  background: #f08a4b;
-  padding: 3px 10px;
-  border-radius: 999px;
-  margin-left: 6px;
-  vertical-align: middle;
-`;
-_c18 = Best;
-const ItemName = (0, _styledComponentsDefault.default).h4`
-  font-size: 17px;
-  font-weight: 600;
-  color: #6b3f17;
-  margin: 6px 0 4px;
-`;
-_c19 = ItemName;
-const Price = (0, _styledComponentsDefault.default).p`
-  font-weight: 700;
-  color: #1f4d3a;
-  margin-bottom: 6px;
-
-  s {
-    color: #9a8a74;
-    font-weight: 400;
-    font-size: 13px;
-    margin-left: 6px;
-  }
-`;
-_c20 = Price;
-const Desc = (0, _styledComponentsDefault.default).p`
-  font-size: 13px;
-  line-height: 1.55;
-  color: #5a4630;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-`;
-_c21 = Desc;
-const Rate = (0, _styledComponentsDefault.default).span`
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  color: #1f4d3a;
-  margin-bottom: 4px;
-`;
-_c22 = Rate;
-const ImgWrap = (0, _styledComponentsDefault.default).div`
-  position: relative;
-  flex-shrink: 0;
-  width: 130px;
-  height: 120px;
-  margin-bottom: 14px;
-
-  @media (max-width: 500px) {
-    width: 105px;
-    height: 100px;
-  }
-`;
-_c23 = ImgWrap;
-const Dish = (0, _styledComponentsDefault.default).img`
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 20px;
-`;
-_c24 = Dish;
-const NoImg = (0, _styledComponentsDefault.default).div`
-  width: 100%;
-  height: 100%;
-  border-radius: 20px;
-  background: #e4ebd0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 38px;
-`;
-_c25 = NoImg;
-const AddWrap = (0, _styledComponentsDefault.default).div`
-  position: absolute;
-  left: 50%;
-  bottom: -16px;
-  transform: translateX(-50%);
-`;
-_c26 = AddWrap;
-const AddBtn = (0, _styledComponentsDefault.default).button`
-  min-width: 88px;
-  padding: 8px 18px;
-  border: 2px solid #1f4d3a;
-  border-radius: 14px;
-  background: #fffaf0;
-  color: #1f4d3a;
-  font-weight: 700;
-  font-size: 14px;
-  cursor: pointer;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
-  transition: 0.25s;
-
-  &:hover {
-    background: #1f4d3a;
-    color: #fbf3e0;
-  }
-`;
-_c27 = AddBtn;
-const Stepper = (0, _styledComponentsDefault.default).div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-width: 96px;
-  background: #1f4d3a;
-  color: #fbf3e0;
-  border-radius: 14px;
-  padding: 5px 8px;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
-
-  button {
-    border: none;
-    background: transparent;
-    color: #fbf3e0;
-    font-size: 20px;
-    font-weight: 700;
-    width: 26px;
-    cursor: pointer;
-  }
-
-  b {
-    font-size: 14px;
-  }
-`;
-_c28 = Stepper;
-const CartBar = (0, _styledComponentsDefault.default)((0, _reactRouterDom.Link))`
-  position: fixed;
-  left: 50%;
-  bottom: 22px;
-  transform: translateX(-50%);
-  z-index: 950;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-  width: min(560px, 92vw);
-  padding: 16px 26px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #1f4d3a, #2e6b50);
-  color: #fbf3e0;
-  text-decoration: none;
-  font-weight: 600;
-  box-shadow: 0 16px 36px rgba(31, 77, 58, 0.5);
-  animation: ${fadeUp} 0.4s ease both;
-
-  span:last-child {
-    background: #f08a4b;
-    padding: 7px 16px;
-    border-radius: 999px;
-    color: #fff;
-  }
-`;
-_c29 = CartBar;
-const ClearBtn = (0, _styledComponentsDefault.default).button`
-  border: none;
-  background: transparent;
-  color: #b42318;
-  font-weight: 600;
-  font-size: 13px;
-  cursor: pointer;
-  text-decoration: underline;
-`;
-_c30 = ClearBtn;
-const Msg = (0, _styledComponentsDefault.default).div`
-  text-align: center;
-  padding: 50px 10px;
-  color: #6b3f17;
-
-  h3 {
-    margin-bottom: 14px;
-  }
-
-  button {
-    border: none;
-    background: #6b3f17;
-    color: #fbf3e0;
-    padding: 12px 28px;
-    border-radius: 999px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-`;
-_c31 = Msg;
-const Skel = (0, _styledComponentsDefault.default).div`
-  height: ${(p)=>p.$h || 20}px;
-  width: ${(p)=>p.$w || "100%"};
-  margin-bottom: 14px;
-  border-radius: ${(p)=>p.$r || 12}px;
-  background: linear-gradient(
-    90deg,
-    rgba(107, 63, 23, 0.08) 25%,
-    rgba(107, 63, 23, 0.18) 50%,
-    rgba(107, 63, 23, 0.08) 75%
-  );
-  background-size: 800px 100%;
-  animation: ${shimmer} 1.6s infinite linear;
-`;
-_c32 = Skel;
-/* ================= COMPONENT ================= */ const RestaurantMenu = ()=>{
-    _s();
-    const { resId } = (0, _reactRouterDom.useParams)();
-    const navigate = (0, _reactRouterDom.useNavigate)();
-    const [resInfo, setResInfo] = (0, _react.useState)(null);
-    const [loading, setLoading] = (0, _react.useState)(true);
-    const [error, setError] = (0, _react.useState)("");
-    const [reloadKey, setReloadKey] = (0, _react.useState)(0);
-    const [search, setSearch] = (0, _react.useState)("");
-    const [vegOnly, setVegOnly] = (0, _react.useState)(false);
-    const [bestOnly, setBestOnly] = (0, _react.useState)(false);
-    const [sort, setSort] = (0, _react.useState)("default");
-    const [closed, setClosed] = (0, _react.useState)({});
-    const [cart, setCart] = (0, _react.useState)(()=>{
-        try {
-            return JSON.parse(localStorage.getItem("foodvilla_cart")) || {};
-        } catch  {
-            return {};
-        }
-    });
-    // Fetch menu
-    (0, _react.useEffect)(()=>{
-        const controller = new AbortController();
-        setLoading(true);
-        setError("");
-        setResInfo(null);
-        fetchMenu(resId, controller.signal).then(setResInfo).catch((err)=>{
-            if (err.name !== "AbortError") {
-                console.error("Menu fetch failed:", err);
-                setError("We couldn't load this menu right now.");
-            }
-        }).finally(()=>{
-            if (!controller.signal.aborted) setLoading(false);
-        });
-        return ()=>controller.abort();
-    }, [
-        resId,
-        reloadKey
-    ]);
-    // Persist cart
-    (0, _react.useEffect)(()=>{
-        try {
-            localStorage.setItem("foodvilla_cart", JSON.stringify(cart));
-        } catch  {
-        /* ignore */ }
-    }, [
-        cart
-    ]);
-    // Restaurant details
-    const info = (0, _react.useMemo)(()=>resInfo?.cards?.find((c)=>c?.card?.card?.info?.name)?.card?.card?.info || {}, [
-        resInfo
-    ]);
-    const { name, cuisines, costForTwoMessage, avgRating, totalRatingsString, areaName, sla } = info;
-    // Menu sections (handles normal + nested categories)
-    const sections = (0, _react.useMemo)(()=>{
-        const cards = resInfo?.cards?.find((c)=>c?.groupedCard)?.groupedCard?.cardGroupMap?.REGULAR?.cards || [];
-        const out = [];
-        cards.forEach((c)=>{
-            const card = c?.card?.card;
-            if (card?.itemCards?.length) out.push({
-                title: card.title,
-                items: card.itemCards.map((i)=>i?.card?.info).filter(Boolean)
-            });
-            else if (card?.categories?.length) card.categories.forEach((sub)=>{
-                if (sub?.itemCards?.length) out.push({
-                    title: sub.title,
-                    items: sub.itemCards.map((i)=>i?.card?.info).filter(Boolean)
-                });
-            });
-        });
-        return out.map((s, idx)=>({
-                ...s,
-                idx
-            }));
-    }, [
-        resInfo
-    ]);
-    // Apply search / filters / sort
-    const visibleSections = (0, _react.useMemo)(()=>{
-        const q = search.trim().toLowerCase();
-        return sections.map((sec)=>{
-            let items = sec.items.filter((it)=>{
-                if (vegOnly && !isVeg(it)) return false;
-                if (bestOnly && !it.isBestseller) return false;
-                if (q && !(it.name?.toLowerCase().includes(q) || it.description?.toLowerCase().includes(q))) return false;
-                return true;
-            });
-            if (sort === "low") items = [
-                ...items
-            ].sort((a, b)=>priceOf(a) - priceOf(b));
-            if (sort === "high") items = [
-                ...items
-            ].sort((a, b)=>priceOf(b) - priceOf(a));
-            return {
-                ...sec,
-                items
-            };
-        }).filter((sec)=>sec.items.length > 0);
-    }, [
-        sections,
-        search,
-        vegOnly,
-        bestOnly,
-        sort
-    ]);
-    /* ---------- cart actions ---------- */ const addItem = (it)=>{
-        const entries = Object.values(cart);
-        if (entries.length && entries[0].resId !== resId) {
-            const ok = window.confirm("Your cart has items from another restaurant. Clear it and add this item?");
-            if (!ok) return;
-            setCart({
-                [it.id]: {
-                    id: it.id,
-                    name: it.name,
-                    price: priceOf(it),
-                    qty: 1,
-                    resId
-                }
-            });
-            return;
-        }
-        setCart((prev)=>({
-                ...prev,
-                [it.id]: {
-                    id: it.id,
-                    name: it.name,
-                    price: priceOf(it),
-                    qty: (prev[it.id]?.qty || 0) + 1,
-                    resId
-                }
-            }));
-    };
-    const removeItem = (it)=>{
-        setCart((prev)=>{
-            const current = prev[it.id];
-            if (!current) return prev;
-            if (current.qty <= 1) {
-                const { [it.id]: _removed, ...rest } = prev;
-                return rest;
-            }
-            return {
-                ...prev,
-                [it.id]: {
-                    ...current,
-                    qty: current.qty - 1
-                }
-            };
-        });
-    };
-    const cartList = Object.values(cart);
-    const cartCount = cartList.reduce((sum, i)=>sum + i.qty, 0);
-    const cartTotal = cartList.reduce((sum, i)=>sum + i.qty * i.price, 0);
-    const scrollToSection = (idx)=>{
-        setClosed((prev)=>({
-                ...prev,
-                [idx]: false
-            }));
-        document.getElementById(`cat-${idx}`)?.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-    };
-    /* ---------- render states ---------- */ if (loading) return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Page, {
-        children: [
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Skel, {
-                $h: 230,
-                $r: 32
-            }, void 0, false, {
-                fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 714,
-                columnNumber: 9
-            }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Skel, {
-                $h: 70,
-                $r: 24
-            }, void 0, false, {
-                fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 715,
-                columnNumber: 9
-            }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Skel, {
-                $h: 120,
-                $r: 24
-            }, void 0, false, {
-                fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 716,
-                columnNumber: 9
-            }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Skel, {
-                $h: 120,
-                $r: 24
-            }, void 0, false, {
-                fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 717,
-                columnNumber: 9
-            }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Skel, {
-                $h: 120,
-                $r: 24
-            }, void 0, false, {
-                fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 718,
-                columnNumber: 9
-            }, undefined)
-        ]
-    }, void 0, true, {
-        fileName: "src/components/RestaurantMenu.jsx",
-        lineNumber: 713,
-        columnNumber: 7
-    }, undefined);
-    if (error) return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Page, {
-        children: [
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(BackBtn, {
-                onClick: ()=>navigate(-1),
-                children: "\u2190 Back"
-            }, void 0, false, {
-                fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 726,
-                columnNumber: 9
-            }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Msg, {
-                children: [
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
-                        children: [
-                            "\uD83D\uDE15 ",
-                            error
-                        ]
-                    }, void 0, true, {
-                        fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 728,
-                        columnNumber: 11
-                    }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
-                        style: {
-                            marginBottom: 18
-                        },
-                        children: "Check that your dev server was restarted after adding the Vite proxy, then try again."
-                    }, void 0, false, {
-                        fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 729,
-                        columnNumber: 11
-                    }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
-                        onClick: ()=>setReloadKey((k)=>k + 1),
-                        children: "Retry"
-                    }, void 0, false, {
-                        fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 733,
-                        columnNumber: 11
-                    }, undefined)
-                ]
-            }, void 0, true, {
-                fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 727,
-                columnNumber: 9
-            }, undefined)
-        ]
-    }, void 0, true, {
-        fileName: "src/components/RestaurantMenu.jsx",
-        lineNumber: 725,
-        columnNumber: 7
-    }, undefined);
-    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Page, {
-        children: [
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(BackBtn, {
-                onClick: ()=>navigate(-1),
-                children: "\u2190 Back"
-            }, void 0, false, {
-                fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 741,
-                columnNumber: 7
-            }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Hero, {
-                children: [
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Title, {
-                        children: name
-                    }, void 0, false, {
-                        fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 744,
-                        columnNumber: 9
-                    }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Cuisine, {
-                        children: cuisines?.join(", ")
-                    }, void 0, false, {
-                        fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 745,
-                        columnNumber: 9
-                    }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(PillRow, {
-                        children: [
-                            avgRating ? /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Pill, {
-                                $accent: true,
-                                children: [
-                                    "\u2B50 ",
-                                    avgRating,
-                                    totalRatingsString ? ` (${totalRatingsString})` : ""
-                                ]
-                            }, void 0, true, {
-                                fileName: "src/components/RestaurantMenu.jsx",
-                                lineNumber: 749,
-                                columnNumber: 13
-                            }, undefined) : null,
-                            sla?.slaString ? /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Pill, {
-                                children: [
-                                    "\uD83D\uDD52 ",
-                                    sla.slaString
-                                ]
-                            }, void 0, true, {
-                                fileName: "src/components/RestaurantMenu.jsx",
-                                lineNumber: 754,
-                                columnNumber: 29
-                            }, undefined) : null,
-                            costForTwoMessage ? /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Pill, {
-                                children: [
-                                    "\uD83D\uDCB0 ",
-                                    costForTwoMessage
-                                ]
-                            }, void 0, true, {
-                                fileName: "src/components/RestaurantMenu.jsx",
-                                lineNumber: 755,
-                                columnNumber: 32
-                            }, undefined) : null,
-                            areaName ? /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Pill, {
-                                children: [
-                                    "\uD83D\uDCCD ",
-                                    areaName
-                                ]
-                            }, void 0, true, {
-                                fileName: "src/components/RestaurantMenu.jsx",
-                                lineNumber: 756,
-                                columnNumber: 23
-                            }, undefined) : null
-                        ]
-                    }, void 0, true, {
-                        fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 747,
-                        columnNumber: 9
-                    }, undefined)
-                ]
-            }, void 0, true, {
-                fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 743,
-                columnNumber: 7
-            }, undefined),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Toolbar, {
-                children: [
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(ToolRow, {
-                        children: [
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(SearchBox, {
-                                type: "text",
-                                placeholder: "\uD83D\uDD0D Search dishes...",
-                                value: search,
-                                onChange: (e)=>setSearch(e.target.value)
-                            }, void 0, false, {
-                                fileName: "src/components/RestaurantMenu.jsx",
-                                lineNumber: 762,
-                                columnNumber: 11
-                            }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Chip, {
-                                $on: vegOnly,
-                                onClick: ()=>setVegOnly((v)=>!v),
-                                children: "\uD83D\uDFE2 Veg only"
-                            }, void 0, false, {
-                                fileName: "src/components/RestaurantMenu.jsx",
-                                lineNumber: 768,
-                                columnNumber: 11
-                            }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Chip, {
-                                $on: bestOnly,
-                                onClick: ()=>setBestOnly((v)=>!v),
-                                children: "\uD83D\uDD25 Bestsellers"
-                            }, void 0, false, {
-                                fileName: "src/components/RestaurantMenu.jsx",
-                                lineNumber: 771,
-                                columnNumber: 11
-                            }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(SortSelect, {
-                                value: sort,
-                                onChange: (e)=>setSort(e.target.value),
-                                children: [
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("option", {
-                                        value: "default",
-                                        children: "Recommended"
-                                    }, void 0, false, {
-                                        fileName: "src/components/RestaurantMenu.jsx",
-                                        lineNumber: 775,
-                                        columnNumber: 13
-                                    }, undefined),
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("option", {
-                                        value: "low",
-                                        children: "Price: Low to High"
-                                    }, void 0, false, {
-                                        fileName: "src/components/RestaurantMenu.jsx",
-                                        lineNumber: 776,
-                                        columnNumber: 13
-                                    }, undefined),
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("option", {
-                                        value: "high",
-                                        children: "Price: High to Low"
-                                    }, void 0, false, {
-                                        fileName: "src/components/RestaurantMenu.jsx",
-                                        lineNumber: 777,
-                                        columnNumber: 13
-                                    }, undefined)
-                                ]
-                            }, void 0, true, {
-                                fileName: "src/components/RestaurantMenu.jsx",
-                                lineNumber: 774,
-                                columnNumber: 11
-                            }, undefined)
-                        ]
-                    }, void 0, true, {
-                        fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 761,
-                        columnNumber: 9
-                    }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(ChipScroll, {
-                        children: visibleSections.map((sec)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Chip, {
-                                onClick: ()=>scrollToSection(sec.idx),
-                                children: [
-                                    sec.title,
-                                    " (",
-                                    sec.items.length,
-                                    ")"
-                                ]
-                            }, sec.idx, true, {
-                                fileName: "src/components/RestaurantMenu.jsx",
-                                lineNumber: 783,
-                                columnNumber: 13
-                            }, undefined))
-                    }, void 0, false, {
-                        fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 781,
-                        columnNumber: 9
-                    }, undefined)
-                ]
-            }, void 0, true, {
-                fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 760,
-                columnNumber: 7
-            }, undefined),
-            visibleSections.length === 0 && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Msg, {
-                children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
-                    children: "No dishes match your filters \uD83C\uDF7D\uFE0F"
-                }, void 0, false, {
-                    fileName: "src/components/RestaurantMenu.jsx",
-                    lineNumber: 792,
-                    columnNumber: 11
-                }, undefined)
-            }, void 0, false, {
-                fileName: "src/components/RestaurantMenu.jsx",
-                lineNumber: 791,
-                columnNumber: 9
-            }, undefined),
-            visibleSections.map((sec)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Section, {
-                    id: `cat-${sec.idx}`,
-                    children: [
-                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(SectionHead, {
-                            onClick: ()=>setClosed((prev)=>({
-                                        ...prev,
-                                        [sec.idx]: !prev[sec.idx]
-                                    })),
-                            children: [
-                                sec.title,
-                                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("span", {
-                                    children: [
-                                        sec.items.length,
-                                        " items ",
-                                        closed[sec.idx] ? "\u25BE" : "\u25B4"
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "src/components/RestaurantMenu.jsx",
-                                    lineNumber: 804,
-                                    columnNumber: 13
-                                }, undefined)
-                            ]
-                        }, void 0, true, {
-                            fileName: "src/components/RestaurantMenu.jsx",
-                            lineNumber: 798,
-                            columnNumber: 11
-                        }, undefined),
-                        !closed[sec.idx] && sec.items.map((it, i)=>{
-                            const qty = cart[it.id]?.qty || 0;
-                            const base = basePriceOf(it);
-                            const final = priceOf(it);
-                            return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(ItemCard, {
-                                children: [
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(ItemInfo, {
-                                        children: [
-                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                                                children: [
-                                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(VegMark, {
-                                                        $veg: isVeg(it)
-                                                    }, void 0, false, {
-                                                        fileName: "src/components/RestaurantMenu.jsx",
-                                                        lineNumber: 819,
-                                                        columnNumber: 23
-                                                    }, undefined),
-                                                    it.isBestseller ? /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Best, {
-                                                        children: "\uD83D\uDD25 Bestseller"
-                                                    }, void 0, false, {
-                                                        fileName: "src/components/RestaurantMenu.jsx",
-                                                        lineNumber: 820,
-                                                        columnNumber: 42
-                                                    }, undefined) : null
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "src/components/RestaurantMenu.jsx",
-                                                lineNumber: 818,
-                                                columnNumber: 21
-                                            }, undefined),
-                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(ItemName, {
-                                                children: it.name
-                                            }, void 0, false, {
-                                                fileName: "src/components/RestaurantMenu.jsx",
-                                                lineNumber: 823,
-                                                columnNumber: 21
-                                            }, undefined),
-                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Price, {
-                                                children: [
-                                                    rupee(final),
-                                                    base > final ? /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("s", {
-                                                        children: rupee(base)
-                                                    }, void 0, false, {
-                                                        fileName: "src/components/RestaurantMenu.jsx",
-                                                        lineNumber: 827,
-                                                        columnNumber: 39
-                                                    }, undefined) : null
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "src/components/RestaurantMenu.jsx",
-                                                lineNumber: 825,
-                                                columnNumber: 21
-                                            }, undefined),
-                                            it.ratings?.aggregatedRating?.rating ? /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Rate, {
-                                                children: [
-                                                    "\u2B50 ",
-                                                    it.ratings.aggregatedRating.rating
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "src/components/RestaurantMenu.jsx",
-                                                lineNumber: 831,
-                                                columnNumber: 23
-                                            }, undefined) : null,
-                                            it.description ? /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Desc, {
-                                                children: it.description
-                                            }, void 0, false, {
-                                                fileName: "src/components/RestaurantMenu.jsx",
-                                                lineNumber: 834,
-                                                columnNumber: 39
-                                            }, undefined) : null
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "src/components/RestaurantMenu.jsx",
-                                        lineNumber: 817,
-                                        columnNumber: 19
-                                    }, undefined),
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(ImgWrap, {
-                                        children: [
-                                            it.imageId ? /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Dish, {
-                                                src: IMG + it.imageId,
-                                                alt: it.name,
-                                                loading: "lazy"
-                                            }, void 0, false, {
-                                                fileName: "src/components/RestaurantMenu.jsx",
-                                                lineNumber: 839,
-                                                columnNumber: 23
-                                            }, undefined) : /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(NoImg, {
-                                                children: "\uD83C\uDF5B"
-                                            }, void 0, false, {
-                                                fileName: "src/components/RestaurantMenu.jsx",
-                                                lineNumber: 841,
-                                                columnNumber: 23
-                                            }, undefined),
-                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(AddWrap, {
-                                                children: qty === 0 ? /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(AddBtn, {
-                                                    onClick: ()=>addItem(it),
-                                                    children: "ADD"
-                                                }, void 0, false, {
-                                                    fileName: "src/components/RestaurantMenu.jsx",
-                                                    lineNumber: 846,
-                                                    columnNumber: 25
-                                                }, undefined) : /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Stepper, {
-                                                    children: [
-                                                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
-                                                            onClick: ()=>removeItem(it),
-                                                            children: "\u2212"
-                                                        }, void 0, false, {
-                                                            fileName: "src/components/RestaurantMenu.jsx",
-                                                            lineNumber: 849,
-                                                            columnNumber: 27
-                                                        }, undefined),
-                                                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("b", {
-                                                            children: qty
-                                                        }, void 0, false, {
-                                                            fileName: "src/components/RestaurantMenu.jsx",
-                                                            lineNumber: 850,
-                                                            columnNumber: 27
-                                                        }, undefined),
-                                                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
-                                                            onClick: ()=>addItem(it),
-                                                            children: "+"
-                                                        }, void 0, false, {
-                                                            fileName: "src/components/RestaurantMenu.jsx",
-                                                            lineNumber: 851,
-                                                            columnNumber: 27
-                                                        }, undefined)
-                                                    ]
-                                                }, void 0, true, {
-                                                    fileName: "src/components/RestaurantMenu.jsx",
-                                                    lineNumber: 848,
-                                                    columnNumber: 25
-                                                }, undefined)
-                                            }, void 0, false, {
-                                                fileName: "src/components/RestaurantMenu.jsx",
-                                                lineNumber: 844,
-                                                columnNumber: 21
-                                            }, undefined)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "src/components/RestaurantMenu.jsx",
-                                        lineNumber: 837,
-                                        columnNumber: 19
-                                    }, undefined)
-                                ]
-                            }, `${sec.idx}-${it.id}-${i}`, true, {
-                                fileName: "src/components/RestaurantMenu.jsx",
-                                lineNumber: 816,
-                                columnNumber: 17
-                            }, undefined);
-                        })
-                    ]
-                }, sec.idx, true, {
-                    fileName: "src/components/RestaurantMenu.jsx",
-                    lineNumber: 797,
-                    columnNumber: 9
-                }, undefined)),
-            cartCount > 0 && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _jsxDevRuntime.Fragment), {
-                children: [
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                        style: {
-                            textAlign: "center",
-                            marginTop: 10
-                        },
-                        children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(ClearBtn, {
-                            onClick: ()=>setCart({}),
-                            children: "Clear cart"
-                        }, void 0, false, {
-                            fileName: "src/components/RestaurantMenu.jsx",
-                            lineNumber: 865,
-                            columnNumber: 13
-                        }, undefined)
-                    }, void 0, false, {
-                        fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 864,
-                        columnNumber: 11
-                    }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(CartBar, {
-                        to: "/Cart",
-                        children: [
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("span", {
-                                children: [
-                                    "\uD83D\uDED2 ",
-                                    cartCount,
-                                    " ",
-                                    cartCount === 1 ? "item" : "items",
-                                    " \u2022",
-                                    " ",
-                                    rupee(cartTotal)
-                                ]
-                            }, void 0, true, {
-                                fileName: "src/components/RestaurantMenu.jsx",
-                                lineNumber: 869,
-                                columnNumber: 13
-                            }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("span", {
-                                children: "View Cart \u2192"
-                            }, void 0, false, {
-                                fileName: "src/components/RestaurantMenu.jsx",
-                                lineNumber: 873,
-                                columnNumber: 13
-                            }, undefined)
-                        ]
-                    }, void 0, true, {
-                        fileName: "src/components/RestaurantMenu.jsx",
-                        lineNumber: 868,
-                        columnNumber: 11
-                    }, undefined)
-                ]
-            }, void 0, true)
-        ]
-    }, void 0, true, {
-        fileName: "src/components/RestaurantMenu.jsx",
-        lineNumber: 740,
-        columnNumber: 5
-    }, undefined);
-};
-_s(RestaurantMenu, "MEWihPdZPQrxKONHYgBSW99wOfk=", false, function() {
-    return [
-        (0, _reactRouterDom.useParams),
-        (0, _reactRouterDom.useNavigate)
-    ];
-});
-_c33 = RestaurantMenu;
-exports.default = RestaurantMenu;
-var _c, _c1, _c2, _c3, _c4, _c5, _c6, _c7, _c8, _c9, _c10, _c11, _c12, _c13, _c14, _c15, _c16, _c17, _c18, _c19, _c20, _c21, _c22, _c23, _c24, _c25, _c26, _c27, _c28, _c29, _c30, _c31, _c32, _c33;
-$RefreshReg$(_c, "Page");
-$RefreshReg$(_c1, "BackBtn");
-$RefreshReg$(_c2, "Hero");
-$RefreshReg$(_c3, "Title");
-$RefreshReg$(_c4, "Cuisine");
-$RefreshReg$(_c5, "PillRow");
-$RefreshReg$(_c6, "Pill");
-$RefreshReg$(_c7, "Toolbar");
-$RefreshReg$(_c8, "ToolRow");
-$RefreshReg$(_c9, "SearchBox");
-$RefreshReg$(_c10, "Chip");
-$RefreshReg$(_c11, "SortSelect");
-$RefreshReg$(_c12, "ChipScroll");
-$RefreshReg$(_c13, "Section");
-$RefreshReg$(_c14, "SectionHead");
-$RefreshReg$(_c15, "ItemCard");
-$RefreshReg$(_c16, "ItemInfo");
-$RefreshReg$(_c17, "VegMark");
-$RefreshReg$(_c18, "Best");
-$RefreshReg$(_c19, "ItemName");
-$RefreshReg$(_c20, "Price");
-$RefreshReg$(_c21, "Desc");
-$RefreshReg$(_c22, "Rate");
-$RefreshReg$(_c23, "ImgWrap");
-$RefreshReg$(_c24, "Dish");
-$RefreshReg$(_c25, "NoImg");
-$RefreshReg$(_c26, "AddWrap");
-$RefreshReg$(_c27, "AddBtn");
-$RefreshReg$(_c28, "Stepper");
-$RefreshReg$(_c29, "CartBar");
-$RefreshReg$(_c30, "ClearBtn");
-$RefreshReg$(_c31, "Msg");
-$RefreshReg$(_c32, "Skel");
-$RefreshReg$(_c33, "RestaurantMenu");
-
-  $parcel$ReactRefreshHelpers$0cb6.postlude(module);
-} finally {
-  globalThis.$RefreshReg$ = prevRefreshReg;
-  globalThis.$RefreshSig$ = prevRefreshSig;
-}
-},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-router-dom":"61z4w","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","styled-components":"9aFyZ"}],"lU1xT":[function(require,module,exports,__globalThis) {
-var $parcel$ReactRefreshHelpers$cfa1 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
-$parcel$ReactRefreshHelpers$cfa1.init();
-var prevRefreshReg = globalThis.$RefreshReg$;
-var prevRefreshSig = globalThis.$RefreshSig$;
-$parcel$ReactRefreshHelpers$cfa1.prelude(module);
-
-try {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-var _jsxDevRuntime = require("react/jsx-dev-runtime");
-var _styledComponents = require("styled-components");
-var _styledComponentsDefault = parcelHelpers.interopDefault(_styledComponents);
-const FooterContainer = (0, _styledComponentsDefault.default).footer`
-  width: 100%;
-  background: #222;
-  color: white;
-  padding: 25px 15px;
-  text-align: center;
-  margin-top: 40px;
-`;
-_c = FooterContainer;
-const FooterText = (0, _styledComponentsDefault.default).p`
-  font-size: 14px;
-  margin: 0;
-  color: #ddd;
-
-  @media (max-width: 480px) {
-    font-size: 12px;
-  }
-`;
-_c1 = FooterText;
-const Footer = ()=>{
-    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(FooterContainer, {
-        children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(FooterText, {
-            children: "\xa9 2026 Food App. All rights reserved."
-        }, void 0, false, {
-            fileName: "src/components/Footer.jsx",
-            lineNumber: 26,
-            columnNumber: 7
-        }, undefined)
-    }, void 0, false, {
-        fileName: "src/components/Footer.jsx",
-        lineNumber: 25,
-        columnNumber: 5
-    }, undefined);
-};
-_c2 = Footer;
-exports.default = Footer;
-var _c, _c1, _c2;
-$RefreshReg$(_c, "FooterContainer");
-$RefreshReg$(_c1, "FooterText");
-$RefreshReg$(_c2, "Footer");
-
-  $parcel$ReactRefreshHelpers$cfa1.postlude(module);
-} finally {
-  globalThis.$RefreshReg$ = prevRefreshReg;
-  globalThis.$RefreshSig$ = prevRefreshSig;
-}
-},{"react/jsx-dev-runtime":"dVPUn","styled-components":"9aFyZ","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}]},["7wZbQ","2R06K"], "2R06K", "parcelRequire164e", {}, null, null, "http://localhost:1234")
+},{"d75GN":"d75GN"}]},["7wZbQ","2R06K"], "2R06K", "parcelRequire164e", {}, null, null, "http://localhost:1234")
 
 //# sourceMappingURL=Namaste React.0f77c784.js.map

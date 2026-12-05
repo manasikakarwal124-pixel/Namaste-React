@@ -91,5 +91,17 @@ const RestaurantCard = ({ resData }) => {
 
 //higher order componenets
 
-
+export const withVegLabel = (RestaurantCard) => {
+  return (props) => {
+    return (
+      <div className="relative">
+        <label className="absolute bg-black text-white m-2 p-2 font-bold rounded">
+          Pure Veg
+        </label>
+        {/* Pass all props down to the original card */}
+        <RestaurantCard {...props} />
+      </div>
+    );
+  };
+};
 export default RestaurantCard;

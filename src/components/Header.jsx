@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import styled from "styled-components";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import { useCart } from "../utils/CartContext";
 
 const HeaderContainer = styled.header`
   width: 100%;
@@ -79,6 +80,19 @@ const StyledNavLink = styled(NavLink)`
   }
 `;
 
+const CartBadge = styled.span`
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #f08a4b;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+`;
+
 const Status = styled.span`
   display: flex;
   align-items: center;
@@ -101,6 +115,7 @@ const StatusDot = styled.span`
 
 const Header = () => {
   const onlineStatus = useOnlineStatus();
+  const { cartCount } = useCart();
 
   return (
     <HeaderContainer>
@@ -132,7 +147,10 @@ const Header = () => {
             <StyledNavLink to="/grocery">Grocery</StyledNavLink>
           </li>
           <li>
-            <StyledNavLink to="/Cart">Cart</StyledNavLink>
+            <StyledNavLink to="/Cart">
+              🛒 Cart
+              {cartCount > 0 && <CartBadge>{cartCount}</CartBadge>}
+            </StyledNavLink>
           </li>
         </NavItems>
       </Navbar>

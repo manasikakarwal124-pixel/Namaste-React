@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { API_BASE } from "../utils/constants";
 import Shimmer from "./Shimmer";
 import useOnlineStatus from "../utils/useOnlineStatus";
 import {
@@ -37,7 +38,7 @@ import {
 // ================= API AND LOGIC =================
 
 const API_URL =
-  "/swiggy/dapi/restaurants/list/v5?lat=18.5204&lng=73.8567&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING";
+  `${API_BASE}/dapi/restaurants/list/v5?lat=18.5204&lng=73.8567&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING`;
 
 const IMG_URL = "https://media-assets.swiggy.com/swiggy/image/upload/";
 
