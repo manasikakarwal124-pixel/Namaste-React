@@ -24,10 +24,12 @@
   },
   "dependencies": {
     "@chakra-ui/react": "^3.38.0",
+    "@tailwindcss/postcss": "^4.3.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^6.30.6",
-    "styled-components": "^6.7.0"
+    "styled-components": "^6.7.0",
+    "tailwindcss": "^4.3.5"
   },
   "browserslist": [
     "last 2 versions"

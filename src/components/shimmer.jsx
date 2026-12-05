@@ -1,66 +1,51 @@
-
 import styled, { keyframes } from "styled-components";
 
-// Shimmer Animation
 const shimmerAnimation = keyframes`
-  0% {
-    background-position: -1000px 0;
-  }
-
-  100% {
-    background-position: 1000px 0;
-  }
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
 `;
 
-// Common Shimmer Block
 const ShimmerBlock = styled.div`
   background: linear-gradient(
     90deg,
-    #eeeeee 25%,
-    #f5f5f5 50%,
-    #eeeeee 75%
+    rgba(107, 63, 23, 0.08) 25%,
+    rgba(107, 63, 23, 0.18) 50%,
+    rgba(107, 63, 23, 0.08) 75%
   );
-
   background-size: 1000px 100%;
   animation: ${shimmerAnimation} 1.8s infinite linear;
-  border-radius: 8px;
+  border-radius: 10px;
 `;
 
-// Shimmer Card
 const ShimmerCard = styled.div`
-  background: white;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+  background: #e4ebd0;
+  border-radius: 28px;
+  padding: 12px;
+  box-shadow: 0 8px 24px rgba(107, 63, 23, 0.1);
 `;
 
-// Image Placeholder
 const ShimmerImage = styled(ShimmerBlock)`
   width: 100%;
   height: 190px;
-  border-radius: 0;
+  border-radius: 20px;
 `;
 
-// Card Details
 const ShimmerDetails = styled.div`
-  padding: 17px;
+  padding: 16px 6px 6px;
 `;
 
-// Title Placeholder
 const ShimmerTitle = styled(ShimmerBlock)`
   width: 70%;
   height: 20px;
   margin-bottom: 14px;
 `;
 
-// Text Placeholder
 const ShimmerText = styled(ShimmerBlock)`
   width: 100%;
   height: 13px;
   margin-bottom: 15px;
 `;
 
-// Footer Placeholder
 const ShimmerFooter = styled.div`
   display: flex;
   justify-content: space-between;
@@ -70,7 +55,8 @@ const ShimmerFooter = styled.div`
 
 const ShimmerBadge = styled(ShimmerBlock)`
   width: 65px;
-  height: 24px;
+  height: 26px;
+  border-radius: 999px;
 `;
 
 const ShimmerArea = styled(ShimmerBlock)`
@@ -78,11 +64,10 @@ const ShimmerArea = styled(ShimmerBlock)`
   height: 14px;
 `;
 
-// Shimmer Grid
 const ShimmerGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 25px;
+  gap: 28px;
 
   @media (max-width: 850px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -93,18 +78,15 @@ const ShimmerGrid = styled.div`
   }
 `;
 
-// Shimmer Component
 const Shimmer = ({ count = 8 }) => {
   return (
     <ShimmerGrid aria-hidden="true">
       {Array.from({ length: count }).map((_, index) => (
         <ShimmerCard key={index}>
           <ShimmerImage />
-
           <ShimmerDetails>
             <ShimmerTitle />
             <ShimmerText />
-
             <ShimmerFooter>
               <ShimmerBadge />
               <ShimmerArea />

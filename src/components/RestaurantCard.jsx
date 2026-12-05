@@ -88,4 +88,8 @@ const RestaurantCard = ({ resData }) => {
   );
 };
 
+
+//higher order componenets
+
+
 export default RestaurantCard;

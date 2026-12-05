@@ -1,185 +1,83 @@
-/* Reset and Global Styles */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+  --cream: #fbf3e0;
+  --green: #1f4d3a;
+  --sage: #a9bd8b;
+  --sage-light: #e4ebd0;
+  --brown: #6b3f17;
+  --orange: #f08a4b;
+  --tan: #e8cf9a;
+  --ink: #3a2a14;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+html {
+  background: var(--cream);
 }
 
 body {
-  background-color: #f8f9fa;
-  color: #333;
+  min-height: 100vh;
+  color: var(--ink);
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(232, 207, 154, 0.45), transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(169, 189, 139, 0.35), transparent 40%);
+  background-attachment: fixed;
+  overflow-x: hidden;
 }
 
-/* Header Styles */
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #ffffff;
-  padding: 10px 30px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+#root {
+  position: relative;
+  z-index: 1;
 }
 
-.logo {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  object-fit: cover;
+/* organic background shapes */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  animation: morph 18s ease-in-out infinite alternate;
 }
 
-.nav-items > ul {
-  display: flex;
-  list-style-type: none;
-  gap: 30px;
-  font-size: 16px;
-  font-weight: 600;
-  color: #3d4152;
+body::before {
+  width: 560px;
+  height: 560px;
+  top: -220px;
+  right: -180px;
+  background: var(--sage);
+  opacity: 0.55;
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
 }
 
-.nav-items li {
-  cursor: pointer;
-  transition: color 0.2s ease;
+body::after {
+  width: 480px;
+  height: 480px;
+  bottom: -220px;
+  left: -160px;
+  background: var(--tan);
+  opacity: 0.7;
+  border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%;
+  animation-delay: -9s;
 }
 
-.nav-items li:hover {
-  color: #fc8019; /* Swiggy orange accent */
-}
-
-/* Body & Search Styles */
-.body {
-  max-width: 1200px;
-  margin: 20px auto;
-  padding: 0 20px;
-}
-
-.search {
-  font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 20px;
-  color: #282c3f;
-}
-
-/* Restaurant Container Grid */
-.res-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 25px;
-}
-
-/* Restaurant Card Styles */
-.res-card {
-  background-color: #ffffff;
-  padding: 15px;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.res-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-}
-
-.res-card h3 {
-  font-size: 16px;
-  color: #282c3f;
-  margin-top: 5px;
-}
-
-.res-card h4 {
-  font-size: 14px;
-  color: #686b78;
-  font-weight: normal;
-}
-
-/* Footer Styles */
-.footer {
-  text-align: center;
-  padding: 20px;
-  background-color: #ffffff;
-  color: #686b78;
-  border-top: 1px solid #e2e2e2;
-  margin-top: 40px;
-  font-size: 14px;
-}
-
-.shimmer-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 16px 0;
-}
-
-.shimmer-card {
-  width: 250px;
-  padding: 15px;
-  border-radius: 12px;
-  background-color: #f0f0f0;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-}
-
-.shimmer-block {
-  background: linear-gradient(90deg, #e2e2e2 25%, #f5f5f5 50%, #e2e2e2 75%);
-  background-size: 200% 100%;
-  animation: shimmer-wave 1.4s infinite linear;
-  border-radius: 6px;
-}
-
-.shimmer-img {
-  width: 100%;
-  height: 150px;
-  border-radius: 8px;
-  margin-bottom: 12px;
-}
-
-.shimmer-title {
-  height: 18px;
-  width: 75%;
-  margin-bottom: 10px;
-}
-
-.shimmer-text {
-  height: 13px;
-  width: 90%;
-  margin-bottom: 14px;
-}
-
-.shimmer-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 10px;
-}
-
-.shimmer-badge {
-  height: 20px;
-  width: 52px;
-  border-radius: 4px;
-}
-
-.shimmer-area {
-  height: 14px;
-  width: 70px;
-}
-
-@keyframes shimmer-wave {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
+@keyframes morph {
+  to {
+    transform: translate(40px, 30px) rotate(12deg) scale(1.08);
+    border-radius: 40% 60% 50% 50% / 60% 40% 55% 45%;
   }
 }
 
-.user-card{
-padding:10px;
-border:1px solid black;
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb {
+  background: var(--sage);
+  border-radius: 10px;
 }

@@ -1,180 +1,82 @@
+@import "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap";
+:root {
+  --cream: #fbf3e0;
+  --green: #1f4d3a;
+  --sage: #a9bd8b;
+  --sage-light: #e4ebd0;
+  --brown: #6b3f17;
+  --orange: #f08a4b;
+  --tan: #e8cf9a;
+  --ink: #3a2a14;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: Arial, sans-serif;
+  font-family: Poppins, Arial, sans-serif;
+}
+
+html {
+  background: var(--cream);
 }
 
 body {
-  color: #333;
-  background-color: #f8f9fa;
+  min-height: 100vh;
+  color: var(--ink);
+  background-color: var(--cream);
+  background-image: radial-gradient(circle at 15% 20%, #e8cf9a73, #0000 40%), radial-gradient(circle at 85% 70%, #a9bd8b59, #0000 40%);
+  background-attachment: fixed;
+  overflow-x: hidden;
 }
 
-.header {
-  z-index: 100;
-  background-color: #fff;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 30px;
-  display: flex;
-  position: sticky;
-  top: 0;
-  box-shadow: 0 2px 8px #0000000d;
+#root {
+  z-index: 1;
+  position: relative;
 }
 
-.logo {
-  object-fit: cover;
-  border-radius: 50%;
-  width: 80px;
-  height: 80px;
+body:before, body:after {
+  content: "";
+  z-index: 0;
+  pointer-events: none;
+  animation: 18s ease-in-out infinite alternate morph;
+  position: fixed;
 }
 
-.nav-items > ul {
-  color: #3d4152;
-  gap: 30px;
-  font-size: 16px;
-  font-weight: 600;
-  list-style-type: none;
-  display: flex;
+body:before {
+  background: var(--sage);
+  opacity: .55;
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+  width: 560px;
+  height: 560px;
+  top: -220px;
+  right: -180px;
 }
 
-.nav-items li {
-  cursor: pointer;
-  transition: color .2s;
+body:after {
+  background: var(--tan);
+  opacity: .7;
+  border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%;
+  width: 480px;
+  height: 480px;
+  animation-delay: -9s;
+  bottom: -220px;
+  left: -160px;
 }
 
-.nav-items li:hover {
-  color: #fc8019;
-}
-
-.body {
-  max-width: 1200px;
-  margin: 20px auto;
-  padding: 0 20px;
-}
-
-.search {
-  color: #282c3f;
-  margin-bottom: 20px;
-  font-size: 18px;
-  font-weight: bold;
-}
-
-.res-container {
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 25px;
-  display: grid;
-}
-
-.res-card {
-  cursor: pointer;
-  background-color: #fff;
-  border-radius: 12px;
-  flex-direction: column;
-  gap: 6px;
-  padding: 15px;
-  transition: transform .2s, box-shadow .2s;
-  display: flex;
-  box-shadow: 0 4px 10px #00000008;
-}
-
-.res-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px #00000014;
-}
-
-.res-card h3 {
-  color: #282c3f;
-  margin-top: 5px;
-  font-size: 16px;
-}
-
-.res-card h4 {
-  color: #686b78;
-  font-size: 14px;
-  font-weight: normal;
-}
-
-.footer {
-  text-align: center;
-  color: #686b78;
-  background-color: #fff;
-  border-top: 1px solid #e2e2e2;
-  margin-top: 40px;
-  padding: 20px;
-  font-size: 14px;
-}
-
-.shimmer-container {
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 16px 0;
-  display: flex;
-}
-
-.shimmer-card {
-  background-color: #f0f0f0;
-  border-radius: 12px;
-  width: 250px;
-  padding: 15px;
-  box-shadow: 0 4px 10px #00000014;
-}
-
-.shimmer-block {
-  background: linear-gradient(90deg, #e2e2e2 25%, #f5f5f5 50%, #e2e2e2 75%) 0 0 / 200% 100%;
-  border-radius: 6px;
-  animation: 1.4s linear infinite shimmer-wave;
-}
-
-.shimmer-img {
-  border-radius: 8px;
-  width: 100%;
-  height: 150px;
-  margin-bottom: 12px;
-}
-
-.shimmer-title {
-  width: 75%;
-  height: 18px;
-  margin-bottom: 10px;
-}
-
-.shimmer-text {
-  width: 90%;
-  height: 13px;
-  margin-bottom: 14px;
-}
-
-.shimmer-footer {
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 10px;
-  display: flex;
-}
-
-.shimmer-badge {
-  border-radius: 4px;
-  width: 52px;
-  height: 20px;
-}
-
-.shimmer-area {
-  width: 70px;
-  height: 14px;
-}
-
-@keyframes shimmer-wave {
-  0% {
-    background-position: 200% 0;
-  }
-
-  100% {
-    background-position: -200% 0;
+@keyframes morph {
+  to {
+    border-radius: 40% 60% 50% 50% / 60% 40% 55% 45%;
+    transform: translate(40px, 30px) rotate(12deg) scale(1.08);
   }
 }
 
-.user-card {
-  border: 1px solid #000;
-  padding: 10px;
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sage);
+  border-radius: 10px;
 }
 /*# sourceMappingURL=Namaste React.9e4c6fd2.css.map */

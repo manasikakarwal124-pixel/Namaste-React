@@ -1,13 +1,14 @@
-
 import { NavLink } from "react-router-dom";
 import styled from "styled-components";
 import useOnlineStatus from "../utils/useOnlineStatus";
 
-// Main Navbar
 const HeaderContainer = styled.header`
   width: 100%;
-  background: #ffffff;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  background: rgba(251, 243, 224, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(107, 63, 23, 0.12);
+  box-shadow: 0 6px 24px rgba(107, 63, 23, 0.1);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -16,19 +17,17 @@ const HeaderContainer = styled.header`
 const Navbar = styled.nav`
   max-width: 1250px;
   margin: auto;
-  padding: 12px 25px;
-
+  padding: 10px 25px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 
   @media (max-width: 650px) {
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
   }
 `;
 
-// Logo
 const LogoContainer = styled.div`
   display: flex;
   align-items: center;
@@ -38,56 +37,66 @@ const Logo = styled.img`
   width: 75px;
   height: 65px;
   object-fit: contain;
-  border-radius: 12px;
+  border-radius: 16px;
   cursor: pointer;
+  transition: transform 0.4s ease;
+
+  &:hover {
+    transform: rotate(-6deg) scale(1.08);
+  }
 `;
 
-// Navigation
 const NavItems = styled.ul`
   display: flex;
   align-items: center;
-  gap: 35px;
+  gap: 10px;
   list-style: none;
 
   @media (max-width: 650px) {
-    gap: 15px;
     flex-wrap: wrap;
     justify-content: center;
   }
 `;
 
 const StyledNavLink = styled(NavLink)`
+  display: inline-block;
   text-decoration: none;
-  color: #3d4152;
-  font-size: 16px;
+  color: #1f4d3a;
+  font-size: 15px;
   font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
   transition: all 0.3s ease;
 
   &:hover {
-    color: #fc8019;
+    background: #e4ebd0;
   }
 
   &.active {
-    color: #fc8019;
+    color: #fbf3e0;
+    background: #1f4d3a;
+    box-shadow: 0 6px 14px rgba(31, 77, 58, 0.35);
   }
 `;
 
-// Online Status
 const Status = styled.span`
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  color: #3d4152;
+  color: #1f4d3a;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #e4ebd0;
 `;
 
 const StatusDot = styled.span`
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background-color: ${(props) =>
-    props.$online ? "#16a34a" : "#dc2626"};
+  background-color: ${(props) => (props.$online ? "#2e9e5b" : "#dc2626")};
+  box-shadow: 0 0 8px ${(props) => (props.$online ? "#2e9e5b" : "#dc2626")};
 `;
 
 const Header = () => {
@@ -110,35 +119,20 @@ const Header = () => {
               {onlineStatus ? "Online" : "Offline"}
             </Status>
           </li>
-
           <li>
-            <StyledNavLink to="/" end>
-              Home
-            </StyledNavLink>
+            <StyledNavLink to="/" end>Home</StyledNavLink>
           </li>
-
           <li>
-            <StyledNavLink to="/About">
-              About Us
-            </StyledNavLink>
+            <StyledNavLink to="/About">About Us</StyledNavLink>
           </li>
-
           <li>
-            <StyledNavLink to="/contact">
-              Contact Us
-            </StyledNavLink>
+            <StyledNavLink to="/contact">Contact Us</StyledNavLink>
           </li>
-
           <li>
-            <StyledNavLink to="/grocery">
-              Grocery
-            </StyledNavLink>
+            <StyledNavLink to="/grocery">Grocery</StyledNavLink>
           </li>
-
           <li>
-            <StyledNavLink to="/Cart">
-              Cart
-            </StyledNavLink>
+            <StyledNavLink to="/Cart">Cart</StyledNavLink>
           </li>
         </NavItems>
       </Navbar>
