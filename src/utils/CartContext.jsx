@@ -3,9 +3,25 @@ import { createContext, useContext, useEffect, useState } from "react";
 const CartContext = createContext(null);
 const KEY = "foodvilla_cart";
 
+// Read + validate saved cart (a corrupted value must never crash the app)
 const load = () => {
   try {
-    return JSON.parse(localStorage.getItem(KEY)) || {};
+    const raw = JSON.parse(localStorage.getItem(KEY));
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+
+    const clean = {};
+    Object.entries(raw).forEach(([id, it]) => {
+      if (
+        it &&
+        typeof it.name === "string" &&
+        Number.isFinite(it.price) &&
+        Number.isInteger(it.qty) &&
+        it.qty > 0
+      ) {
+        clean[id] = it;
+      }
+    });
+    return clean;
   } catch {
     return {};
   }

@@ -734,8 +734,11 @@ var _header = require("./components/Header");
 var _headerDefault = parcelHelpers.interopDefault(_header);
 var _body = require("./components/Body");
 var _bodyDefault = parcelHelpers.interopDefault(_body);
+var _errorPage = require("./components/ErrorPage");
+var _errorPageDefault = parcelHelpers.interopDefault(_errorPage);
 var _cartContext = require("./utils/CartContext");
 // keep your own CSS import line here, e.g. import "../index.css";
+// Route-level code splitting: each page is its own JS file, downloaded on demand
 const Grocery = /*#__PURE__*/ (0, _react.lazy)(()=>require("b9adce3e16aaa7b2"));
 _c = Grocery;
 const Cart = /*#__PURE__*/ (0, _react.lazy)(()=>require("591efcde6b5a188f"));
@@ -767,12 +770,12 @@ _c5 = Loader;
 const PageLoader = ()=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Loader, {
         children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {}, void 0, false, {
             fileName: "src/app.js",
-            lineNumber: 39,
+            lineNumber: 41,
             columnNumber: 5
         }, undefined)
     }, void 0, false, {
         fileName: "src/app.js",
-        lineNumber: 38,
+        lineNumber: 40,
         columnNumber: 3
     }, undefined);
 _c6 = PageLoader;
@@ -780,29 +783,29 @@ const AppLayout = ()=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _cartContext.
         children: [
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _headerDefault.default), {}, void 0, false, {
                 fileName: "src/app.js",
-                lineNumber: 45,
+                lineNumber: 47,
                 columnNumber: 5
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _react.Suspense), {
                 fallback: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(PageLoader, {}, void 0, false, {
                     fileName: "src/app.js",
-                    lineNumber: 46,
+                    lineNumber: 48,
                     columnNumber: 25
                 }, void 0),
                 children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.Outlet), {}, void 0, false, {
                     fileName: "src/app.js",
-                    lineNumber: 47,
+                    lineNumber: 49,
                     columnNumber: 7
                 }, undefined)
             }, void 0, false, {
                 fileName: "src/app.js",
-                lineNumber: 46,
+                lineNumber: 48,
                 columnNumber: 5
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/app.js",
-        lineNumber: 44,
+        lineNumber: 46,
         columnNumber: 3
     }, undefined);
 _c7 = AppLayout;
@@ -811,68 +814,92 @@ const appRouter = (0, _reactRouterDom.createBrowserRouter)([
         path: "/",
         element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(AppLayout, {}, void 0, false, {
             fileName: "src/app.js",
-            lineNumber: 55,
+            lineNumber: 57,
             columnNumber: 14
         }, undefined),
         children: [
             {
-                path: "/",
-                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyDefault.default), {}, void 0, false, {
-                    fileName: "src/app.js",
-                    lineNumber: 57,
-                    columnNumber: 29
-                }, undefined)
-            },
-            {
-                path: "/about",
-                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(About, {}, void 0, false, {
-                    fileName: "src/app.js",
-                    lineNumber: 58,
-                    columnNumber: 34
-                }, undefined)
-            },
-            {
-                path: "/contact",
-                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Contact, {}, void 0, false, {
-                    fileName: "src/app.js",
-                    lineNumber: 59,
-                    columnNumber: 36
-                }, undefined)
-            },
-            {
-                path: "/grocery",
-                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Grocery, {}, void 0, false, {
-                    fileName: "src/app.js",
-                    lineNumber: 60,
-                    columnNumber: 36
-                }, undefined)
-            },
-            {
-                path: "/cart",
-                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Cart, {}, void 0, false, {
-                    fileName: "src/app.js",
-                    lineNumber: 61,
-                    columnNumber: 33
-                }, undefined)
-            },
-            {
-                path: "/restaurants/:resId",
-                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(RestaurantMenu, {}, void 0, false, {
+                // pathless route: any crash inside a page shows <ErrorPage />
+                // while the Header stays on screen
+                errorElement: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _errorPageDefault.default), {}, void 0, false, {
                     fileName: "src/app.js",
                     lineNumber: 62,
-                    columnNumber: 47
-                }, undefined)
+                    columnNumber: 23
+                }, undefined),
+                children: [
+                    {
+                        path: "/",
+                        element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyDefault.default), {}, void 0, false, {
+                            fileName: "src/app.js",
+                            lineNumber: 64,
+                            columnNumber: 33
+                        }, undefined)
+                    },
+                    {
+                        path: "/about",
+                        element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(About, {}, void 0, false, {
+                            fileName: "src/app.js",
+                            lineNumber: 65,
+                            columnNumber: 38
+                        }, undefined)
+                    },
+                    {
+                        path: "/contact",
+                        element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Contact, {}, void 0, false, {
+                            fileName: "src/app.js",
+                            lineNumber: 66,
+                            columnNumber: 40
+                        }, undefined)
+                    },
+                    {
+                        path: "/grocery",
+                        element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Grocery, {}, void 0, false, {
+                            fileName: "src/app.js",
+                            lineNumber: 67,
+                            columnNumber: 40
+                        }, undefined)
+                    },
+                    {
+                        path: "/cart",
+                        element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Cart, {}, void 0, false, {
+                            fileName: "src/app.js",
+                            lineNumber: 68,
+                            columnNumber: 37
+                        }, undefined)
+                    },
+                    {
+                        path: "/restaurants/:resId",
+                        element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(RestaurantMenu, {}, void 0, false, {
+                            fileName: "src/app.js",
+                            lineNumber: 69,
+                            columnNumber: 51
+                        }, undefined)
+                    },
+                    {
+                        path: "*",
+                        element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _errorPageDefault.default), {
+                            notFound: true
+                        }, void 0, false, {
+                            fileName: "src/app.js",
+                            lineNumber: 70,
+                            columnNumber: 33
+                        }, undefined)
+                    }
+                ]
             }
         ]
     }
 ]);
 const root = (0, _clientDefault.default).createRoot(document.getElementById("root"));
 root.render(/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.RouterProvider), {
-    router: appRouter
+    router: appRouter,
+    future: {
+        v7_startTransition: true
+    }
 }, void 0, false, {
     fileName: "src/app.js",
-    lineNumber: 68,
-    columnNumber: 13
+    lineNumber: 79,
+    columnNumber: 3
 }, undefined));
 var _c, _c1, _c2, _c3, _c4, _c5, _c6, _c7;
 $RefreshReg$(_c, "Grocery");
@@ -889,7 +916,7 @@ $RefreshReg$(_c7, "AppLayout");
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-dom/client":"hrvwu","react-router-dom":"61z4w","styled-components":"9aFyZ","./components/Header":"8BCUx","./components/Body":"c4zl2","./utils/CartContext":"6breL","b9adce3e16aaa7b2":"5WtCZ","591efcde6b5a188f":"2N2Tw","3c9e0ae7f77c52f4":"jSH5J","fda898b62b95e223":"cWTLi","7ed35e477eee33f1":"fQ7v0","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"dVPUn":[function(require,module,exports,__globalThis) {
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-dom/client":"hrvwu","react-router-dom":"61z4w","styled-components":"9aFyZ","./components/Header":"8BCUx","./components/Body":"c4zl2","./utils/CartContext":"6breL","b9adce3e16aaa7b2":"5WtCZ","591efcde6b5a188f":"2N2Tw","3c9e0ae7f77c52f4":"jSH5J","fda898b62b95e223":"cWTLi","7ed35e477eee33f1":"fQ7v0","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","./components/ErrorPage":"jSkPg"}],"dVPUn":[function(require,module,exports,__globalThis) {
 'use strict';
 module.exports = require("ee51401569654d91");
 
@@ -31065,9 +31092,16 @@ var _react = require("react");
 var _s = $RefreshSig$(), _s1 = $RefreshSig$();
 const CartContext = /*#__PURE__*/ (0, _react.createContext)(null);
 const KEY = "foodvilla_cart";
+// Read + validate saved cart (a corrupted value must never crash the app)
 const load = ()=>{
     try {
-        return JSON.parse(localStorage.getItem(KEY)) || {};
+        const raw = JSON.parse(localStorage.getItem(KEY));
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+        const clean = {};
+        Object.entries(raw).forEach(([id, it])=>{
+            if (it && typeof it.name === "string" && Number.isFinite(it.price) && Number.isInteger(it.qty) && it.qty > 0) clean[id] = it;
+        });
+        return clean;
     } catch  {
         return {};
     }
@@ -31143,7 +31177,7 @@ const CartProvider = ({ children })=>{
         children: children
     }, void 0, false, {
         fileName: "src/utils/CartContext.jsx",
-        lineNumber: 70,
+        lineNumber: 86,
         columnNumber: 5
     }, undefined);
 };
@@ -32216,6 +32250,138 @@ module.exports = import("./About.81d5d48f.js").then(()=>module.bundle.root('aOGf
 },{"aOGfJ":"aOGfJ"}],"fQ7v0":[function(require,module,exports,__globalThis) {
 module.exports = import("./Contact.559d9a48.js").then(()=>module.bundle.root('d75GN'));
 
-},{"d75GN":"d75GN"}]},["7wZbQ","2R06K"], "2R06K", "parcelRequire164e", {}, null, null, "http://localhost:1234")
+},{"d75GN":"d75GN"}],"jSkPg":[function(require,module,exports,__globalThis) {
+var $parcel$ReactRefreshHelpers$c19c = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
+$parcel$ReactRefreshHelpers$c19c.init();
+var prevRefreshReg = globalThis.$RefreshReg$;
+var prevRefreshSig = globalThis.$RefreshSig$;
+$parcel$ReactRefreshHelpers$c19c.prelude(module);
+
+try {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _jsxDevRuntime = require("react/jsx-dev-runtime");
+var _reactRouterDom = require("react-router-dom");
+var _styledComponents = require("styled-components");
+var _styledComponentsDefault = parcelHelpers.interopDefault(_styledComponents);
+var _s = $RefreshSig$();
+const Wrap = (0, _styledComponentsDefault.default).div`
+  max-width: 560px;
+  margin: 60px auto;
+  padding: 50px 28px;
+  text-align: center;
+  background: #fffaf0;
+  border: 1px solid #e4ebd0;
+  border-radius: 32px;
+  box-shadow: 0 14px 34px rgba(107, 63, 23, 0.14);
+
+  .emoji {
+    font-size: 70px;
+  }
+
+  h1 {
+    font-family: "Playfair Display", serif;
+    color: #1f4d3a;
+    font-size: 34px;
+    margin: 10px 0;
+  }
+
+  p {
+    color: #5a4630;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  a,
+  button {
+    display: inline-block;
+    margin: 5px;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 999px;
+    background: #6b3f17;
+    color: #fbf3e0;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  a:hover,
+  button:hover {
+    background: #f08a4b;
+  }
+`;
+_c = Wrap;
+const ErrorPage = ({ notFound = false })=>{
+    _s();
+    const error = (0, _reactRouterDom.useRouteError)();
+    const is404 = notFound || (0, _reactRouterDom.isRouteErrorResponse)(error) && error.status === 404;
+    if (error) console.error("Route error:", error);
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Wrap, {
+        children: [
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                className: "emoji",
+                children: is404 ? "\uD83C\uDF7D\uFE0F" : "\uD83D\uDE35"
+            }, void 0, false, {
+                fileName: "src/components/ErrorPage.jsx",
+                lineNumber: 63,
+                columnNumber: 7
+            }, undefined),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h1", {
+                children: is404 ? "Page not found" : "Something went wrong"
+            }, void 0, false, {
+                fileName: "src/components/ErrorPage.jsx",
+                lineNumber: 64,
+                columnNumber: 7
+            }, undefined),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
+                children: is404 ? "The page you are looking for doesn't exist or was moved." : "Don't worry, your cart is safe. Please try again."
+            }, void 0, false, {
+                fileName: "src/components/ErrorPage.jsx",
+                lineNumber: 65,
+                columnNumber: 7
+            }, undefined),
+            !is404 && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                onClick: ()=>window.location.reload(),
+                children: "Try again"
+            }, void 0, false, {
+                fileName: "src/components/ErrorPage.jsx",
+                lineNumber: 71,
+                columnNumber: 9
+            }, undefined),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.Link), {
+                to: "/",
+                children: "Back to home"
+            }, void 0, false, {
+                fileName: "src/components/ErrorPage.jsx",
+                lineNumber: 73,
+                columnNumber: 7
+            }, undefined)
+        ]
+    }, void 0, true, {
+        fileName: "src/components/ErrorPage.jsx",
+        lineNumber: 62,
+        columnNumber: 5
+    }, undefined);
+};
+_s(ErrorPage, "oAgjgbJzsRXlB89+MoVumxMQqKM=", false, function() {
+    return [
+        (0, _reactRouterDom.useRouteError)
+    ];
+});
+_c1 = ErrorPage;
+exports.default = ErrorPage;
+var _c, _c1;
+$RefreshReg$(_c, "Wrap");
+$RefreshReg$(_c1, "ErrorPage");
+
+  $parcel$ReactRefreshHelpers$c19c.postlude(module);
+} finally {
+  globalThis.$RefreshReg$ = prevRefreshReg;
+  globalThis.$RefreshSig$ = prevRefreshSig;
+}
+},{"react/jsx-dev-runtime":"dVPUn","react-router-dom":"61z4w","styled-components":"9aFyZ","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}]},["7wZbQ","2R06K"], "2R06K", "parcelRequire164e", {}, null, null, "http://localhost:1234")
 
 //# sourceMappingURL=Namaste React.0f77c784.js.map

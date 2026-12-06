@@ -9,5 +9,9 @@
       "Referer": "https://www.swiggy.com/",
       "Origin": "https://www.swiggy.com"
     }
+  },
+  "/api": {
+    "target": "http://localhost:3001",
+    "changeOrigin": true
   }
 }

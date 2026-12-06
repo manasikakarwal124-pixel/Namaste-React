@@ -2,8 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import styled, { keyframes } from "styled-components";
 import { useCart } from "../utils/CartContext";
+import { loadRazorpay } from "../utils/loadRazorpay";
 
 const rupee = (n) => `₹${Number.isInteger(n) ? n : n.toFixed(2)}`;
+
+/* ================= STYLES ================= */
 
 const fadeUp = keyframes`
   from { opacity: 0; transform: translateY(22px); }
@@ -136,6 +139,57 @@ const Del = styled.button`
   }
 `;
 
+const FormCard = styled.div`
+  background: #fffaf0;
+  border: 1px solid #e4ebd0;
+  border-radius: 24px;
+  padding: 22px;
+  margin: 22px 0 14px;
+  box-shadow: 0 6px 18px rgba(107, 63, 23, 0.08);
+
+  h3 {
+    font-family: "Playfair Display", serif;
+    color: #1f4d3a;
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+`;
+
+const Field = styled.div`
+  margin-bottom: 14px;
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1f4d3a;
+    margin-bottom: 6px;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    border: 2px solid ${(p) => (p.$err ? "#b42318" : "#a9bd8b")};
+    background: #fff;
+    color: #3a2a14;
+    font-size: 14px;
+    outline: none;
+    resize: vertical;
+  }
+
+  input:focus,
+  textarea:focus {
+    border-color: #f08a4b;
+  }
+
+  small {
+    color: #b42318;
+    font-size: 12px;
+  }
+`;
+
 const Bill = styled.aside`
   position: sticky;
   top: 100px;
@@ -202,9 +256,14 @@ const Btn = styled.button`
   cursor: pointer;
   transition: 0.3s;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background: #f08a4b;
     transform: translateY(-2px);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
   }
 `;
 
@@ -212,6 +271,24 @@ const Note = styled.p`
   font-size: 12px;
   margin-bottom: 8px;
   color: ${(p) => (p.$ok ? "#2e9e5b" : "#b42318")};
+`;
+
+const PayError = styled.div`
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fde8e6;
+  color: #b42318;
+  font-size: 13px;
+  font-weight: 500;
+`;
+
+const Secure = styled.p`
+  margin-top: 14px;
+  text-align: center;
+  font-size: 12px;
+  color: #5a4630;
+  line-height: 1.5;
 `;
 
 const Center = styled.div`
@@ -236,6 +313,7 @@ const Center = styled.div`
   p {
     color: #5a4630;
     margin-bottom: 20px;
+    line-height: 1.7;
   }
 
   a {
@@ -255,6 +333,8 @@ const Center = styled.div`
   }
 `;
 
+/* ================= COMPONENT ================= */
+
 const Cart = () => {
   const { cart, addItem, removeItem, deleteItem, clearCart, cartCount, cartTotal } =
     useCart();
@@ -262,6 +342,12 @@ const Cart = () => {
   const [code, setCode] = useState("");
   const [couponOn, setCouponOn] = useState(false);
   const [couponMsg, setCouponMsg] = useState({ ok: false, text: "" });
+
+  const [form, setForm] = useState({ name: "", phone: "", address: "" });
+  const [errors, setErrors] = useState({});
+
+  const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState("");
   const [order, setOrder] = useState(null);
 
   const items = Object.values(cart);
@@ -273,6 +359,11 @@ const Cart = () => {
   const discount = couponOn ? Math.min(Math.round(itemTotal * 0.1), 100) : 0;
   const grand = itemTotal + delivery + taxes - discount;
 
+  const setField = (key) => (e) => {
+    setForm((f) => ({ ...f, [key]: e.target.value }));
+    setErrors((er) => ({ ...er, [key]: "" }));
+  };
+
   const applyCoupon = () => {
     if (code.trim().toUpperCase() === "FOODVILLA10") {
       setCouponOn(true);
@@ -283,29 +374,129 @@ const Cart = () => {
     }
   };
 
-  const placeOrder = () => {
-    setOrder({
-      id: "FV" + Date.now().toString().slice(-6),
-      total: grand,
-      count: cartCount,
-      eta: isGrocery ? "10–15 mins" : "30–40 mins",
-    });
-    clearCart();
-    setCouponOn(false);
-    setCode("");
-    setCouponMsg({ ok: false, text: "" });
+  const validate = () => {
+    const er = {};
+    if (form.name.trim().length < 2) er.name = "Enter your full name";
+    if (!/^[6-9]\d{9}$/.test(form.phone.trim()))
+      er.phone = "Enter a valid 10-digit mobile number";
+    if (form.address.trim().length < 10)
+      er.address = "Enter your full delivery address";
+    setErrors(er);
+    return Object.keys(er).length === 0;
   };
 
+  const pay = async () => {
+    if (paying || !validate()) return;
+
+    setPaying(true);
+    setPayError("");
+
+    // snapshot, because the cart is cleared after a successful payment
+    const snapshot = {
+      count: cartCount,
+      total: grand,
+      name: form.name.trim(),
+      address: form.address.trim(),
+      eta: isGrocery ? "10–15 mins" : "30–40 mins",
+    };
+
+    try {
+      // 1. load Razorpay's checkout script
+      const loaded = await loadRazorpay();
+      if (!loaded) {
+        throw new Error("Couldn't load the payment window. Check your internet and try again.");
+      }
+
+      // 2. ask OUR server to create the order
+      const res = await fetch("/api/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: grand }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.orderId) {
+        throw new Error(data.error || "Could not start the payment. Please try again.");
+      }
+
+      // 3. open the payment popup
+      const rzp = new window.Razorpay({
+        key: data.keyId,
+        amount: data.amount,
+        currency: data.currency,
+        order_id: data.orderId,
+        name: "FoodVilla",
+        description: `${snapshot.count} item(s)`,
+        prefill: { name: snapshot.name, contact: form.phone.trim() },
+        theme: { color: "#1f4d3a" },
+        modal: { ondismiss: () => setPaying(false) },
+
+        // 4. payment done in the popup -> verify it on OUR server
+        handler: async (response) => {
+          try {
+            const v = await fetch("/api/verify-payment", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(response),
+            });
+            const vd = await v.json().catch(() => ({}));
+
+            if (!v.ok || !vd.verified) {
+              throw new Error(
+                "We couldn't verify your payment. If money was deducted, it will be refunded automatically."
+              );
+            }
+
+            setOrder({
+              ...snapshot,
+              orderId: data.orderId,
+              paymentId: response.razorpay_payment_id,
+            });
+            clearCart();
+            setCouponOn(false);
+            setCode("");
+            setCouponMsg({ ok: false, text: "" });
+          } catch (err) {
+            setPayError(err.message);
+          } finally {
+            setPaying(false);
+          }
+        },
+      });
+
+      rzp.on("payment.failed", (r) => {
+        setPayError(
+          (r && r.error && r.error.description) ||
+            "Payment failed. Please try again."
+        );
+        setPaying(false);
+      });
+
+      rzp.open();
+    } catch (err) {
+      console.error("Payment error:", err);
+      setPayError(err.message || "Something went wrong. Please try again.");
+      setPaying(false);
+    }
+  };
+
+  /* ---------- success ---------- */
   if (order) {
     return (
       <Page>
         <Center>
           <div className="big">🎉</div>
-          <h2>Order placed!</h2>
+          <h2>Payment successful!</h2>
           <p>
-            Order <b>#{order.id}</b> • {order.count} items • {rupee(order.total)}
+            Thank you, <b>{order.name}</b>.<br />
+            {order.count} items • {rupee(order.total)} paid
             <br />
-            Arriving in about {order.eta}.
+            Arriving in about <b>{order.eta}</b> at:
+            <br />
+            {order.address}
+            <br />
+            <small>
+              Order: {order.orderId} • Payment: {order.paymentId}
+            </small>
           </p>
           <Link to="/">Order more food</Link>
           <Link to="/grocery">Shop groceries</Link>
@@ -314,6 +505,7 @@ const Cart = () => {
     );
   }
 
+  /* ---------- empty ---------- */
   if (items.length === 0) {
     return (
       <Page>
@@ -328,6 +520,7 @@ const Cart = () => {
     );
   }
 
+  /* ---------- cart ---------- */
   return (
     <Page>
       <Heading>Your Cart</Heading>
@@ -345,7 +538,10 @@ const Cart = () => {
 
               <Info>
                 <h4>{it.name}</h4>
-                <p>{it.unit ? `${it.unit} • ` : ""}{rupee(it.price)} each</p>
+                <p>
+                  {it.unit ? `${it.unit} • ` : ""}
+                  {rupee(it.price)} each
+                </p>
                 <b>{rupee(it.price * it.qty)}</b>
               </Info>
 
@@ -361,7 +557,46 @@ const Cart = () => {
             </Item>
           ))}
 
-          <Btn onClick={clearCart}>Clear cart</Btn>
+          <Btn onClick={clearCart} disabled={paying}>
+            Clear cart
+          </Btn>
+
+          <FormCard>
+            <h3>Delivery details</h3>
+
+            <Field $err={!!errors.name}>
+              <label>Full name</label>
+              <input
+                value={form.name}
+                onChange={setField("name")}
+                placeholder="e.g. Mansi Kakarwal"
+              />
+              {errors.name && <small>{errors.name}</small>}
+            </Field>
+
+            <Field $err={!!errors.phone}>
+              <label>Mobile number</label>
+              <input
+                value={form.phone}
+                onChange={setField("phone")}
+                placeholder="10-digit number"
+                inputMode="numeric"
+                maxLength={10}
+              />
+              {errors.phone && <small>{errors.phone}</small>}
+            </Field>
+
+            <Field $err={!!errors.address}>
+              <label>Delivery address</label>
+              <textarea
+                rows={3}
+                value={form.address}
+                onChange={setField("address")}
+                placeholder="House no, street, area, city, pincode"
+              />
+              {errors.address && <small>{errors.address}</small>}
+            </Field>
+          </FormCard>
         </div>
 
         <Bill>
@@ -395,14 +630,25 @@ const Cart = () => {
               placeholder="Coupon (try FOODVILLA10)"
               value={code}
               onChange={(e) => setCode(e.target.value)}
+              disabled={paying}
             />
-            <Btn onClick={applyCoupon}>Apply</Btn>
+            <Btn onClick={applyCoupon} disabled={paying}>
+              Apply
+            </Btn>
           </CouponRow>
           {couponMsg.text && <Note $ok={couponMsg.ok}>{couponMsg.text}</Note>}
 
-          <Btn $main onClick={placeOrder}>
-            Place Order • {rupee(grand)}
+          <Btn $main onClick={pay} disabled={paying}>
+            {paying ? "Processing..." : `Pay ${rupee(grand)} securely`}
           </Btn>
+
+          {payError && <PayError>{payError}</PayError>}
+
+          <Secure>
+            🔒 Payments are processed by Razorpay.
+            <br />
+            Test mode: use UPI ID <b>success@razorpay</b>. No real money is charged.
+          </Secure>
         </Bill>
       </Layout>
     </Page>

@@ -14,10 +14,11 @@
   "license": "ISC",
   "author": "\"Mansi Kakarwal\"",
   "type": "commonjs",
-  "scripts": {
+   "scripts": {
     "start": "parcel index.html",
     "build": "parcel build index.html",
-    "test": "jest"
+    "test": "jest",
+    "api": "node server/dev-api.js"
   },
   "devDependencies": {
     "parcel": "^2.16.4"
