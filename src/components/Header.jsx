@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 import styled from "styled-components";
 import useOnlineStatus from "../utils/useOnlineStatus";
 import { useCart } from "../utils/CartContext";
-
+import ThemeToggle from "./ThemeToggle";
 const HeaderContainer = styled.header`
   width: 100%;
   background: rgba(251, 243, 224, 0.85);
@@ -152,6 +152,9 @@ const Header = () => {
               {cartCount > 0 && <CartBadge>{cartCount}</CartBadge>}
             </StyledNavLink>
           </li>
+          <li>
+  <ThemeToggle />
+</li>
         </NavItems>
       </Navbar>
     </HeaderContainer>

@@ -7,7 +7,7 @@ import Header from "./components/Header";
 import Body from "./components/Body";
 import ErrorPage from "./components/ErrorPage";
 import { CartProvider } from "./utils/CartContext";
-
+import ThemeToggle from "./components/ThemeToggle";
 // keep your own CSS import line here, e.g. import "../index.css";
 
 // Route-level code splitting: each page is its own JS file, downloaded on demand

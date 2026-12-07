@@ -737,6 +737,8 @@ var _bodyDefault = parcelHelpers.interopDefault(_body);
 var _errorPage = require("./components/ErrorPage");
 var _errorPageDefault = parcelHelpers.interopDefault(_errorPage);
 var _cartContext = require("./utils/CartContext");
+var _themeToggle = require("./components/ThemeToggle");
+var _themeToggleDefault = parcelHelpers.interopDefault(_themeToggle);
 // keep your own CSS import line here, e.g. import "../index.css";
 // Route-level code splitting: each page is its own JS file, downloaded on demand
 const Grocery = /*#__PURE__*/ (0, _react.lazy)(()=>require("b9adce3e16aaa7b2"));
@@ -916,7 +918,7 @@ $RefreshReg$(_c7, "AppLayout");
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-dom/client":"hrvwu","react-router-dom":"61z4w","styled-components":"9aFyZ","./components/Header":"8BCUx","./components/Body":"c4zl2","./utils/CartContext":"6breL","b9adce3e16aaa7b2":"5WtCZ","591efcde6b5a188f":"2N2Tw","3c9e0ae7f77c52f4":"jSH5J","fda898b62b95e223":"cWTLi","7ed35e477eee33f1":"fQ7v0","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","./components/ErrorPage":"jSkPg"}],"dVPUn":[function(require,module,exports,__globalThis) {
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-dom/client":"hrvwu","react-router-dom":"61z4w","styled-components":"9aFyZ","./components/Header":"8BCUx","./components/Body":"c4zl2","./utils/CartContext":"6breL","b9adce3e16aaa7b2":"5WtCZ","591efcde6b5a188f":"2N2Tw","3c9e0ae7f77c52f4":"jSH5J","fda898b62b95e223":"cWTLi","7ed35e477eee33f1":"fQ7v0","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","./components/ErrorPage":"jSkPg","./components/ThemeToggle":"ijQDK"}],"dVPUn":[function(require,module,exports,__globalThis) {
 'use strict';
 module.exports = require("ee51401569654d91");
 
@@ -28485,6 +28487,8 @@ var _styledComponentsDefault = parcelHelpers.interopDefault(_styledComponents);
 var _useOnlineStatus = require("../utils/useOnlineStatus");
 var _useOnlineStatusDefault = parcelHelpers.interopDefault(_useOnlineStatus);
 var _cartContext = require("../utils/CartContext");
+var _themeToggle = require("./ThemeToggle");
+var _themeToggleDefault = parcelHelpers.interopDefault(_themeToggle);
 var _s = $RefreshSig$();
 const HeaderContainer = (0, _styledComponentsDefault.default).header`
   width: 100%;
@@ -28720,6 +28724,17 @@ const Header = ()=>{
                             fileName: "src/components/Header.jsx",
                             lineNumber: 149,
                             columnNumber: 11
+                        }, undefined),
+                        /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                            children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _themeToggleDefault.default), {}, void 0, false, {
+                                fileName: "src/components/Header.jsx",
+                                lineNumber: 156,
+                                columnNumber: 3
+                            }, undefined)
+                        }, void 0, false, {
+                            fileName: "src/components/Header.jsx",
+                            lineNumber: 155,
+                            columnNumber: 11
                         }, undefined)
                     ]
                 }, void 0, true, {
@@ -28764,7 +28779,7 @@ $RefreshReg$(_c9, "Header");
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","react-router-dom":"61z4w","styled-components":"9aFyZ","../utils/useOnlineStatus":"gQStc","../utils/CartContext":"6breL","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"gQStc":[function(require,module,exports,__globalThis) {
+},{"react/jsx-dev-runtime":"dVPUn","react-router-dom":"61z4w","styled-components":"9aFyZ","../utils/useOnlineStatus":"gQStc","../utils/CartContext":"6breL","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","./ThemeToggle":"ijQDK"}],"gQStc":[function(require,module,exports,__globalThis) {
 var $parcel$ReactRefreshHelpers$a124 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
 $parcel$ReactRefreshHelpers$a124.init();
 var prevRefreshReg = globalThis.$RefreshReg$;
@@ -31198,7 +31213,86 @@ $RefreshReg$(_c, "CartProvider");
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"c4zl2":[function(require,module,exports,__globalThis) {
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"ijQDK":[function(require,module,exports,__globalThis) {
+var $parcel$ReactRefreshHelpers$8d9e = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
+$parcel$ReactRefreshHelpers$8d9e.init();
+var prevRefreshReg = globalThis.$RefreshReg$;
+var prevRefreshSig = globalThis.$RefreshSig$;
+$parcel$ReactRefreshHelpers$8d9e.prelude(module);
+
+try {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _jsxDevRuntime = require("react/jsx-dev-runtime");
+var _react = require("react");
+var _styledComponents = require("styled-components");
+var _styledComponentsDefault = parcelHelpers.interopDefault(_styledComponents);
+var _s = $RefreshSig$();
+const KEY = "foodvilla_theme";
+const getInitial = ()=>{
+    try {
+        const saved = localStorage.getItem(KEY);
+        if (saved === "dark" || saved === "light") return saved;
+    } catch  {
+    /* storage blocked */ }
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+};
+const Btn = (0, _styledComponentsDefault.default).button`
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--sage);
+  background: var(--panel);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s ease, background 0.3s ease;
+
+  &:hover {
+    transform: rotate(25deg) scale(1.1);
+  }
+`;
+_c = Btn;
+const ThemeToggle = ()=>{
+    _s();
+    const [theme, setTheme] = (0, _react.useState)(getInitial);
+    (0, _react.useEffect)(()=>{
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+            localStorage.setItem(KEY, theme);
+        } catch  {
+        /* ignore */ }
+    }, [
+        theme
+    ]);
+    const isDark = theme === "dark";
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Btn, {
+        onClick: ()=>setTheme(isDark ? "light" : "dark"),
+        "aria-label": isDark ? "Switch to light mode" : "Switch to dark mode",
+        title: isDark ? "Light mode" : "Dark mode",
+        children: isDark ? "\u2600\uFE0F" : "\uD83C\uDF19"
+    }, void 0, false, {
+        fileName: "src/components/ThemeToggle.jsx",
+        lineNumber: 53,
+        columnNumber: 5
+    }, undefined);
+};
+_s(ThemeToggle, "nlFLcMKiID0wjUJFwePOJ2FToOo=");
+_c1 = ThemeToggle;
+exports.default = ThemeToggle;
+var _c, _c1;
+$RefreshReg$(_c, "Btn");
+$RefreshReg$(_c1, "ThemeToggle");
+
+  $parcel$ReactRefreshHelpers$8d9e.postlude(module);
+} finally {
+  globalThis.$RefreshReg$ = prevRefreshReg;
+  globalThis.$RefreshSig$ = prevRefreshSig;
+}
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","styled-components":"9aFyZ","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"c4zl2":[function(require,module,exports,__globalThis) {
 var $parcel$ReactRefreshHelpers$3c85 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
 $parcel$ReactRefreshHelpers$3c85.init();
 var prevRefreshReg = globalThis.$RefreshReg$;
