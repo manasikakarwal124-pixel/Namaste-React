@@ -5,11 +5,9 @@ import { useCart } from "../utils/CartContext";
 import ThemeToggle from "./ThemeToggle";
 const HeaderContainer = styled.header`
   width: 100%;
-  background: rgba(251, 243, 224, 0.85);
+  background: var(--navbar-bg);
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(107, 63, 23, 0.12);
-  box-shadow: 0 6px 24px rgba(107, 63, 23, 0.1);
+  border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -99,10 +97,10 @@ const Status = styled.span`
   gap: 8px;
   font-size: 13px;
   font-weight: 600;
-  color: #1f4d3a;
+  color: var(--text-color);
   padding: 7px 14px;
   border-radius: 999px;
-  background: #e4ebd0;
+  background: var(--card-bg);
 `;
 
 const StatusDot = styled.span`

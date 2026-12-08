@@ -79,4 +79,30 @@ body:after {
   background: var(--sage);
   border-radius: 10px;
 }
+
+:root {
+  --bg-color: #fbf3e0;
+  --text-color: #1f4d3a;
+  --card-bg: #fff;
+  --navbar-bg: #fbf3e0d9;
+  --border-color: #6b3f171f;
+  --button-bg: #1f4d3a;
+  --button-text: #fff;
+}
+
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #f5f5f5;
+  --card-bg: #1e1e1e;
+  --navbar-bg: #1e1e1ef2;
+  --border-color: #383838;
+  --button-bg: #f5f5f5;
+  --button-text: #121212;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color .3s, color .3s;
+}
 /*# sourceMappingURL=Namaste React.9e4c6fd2.css.map */

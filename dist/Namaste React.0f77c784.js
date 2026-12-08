@@ -28492,11 +28492,9 @@ var _themeToggleDefault = parcelHelpers.interopDefault(_themeToggle);
 var _s = $RefreshSig$();
 const HeaderContainer = (0, _styledComponentsDefault.default).header`
   width: 100%;
-  background: rgba(251, 243, 224, 0.85);
+  background: var(--navbar-bg);
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(107, 63, 23, 0.12);
-  box-shadow: 0 6px 24px rgba(107, 63, 23, 0.1);
+  border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -28586,10 +28584,10 @@ const Status = (0, _styledComponentsDefault.default).span`
   gap: 8px;
   font-size: 13px;
   font-weight: 600;
-  color: #1f4d3a;
+  color: var(--text-color);
   padding: 7px 14px;
   border-radius: 999px;
-  background: #e4ebd0;
+  background: var(--card-bg);
 `;
 _c7 = Status;
 const StatusDot = (0, _styledComponentsDefault.default).span`
@@ -28613,12 +28611,12 @@ const Header = ()=>{
                         alt: "FoodVilla Logo"
                     }, void 0, false, {
                         fileName: "src/components/Header.jsx",
-                        lineNumber: 124,
+                        lineNumber: 122,
                         columnNumber: 11
                     }, undefined)
                 }, void 0, false, {
                     fileName: "src/components/Header.jsx",
-                    lineNumber: 123,
+                    lineNumber: 121,
                     columnNumber: 9
                 }, undefined),
                 /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(NavItems, {
@@ -28630,19 +28628,19 @@ const Header = ()=>{
                                         $online: onlineStatus
                                     }, void 0, false, {
                                         fileName: "src/components/Header.jsx",
-                                        lineNumber: 133,
+                                        lineNumber: 131,
                                         columnNumber: 15
                                     }, undefined),
                                     onlineStatus ? "Online" : "Offline"
                                 ]
                             }, void 0, true, {
                                 fileName: "src/components/Header.jsx",
-                                lineNumber: 132,
+                                lineNumber: 130,
                                 columnNumber: 13
                             }, undefined)
                         }, void 0, false, {
                             fileName: "src/components/Header.jsx",
-                            lineNumber: 131,
+                            lineNumber: 129,
                             columnNumber: 11
                         }, undefined),
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
@@ -28652,12 +28650,12 @@ const Header = ()=>{
                                 children: "Home"
                             }, void 0, false, {
                                 fileName: "src/components/Header.jsx",
-                                lineNumber: 138,
+                                lineNumber: 136,
                                 columnNumber: 13
                             }, undefined)
                         }, void 0, false, {
                             fileName: "src/components/Header.jsx",
-                            lineNumber: 137,
+                            lineNumber: 135,
                             columnNumber: 11
                         }, undefined),
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
@@ -28666,12 +28664,12 @@ const Header = ()=>{
                                 children: "About Us"
                             }, void 0, false, {
                                 fileName: "src/components/Header.jsx",
-                                lineNumber: 141,
+                                lineNumber: 139,
                                 columnNumber: 13
                             }, undefined)
                         }, void 0, false, {
                             fileName: "src/components/Header.jsx",
-                            lineNumber: 140,
+                            lineNumber: 138,
                             columnNumber: 11
                         }, undefined),
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
@@ -28680,12 +28678,12 @@ const Header = ()=>{
                                 children: "Contact Us"
                             }, void 0, false, {
                                 fileName: "src/components/Header.jsx",
-                                lineNumber: 144,
+                                lineNumber: 142,
                                 columnNumber: 13
                             }, undefined)
                         }, void 0, false, {
                             fileName: "src/components/Header.jsx",
-                            lineNumber: 143,
+                            lineNumber: 141,
                             columnNumber: 11
                         }, undefined),
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
@@ -28694,12 +28692,12 @@ const Header = ()=>{
                                 children: "Grocery"
                             }, void 0, false, {
                                 fileName: "src/components/Header.jsx",
-                                lineNumber: 147,
+                                lineNumber: 145,
                                 columnNumber: 13
                             }, undefined)
                         }, void 0, false, {
                             fileName: "src/components/Header.jsx",
-                            lineNumber: 146,
+                            lineNumber: 144,
                             columnNumber: 11
                         }, undefined),
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
@@ -28711,46 +28709,46 @@ const Header = ()=>{
                                         children: cartCount
                                     }, void 0, false, {
                                         fileName: "src/components/Header.jsx",
-                                        lineNumber: 152,
+                                        lineNumber: 150,
                                         columnNumber: 33
                                     }, undefined)
                                 ]
                             }, void 0, true, {
                                 fileName: "src/components/Header.jsx",
-                                lineNumber: 150,
+                                lineNumber: 148,
                                 columnNumber: 13
                             }, undefined)
                         }, void 0, false, {
                             fileName: "src/components/Header.jsx",
-                            lineNumber: 149,
+                            lineNumber: 147,
                             columnNumber: 11
                         }, undefined),
                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                             children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _themeToggleDefault.default), {}, void 0, false, {
                                 fileName: "src/components/Header.jsx",
-                                lineNumber: 156,
+                                lineNumber: 154,
                                 columnNumber: 3
                             }, undefined)
                         }, void 0, false, {
                             fileName: "src/components/Header.jsx",
-                            lineNumber: 155,
+                            lineNumber: 153,
                             columnNumber: 11
                         }, undefined)
                     ]
                 }, void 0, true, {
                     fileName: "src/components/Header.jsx",
-                    lineNumber: 130,
+                    lineNumber: 128,
                     columnNumber: 9
                 }, undefined)
             ]
         }, void 0, true, {
             fileName: "src/components/Header.jsx",
-            lineNumber: 122,
+            lineNumber: 120,
             columnNumber: 7
         }, undefined)
     }, void 0, false, {
         fileName: "src/components/Header.jsx",
-        lineNumber: 121,
+        lineNumber: 119,
         columnNumber: 5
     }, undefined);
 };
@@ -31228,63 +31226,46 @@ var _react = require("react");
 var _styledComponents = require("styled-components");
 var _styledComponentsDefault = parcelHelpers.interopDefault(_styledComponents);
 var _s = $RefreshSig$();
-const KEY = "foodvilla_theme";
-const getInitial = ()=>{
-    try {
-        const saved = localStorage.getItem(KEY);
-        if (saved === "dark" || saved === "light") return saved;
-    } catch  {
-    /* storage blocked */ }
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-};
-const Btn = (0, _styledComponentsDefault.default).button`
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 2px solid var(--sage);
-  background: var(--panel);
-  font-size: 19px;
-  line-height: 1;
+const ThemeButton = (0, _styledComponentsDefault.default).button`
+  padding: 9px 16px;
+  border: none;
+  border-radius: 999px;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.4s ease, background 0.3s ease;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--button-bg);
+  color: var(--button-text);
+  transition: 0.3s;
 
   &:hover {
-    transform: rotate(25deg) scale(1.1);
+    transform: scale(1.05);
   }
 `;
-_c = Btn;
+_c = ThemeButton;
 const ThemeToggle = ()=>{
     _s();
-    const [theme, setTheme] = (0, _react.useState)(getInitial);
+    const [isDark, setIsDark] = (0, _react.useState)(()=>localStorage.getItem("theme") === "dark");
     (0, _react.useEffect)(()=>{
+        const theme = isDark ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", theme);
-        try {
-            localStorage.setItem(KEY, theme);
-        } catch  {
-        /* ignore */ }
+        localStorage.setItem("theme", theme);
     }, [
-        theme
+        isDark
     ]);
-    const isDark = theme === "dark";
-    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Btn, {
-        onClick: ()=>setTheme(isDark ? "light" : "dark"),
-        "aria-label": isDark ? "Switch to light mode" : "Switch to dark mode",
-        title: isDark ? "Light mode" : "Dark mode",
-        children: isDark ? "\u2600\uFE0F" : "\uD83C\uDF19"
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(ThemeButton, {
+        onClick: ()=>setIsDark((prev)=>!prev),
+        children: isDark ? "\u2600\uFE0F Light Mode" : "\uD83C\uDF19 Dark Mode"
     }, void 0, false, {
         fileName: "src/components/ThemeToggle.jsx",
-        lineNumber: 53,
+        lineNumber: 34,
         columnNumber: 5
     }, undefined);
 };
-_s(ThemeToggle, "nlFLcMKiID0wjUJFwePOJ2FToOo=");
+_s(ThemeToggle, "5WH2PFK1xX8HPBPeoPyTvSLiZkw=");
 _c1 = ThemeToggle;
 exports.default = ThemeToggle;
 var _c, _c1;
-$RefreshReg$(_c, "Btn");
+$RefreshReg$(_c, "ThemeButton");
 $RefreshReg$(_c1, "ThemeToggle");
 
   $parcel$ReactRefreshHelpers$8d9e.postlude(module);

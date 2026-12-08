@@ -81,3 +81,32 @@ body::after {
   background: var(--sage);
   border-radius: 10px;
 }
+
+/* LIGHT THEME */
+:root {
+  --bg-color: #fbf3e0;
+  --text-color: #1f4d3a;
+  --card-bg: #ffffff;
+  --navbar-bg: rgba(251, 243, 224, 0.85);
+  --border-color: rgba(107, 63, 23, 0.12);
+  --button-bg: #1f4d3a;
+  --button-text: #ffffff;
+}
+
+/* DARK THEME */
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #f5f5f5;
+  --card-bg: #1e1e1e;
+  --navbar-bg: rgba(30, 30, 30, 0.95);
+  --border-color: #383838;
+  --button-bg: #f5f5f5;
+  --button-text: #121212;
+}
+
+/* APPLY THEME */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}

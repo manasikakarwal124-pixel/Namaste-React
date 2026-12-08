@@ -1,62 +1,39 @@
-import { useEffect, useState } from "react";
+
+import { useState, useEffect } from "react";
 import styled from "styled-components";
 
-const KEY = "foodvilla_theme";
-
-const getInitial = () => {
-  try {
-    const saved = localStorage.getItem(KEY);
-    if (saved === "dark" || saved === "light") return saved;
-  } catch {
-    /* storage blocked */
-  }
-  return window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-};
-
-const Btn = styled.button`
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 2px solid var(--sage);
-  background: var(--panel);
-  font-size: 19px;
-  line-height: 1;
+const ThemeButton = styled.button`
+  padding: 9px 16px;
+  border: none;
+  border-radius: 999px;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.4s ease, background 0.3s ease;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--button-bg);
+  color: var(--button-text);
+  transition: 0.3s;
 
   &:hover {
-    transform: rotate(25deg) scale(1.1);
+    transform: scale(1.05);
   }
 `;
 
 const ThemeToggle = () => {
-  const [theme, setTheme] = useState(getInitial);
+  const [isDark, setIsDark] = useState(
+    () => localStorage.getItem("theme") === "dark"
+  );
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    try {
-      localStorage.setItem(KEY, theme);
-    } catch {
-      /* ignore */
-    }
-  }, [theme]);
+    const theme = isDark ? "dark" : "light";
 
-  const isDark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [isDark]);
 
   return (
-    <Btn
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title={isDark ? "Light mode" : "Dark mode"}
-    >
-      {isDark ? "☀️" : "🌙"}
-    </Btn>
+    <ThemeButton onClick={() => setIsDark((prev) => !prev)}>
+      {isDark ? "☀️ Light Mode" : "🌙 Dark Mode"}
+    </ThemeButton>
   );
 };
 
